@@ -22,5 +22,10 @@ This manuscript is original, has not been published previously, and is not under
 Thank you for your time and consideration.
 
 Sincerely,  
-**Kareem Ayman** *(on behalf of Team 17 Research Group)*  
-*(Replace with institutional affiliation and contact email before submission)*
+**Assoc. Prof. Sara Sweidan** (`Sweidan_ds@fci.bu.edu.eg`)  
+**Maha Otman**  
+**Abdelaziz Faramawy**  
+**Kareem A. Salama** (`Kareemayman@fci.bu.edu.eg`)  
+
+Artificial Intelligence Department, Faculty of Computers and Artificial Intelligence  
+Benha University, Benha, Egypt

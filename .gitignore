@@ -45,7 +45,7 @@ results/**/*oof_predictions*.csv
 results/phase_10/phase10_raw_acquisition_manifest.csv
 results/phase_09_5/oracle_gt_clinical_*.csv
 
-# LaTeX Build Artifacts
+# LaTeX Build Artifacts & Local Rendered Manuscript Binaries
 manuscript/*.aux
 manuscript/*.bbl
 manuscript/*.blg
@@ -55,6 +55,8 @@ manuscript/*.log
 manuscript/*.out
 manuscript/*.synctex.gz
 manuscript/*.toc
+manuscript/*.pdf
+manuscript/*.docx
 
 # Credentials & Secrets (NEVER store in repository)
 .env

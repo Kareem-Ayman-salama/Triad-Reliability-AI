@@ -1,9 +1,13 @@
-\documentclass[preprint,12pt,authoryear]{elsarticle}
+% Official Elsevier Medical Image Analysis (Q1) LaTeX Template
+% For initial peer review on Editorial Manager: [review,12pt,authoryear]
+% For two-column final journal proof preview:  [5p,times,twocolumn,authoryear]
+\documentclass[review,12pt,authoryear]{elsarticle}
 
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{hyperref}
+\usepackage{lineno}
 \usepackage{multirow}
 \usepackage{siunitx}
 \usepackage{xcolor}
@@ -18,14 +22,18 @@
 
 \title{Mask-Free Motion-Guided Localization Rescues Cross-Hospital Generalization of Frozen 3D MRI Foundation Models: A Locked Multi-Vendor and Reliability Audit}
 
-\author[aff1]{Kareem Ayman\corref{cor1}}
-\ead{corresponding.author@institution.edu}
-\author[aff1]{Team 17 Research Group}
-\cortext[cor1]{Corresponding author. Replace placeholder email and affiliation prior to journal submission.}
+\author[aff1]{Sara Sweidan\corref{cor1}}
+\ead{Sweidan_ds@fci.bu.edu.eg}
+\author[aff1]{Maha Otman}
+\author[aff1]{Abdelaziz Faramawy}
+\author[aff1]{Kareem A. Salama\corref{cor1}}
+\ead{Kareemayman@fci.bu.edu.eg}
 
-\affiliation[aff1]{organization={Department of Computer Science / Artificial Intelligence (Master's Research Project)},
-            city={City},
-            country={Country}}
+\cortext[cor1]{Corresponding authors. Sara Sweidan is Associate Professor of Artificial Intelligence, Faculty of Computers and Artificial Intelligence, Benha University.}
+
+\affiliation[aff1]{organization={Artificial Intelligence Department, Faculty of Computers and Artificial Intelligence, Benha University},
+            city={Benha},
+            country={Egypt}}
 
 \begin{abstract}
 \textbf{Background and Objective:} Three-dimensional magnetic resonance imaging (3D MRI) foundation models such as Triad promise parameter-efficient transfer across organs and scanners, yet their cross-hospital reliability under realistic mask-free deployment, site-label confounding, unseen scanner vendors, and unmodeled pathologies remains poorly characterized. We conducted a cryptographically locked external validation study to audit frozen Triad representations in multi-center cine cardiac MRI (CMR) cardiomyopathy classification and benchmark them against the domain-specific UK Biobank cardiac foundation model CineMA.
@@ -50,6 +58,8 @@
 \end{keyword}
 
 \end{frontmatter}
+
+\linenumbers
 
 %% =========================================================================
 \section{Introduction}
@@ -336,14 +346,17 @@ First, CineMA was evaluated as a frozen linear probe to match Triad's low-comput
 
 Through a cryptographically locked, mask-free external validation across 470 multi-center cardiac MRI patients, we demonstrated that simple 4D cine motion-guided cardiac localization combined with spatial standard deviation pooling transforms a frozen, organ-agnostic 3D MRI foundation model (Triad, 18.6M params, zero cardiac pretraining) from chance external accuracy (0.3111) to robust cross-hospital cardiomyopathy classification (0.6667 BAcc, 0.8589--0.9067 macro-AUROC on ACDC), outperforming static cropping, heavier phase-aware adapters, and even a frozen 75K-study cardiac foundation model (CineMA) under hospital shift. At the same time, persistent unseen-vendor miscalibration and hospital-shift saturation of OOD thresholds highlight essential reliability challenges that must be solved before clinical deployment.
 
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Sara Sweidan:} Supervision, Conceptualization, Methodology, Validation, Writing -- review \& editing. \textbf{Maha Otman:} Investigation, Data curation, Methodology, Writing -- review \& editing. \textbf{Abdelaziz Faramawy:} Formal analysis, Validation, Investigation, Writing -- review \& editing. \textbf{Kareem A. Salama:} Conceptualization, Software, Methodology, Formal analysis, Visualization, Writing -- original draft.
+
 \section*{Declaration of Competing Interest}
-The authors declare no competing financial interests.
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
 \section*{Data, Code, and Ethics Statement}
-All MRI scans originate from publicly available, de-identified challenge benchmarks (M\&Ms \citep{campello2021mnms}; ACDC \citep{bernard2018acdc}) used strictly for non-commercial academic research. No raw MRI files, ground-truth segmentation masks, or private per-patient prediction tables are redistributed. Complete reproducible code, frozen protocol manifests, SHA-256 checksums, and aggregate verification tables are released publicly at \url{https://github.com/Kareem-Ayman-salama/Triad-Reliability-AI}.
+All MRI scans originate from publicly available, de-identified challenge benchmarks (M\&Ms \citep{campello2021mnms}; ACDC \citep{bernard2018acdc}) used strictly for non-commercial academic research. No raw MRI files, ground-truth segmentation masks, or private per-patient prediction tables are redistributed. Complete reproducible code, frozen protocol manifests, SHA-256 checksums, CLAIM 2024 / TRIPOD+AI checklists, and aggregate verification tables are released publicly at \url{https://github.com/Kareem-Ayman-salama/Triad-Reliability-AI}.
 
-\section*{Declaration of Generative AI Assistance}
-During preparation of this study, authorized AI-assisted coding and scientific editing tools were used under researcher supervision for data-pipeline automation, statistical verification scripting, figure generation, and manuscript formatting. All experimental outputs, cryptographic checksums, statistical tests, and scientific claims were independently verified against executable code and immutable artifacts on disk.
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
+During the preparation of this work, the authors used authorized AI-assisted software engineering and academic editing tools under full human supervision for data-pipeline automation, statistical verification scripting, figure generation, and manuscript formatting. After using these tools, the authors reviewed and verified all experimental outputs, cryptographic checksums, statistical tests, and scientific claims against executable code and immutable artifacts on disk, and take full responsibility for the content of the publication.
 
 \bibliographystyle{elsarticle-harv}
 \bibliography{references}

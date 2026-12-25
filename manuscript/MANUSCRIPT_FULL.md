@@ -1,7 +1,12 @@
 # Mask-Free Motion-Guided Localization Rescues Cross-Hospital Generalization of Frozen 3D MRI Foundation Models: A Locked Multi-Vendor and Reliability Audit
 
-**Target Journal:** *Medical Image Analysis* (Elsevier, Q1) — LaTeX source in [main.tex](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/main.tex) + [references.bib](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/references.bib)  
-**Authors:** Kareem Ayman\*, Team 17 Research Group *(update co-author/affiliation metadata prior to submission)*  
+**Target Journal:** *Medical Image Analysis* (Elsevier, Q1) — Official Elsevier `elsarticle` LaTeX source in [main.tex](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/main.tex) + [references.bib](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/references.bib)  
+**Authors:**
+1. **Sara Sweidan\*** — Assoc. Prof. of Artificial Intelligence, Artificial Intelligence Department, Faculty of Computers and Artificial Intelligence, Benha University, Benha, Egypt (`Sweidan_ds@fci.bu.edu.eg`)
+2. **Maha Otman** — Artificial Intelligence Department, Faculty of Computers and Artificial Intelligence, Benha University, Benha, Egypt
+3. **Abdelaziz Faramawy** — Artificial Intelligence Department, Faculty of Computers and Artificial Intelligence, Benha University, Benha, Egypt
+4. **Kareem A. Salama\*** — Artificial Intelligence Department, Faculty of Computers and Artificial Intelligence, Benha University, Benha, Egypt (`Kareemayman@fci.bu.edu.eg`)
+
 **Public Code Repository:** https://github.com/Kareem-Ayman-salama/Triad-Reliability-AI
 
 ---

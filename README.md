@@ -137,9 +137,9 @@ pytest tests/test_phase10_locked_v3_1.py tests/test_phase10_5_q1_strengthening.p
 If you use this code, mask-free 4D cine ROI pipeline, or locked benchmark protocol, please cite this work along with the original Triad, CineMA, M&Ms, and ACDC papers:
 
 ```bibtex
-@article{ayman2026triad_reliability,
+@article{sweidan2026triad_reliability,
   title   = {Mask-Free Motion-Guided Localization Rescues Cross-Hospital Generalization of Frozen 3D MRI Foundation Models: A Locked Multi-Vendor and Reliability Audit},
-  author  = {Ayman, Kareem and {Team 17 Research Group}},
+  author  = {Sweidan, Sara and Otman, Maha and Faramawy, Abdelaziz and Salama, Kareem A.},
   journal = {Submitted to Medical Image Analysis},
   year    = {2026},
   url     = {https://github.com/Kareem-Ayman-salama/Triad-Reliability-AI}

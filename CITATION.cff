@@ -3,8 +3,20 @@ title: "Triad-Reliability-AI: Mask-Free Motion-Guided Localization and Locked Ex
 message: "If you use this software or locked evaluation protocol, please cite it using the metadata below."
 type: software
 authors:
-  - family-names: "Ayman"
-    given-names: "Kareem"
+  - family-names: "Sweidan"
+    given-names: "Sara"
+    email: "Sweidan_ds@fci.bu.edu.eg"
+    affiliation: "Artificial Intelligence Department, Faculty of Computers and Artificial Intelligence, Benha University"
+  - family-names: "Otman"
+    given-names: "Maha"
+    affiliation: "Artificial Intelligence Department, Faculty of Computers and Artificial Intelligence, Benha University"
+  - family-names: "Faramawy"
+    given-names: "Abdelaziz"
+    affiliation: "Artificial Intelligence Department, Faculty of Computers and Artificial Intelligence, Benha University"
+  - family-names: "Salama"
+    given-names: "Kareem A."
+    email: "Kareemayman@fci.bu.edu.eg"
+    affiliation: "Artificial Intelligence Department, Faculty of Computers and Artificial Intelligence, Benha University"
 repository-code: "https://github.com/Kareem-Ayman-salama/Triad-Reliability-AI"
 license: MIT
 keywords:
