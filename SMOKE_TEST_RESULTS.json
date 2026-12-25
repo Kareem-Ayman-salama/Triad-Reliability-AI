@@ -1,0 +1,81 @@
+{
+  "execution_environment": {
+    "device": "cpu",
+    "cuda_available": false,
+    "torch_version": "2.15.0+cpu",
+    "python_version": "3.12.13"
+  },
+  "acceptance_tests": {
+    "1_checkpoint_downloaded": true,
+    "2_checkpoint_size_bytes": 82125944,
+    "2_checkpoint_sha256": "d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922",
+    "3_encoder_initialized": true,
+    "3_encoder_params": 18637362,
+    "4_strict_load_status": "<All keys matched successfully>",
+    "5_real_mri_loaded": "data/raw/mnms_sample/train/A2N8V0/A2N8V0_sax_ed.nii.gz",
+    "5_orig_meta": {
+      "orig_shape": [
+        192,
+        11,
+        192
+      ],
+      "orig_axcodes": "LIP",
+      "ras_axcodes": "RAS",
+      "resized_shape": [
+        64,
+        64,
+        64
+      ]
+    },
+    "6_preprocessed_minmax": [
+      0.0,
+      1.0
+    ],
+    "6_mnms_sample_orig_axcodes": [
+      "LIA",
+      "LIP",
+      "LPS",
+      "PIL",
+      "PIR"
+    ],
+    "7_forward_pass_ok": true,
+    "8_feat_concat_shape": [
+      1,
+      1488
+    ],
+    "8_feat_last_shape": [
+      1,
+      768
+    ],
+    "9_10_head_train_loss_start_end": [
+      1.14212,
+      0.1659
+    ],
+    "10_backward_pass_ok": true,
+    "11_12_checkpoint_reload_max_diff": 0.0,
+    "12_reload_equivalent": true,
+    "13_gpu_peak_vram_mb": "N/A (CPU-only locally; Kaggle T4 pending)",
+    "13_cpu_working_set_mb": 538.16,
+    "13_cpu_peak_rss_mb": 1206.11,
+    "14_warm_inference_sec_64": 13.6117,
+    "14_batch_48_vols_extract_sec": 250.088,
+    "15_preprocess_max_diff": 0.0,
+    "15_feature_max_diff": 0.0,
+    "15_deterministic_ok": true,
+    "16_encoder_max_weight_delta": 0.0,
+    "16_encoder_strictly_frozen": true
+  },
+  "dev_subset_signal_sanity_check": {
+    "cohort": "M&Ms dev subset (unseen test set untouched)",
+    "n_patients": 24,
+    "classes": {
+      "NOR": 8,
+      "DCM": 8,
+      "HCM": 8
+    },
+    "feature_mode": "Frozen Triad-SwinB-SimMIM concat(ED, ES, ES-ED) [4464-d]",
+    "4fold_cv_accuracy": 0.625,
+    "4fold_cv_balanced_accuracy": 0.625,
+    "random_chance": 0.3333
+  }
+}

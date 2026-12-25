@@ -1,0 +1,30 @@
+{
+  "completed_utc": "2026-12-14T17:13:10.585902+00:00",
+  "allowed_partition": "DEV_SEEN_POOL",
+  "expected_patients": 155,
+  "expected_ed_es_volumes": 310,
+  "held_out_patients_downloaded": 0,
+  "unexpected_files": [],
+  "acquisition_action_counts": {
+    "REUSED_EXISTING": 144,
+    "DOWNLOADED": 11
+  },
+  "verification_status_counts": {
+    "VERIFIED_OK": 155
+  },
+  "verified_ok_patients": 155,
+  "verified_ok_ed_es_volumes": 310,
+  "total_bytes_on_disk": 3864441642,
+  "total_gb_decimal": 3.8644,
+  "duplicate_checks": {
+    "raw_file_sha256_dups": [],
+    "ed_voxel_array_sha256_dups": [],
+    "es_voxel_array_sha256_dups": [],
+    "ed_equals_es_voxel_sha256": []
+  },
+  "measured_timings_sec": {
+    "acquisition_wall_sec": 324.01,
+    "integrity_and_voxel_hash_verify_sec": 233.56,
+    "total_sec": 567.61
+  }
+}

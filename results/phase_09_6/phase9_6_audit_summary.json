@@ -1,0 +1,206 @@
+{
+  "audit_utc": "2026-12-23T14:04:13.129999+00:00",
+  "hashes": {
+    "FINAL_COHORT_MANIFEST.csv": {
+      "exists": true,
+      "bytes": 184921,
+      "sha256": "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc"
+    },
+    "C01_npz": {
+      "exists": true,
+      "bytes": 7411802,
+      "sha256": "700a9ce6f83986da06d87ab749133fefea9fddc2cdce8690c321a4adaf48468b"
+    },
+    "C04_C05_npz": {
+      "exists": true,
+      "bytes": 24357266,
+      "sha256": "4ce7f797e380ca719aa1a6ca796ddce7a769a519630560859c55d3abf4d2a6d5"
+    },
+    "C02_npz": {
+      "exists": true,
+      "bytes": 24357266,
+      "sha256": "e18b39212a0785fad63eaaa82349e0ed02e7b60c709ca237a1ec180ad3c6109c"
+    },
+    "Triad_SwinB_ckpt": {
+      "exists": true,
+      "bytes": 82125944,
+      "sha256": "d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922"
+    },
+    "stage_e_cfg": {
+      "exists": true,
+      "bytes": 1240,
+      "sha256": "2f8d8155def4b350d7d6de04ee7901e4e8aca7351723d9e6e09cf9671042f4a0"
+    },
+    "phase10_proto": {
+      "exists": true,
+      "bytes": 3773,
+      "sha256": "de16420be821973e1887bebdf7af2a4e2b37fb363b95804a6e8d6db3c279f7c0"
+    }
+  },
+  "checkpoint_inventory": {
+    "checkpoints/phase_08": 60,
+    "checkpoints/phase_09": 48,
+    "checkpoints/phase_09_5": 48,
+    "sklearn_pkl_joblib_count": 0
+  },
+  "raw_disk_state_metadata_only": {
+    "data/raw/mnms_dev_raw": {
+      "files": 155,
+      "mib": 3685.42
+    },
+    "data/raw/mnms_dev_gt_audit_only": {
+      "files": 155,
+      "mib": 55.83
+    },
+    "data/raw/mnms_phase10_raw": {
+      "files": 34,
+      "mib": 910.89
+    },
+    "data/raw/acdc_phase10_raw": {
+      "files": 450,
+      "mib": 165.91
+    },
+    "data/processed/phase10_c01_caches": {
+      "files": 182,
+      "mib": 8.79
+    },
+    "data/processed/phase9_6_mid160_cache/shards": {
+      "files": 44,
+      "mib": 3.43
+    }
+  },
+  "raw_partition_isolation": {
+    "mnms_dev_raw_count": 155,
+    "mnms_dev_raw_non_dev_leak": 0,
+    "mnms_dev_gt_audit_count": 155,
+    "mnms_dev_gt_audit_non_dev_leak": 0,
+    "mnms_dev_gt_audit_exact_match_dev": true
+  },
+  "contingency_check": {
+    "center": {
+      "chi2": 82.9562,
+      "dof": 4,
+      "p": 4.115839233705928e-17,
+      "cramers_v": 0.517301,
+      "min_exp": 8.129
+    },
+    "vendor": {
+      "chi2": 1.4708,
+      "dof": 2,
+      "p": 0.479317,
+      "cramers_v": 0.097411,
+      "min_exp": 19.2387
+    }
+  },
+  "csv_anomalies": {
+    "nan_temperature_rows": [
+      {
+        "model_id": "C05b_ROI_GAP_STD_8928__Fixed_L2_LogReg",
+        "calibration_state": "calibrated_R01"
+      },
+      {
+        "model_id": "ORACLE_GT_Clin_L2_LogReg_NOT_DEPLOYABLE",
+        "calibration_state": "calibrated_R01"
+      }
+    ],
+    "zero_raw_p_value_rows": [
+      {
+        "comparison_id": "OracleGTClinical_vs_C05b_LogReg",
+        "p_bacc_raw": 0.0,
+        "p_bacc_holm": 0.0
+      }
+    ],
+    "phase9_5_c01_inner_cv_mismatch": {
+      "CL_L2_LogReg_frozen_inner": 0.5279,
+      "StageC_C01_random_SKF_inner": 0.5103,
+      "delta_bacc": 0.0176,
+      "delta_auroc": 0.0287
+    },
+    "phase9_5_c05b_selection_optimism": {
+      "StageC_C05b_random_SKF_inner": 0.634,
+      "Audit_C05b_matched_frozen_inner": 0.5896,
+      "delta_bacc": -0.0444
+    },
+    "overloaded_auroc_column_in_e02_csv": true,
+    "c05b_omitted_from_fig04_and_fig05_panel_a": true
+  },
+  "geometry_and_padding_audit": {
+    "pct_patients_slab_lt_160mm_zero_padded": 100.0,
+    "slab_mm_min_median_max": [
+      40.0,
+      105.6,
+      153.6
+    ],
+    "slab_mm_vs_ed_std_s0_spearman": {
+      "rho": 0.0346,
+      "p": 0.6691463196517947
+    },
+    "slab_mm_vs_ed_std_s4_spearman": {
+      "rho": -0.0156,
+      "p": 0.8469801012711624
+    },
+    "by_center": {
+      "Center_1": {
+        "slab_thickness_mm": 107.0,
+        "slice_spacing_mm": 9.13,
+        "inplane_fov_mm": 298.17,
+        "c04_shift_mm": 22.03,
+        "padded_in_160mm_z": 1.0
+      },
+      "Center_2": {
+        "slab_thickness_mm": 97.78,
+        "slice_spacing_mm": 9.91,
+        "inplane_fov_mm": 387.49,
+        "c04_shift_mm": 21.43,
+        "padded_in_160mm_z": 1.0
+      },
+      "Center_3": {
+        "slab_thickness_mm": 111.33,
+        "slice_spacing_mm": 10.0,
+        "inplane_fov_mm": 393.81,
+        "c04_shift_mm": 16.05,
+        "padded_in_160mm_z": 1.0
+      }
+    },
+    "by_pathology": {
+      "DCM": {
+        "slab_thickness_mm": 114.13,
+        "slice_spacing_mm": 9.69,
+        "inplane_fov_mm": 347.14,
+        "c04_shift_mm": 20.15,
+        "padded_in_160mm_z": 1.0
+      },
+      "HCM": {
+        "slab_thickness_mm": 95.48,
+        "slice_spacing_mm": 9.34,
+        "inplane_fov_mm": 345.08,
+        "c04_shift_mm": 22.83,
+        "padded_in_160mm_z": 1.0
+      },
+      "NOR": {
+        "slab_thickness_mm": 102.59,
+        "slice_spacing_mm": 9.69,
+        "inplane_fov_mm": 352.19,
+        "c04_shift_mm": 18.68,
+        "padded_in_160mm_z": 1.0
+      }
+    },
+    "header_only_predict_pathology_bacc": 0.5402,
+    "header_only_predict_center_bacc": 0.8869
+  },
+  "phase10_protocol_gaps": [
+    "Missing checkpoint_path & SHA-256 for C05b_ROI_GAP_STD_8928__Fixed_L2_LogReg",
+    "Missing checkpoint_path & SHA-256 for CL_Ridge_Classifier__paired_4464",
+    "Missing checkpoint_path & SHA-256 for B05",
+    "Missing checkpoint_path & SHA-256 for P01",
+    "Missing checkpoint_path & SHA-256 for P03_MultiStat_CardiacROI_Adapter",
+    "Missing top-level field: preprocessing_config_hash",
+    "Missing top-level field: representation_code_sha256",
+    "Missing top-level field: ood_scoring_methods",
+    "Missing top-level field: abstention_thresholds_dev_fitted",
+    "Missing top-level field: phase10_primary_statistical_test",
+    "Missing top-level field: prediction_aggregation_policy",
+    "Missing top-level field: missing_or_invalid_patient_policy"
+  ],
+  "elapsed_sec": 125.07
+}

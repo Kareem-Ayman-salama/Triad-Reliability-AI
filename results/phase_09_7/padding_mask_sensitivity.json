@@ -1,0 +1,9 @@
+{
+  "n_dev_patients_tested": 24,
+  "mean_cosine_unmasked_vs_masked_GAP": 0.89142,
+  "min_cosine_unmasked_vs_masked_GAP": 0.83108,
+  "mean_cosine_unmasked_vs_masked_STD": 0.9611,
+  "min_cosine_unmasked_vs_masked_STD": 0.93906,
+  "mean_rel_l2_diff_STD": 0.2793,
+  "interpretation": "High directional alignment between masked and unmasked pooling, though residual padding shift remains non-zero."
+}

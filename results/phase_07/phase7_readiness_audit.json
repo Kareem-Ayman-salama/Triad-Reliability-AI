@@ -1,0 +1,101 @@
+{
+  "phase": "Phase 7 \u2014 CPU-First Feature Extraction Readiness",
+  "audited_utc": "2026-12-08T19:57:34.048750+00:00",
+  "execution_strategy": {
+    "primary_route": "CPU_FIRST_FP32",
+    "optional_acceleration_route": "KAGGLE_T4_GPU",
+    "gpu_compatibility_status": "UNVERIFIED_BLOCKED_LOCALLY",
+    "cuda_available": false,
+    "cpu_gate_decision": "APPROVED_FOR_DEV_EXTRACTION_ONCE_SRC_AND_RAW_READY"
+  },
+  "student_implementation_status": {
+    "src_exists": false,
+    "configs_exists": false,
+    "data_processed_exists": false,
+    "acceptance": "BLOCKED_MISSING_STUDENT_MODULES"
+  },
+  "disk_and_raw_data_status": {
+    "drive_d_free_gb": 301.05,
+    "local_authorized_raw_dev_patients_present": 6,
+    "dev_seen_pool_required": 155,
+    "missing_local_raw_dev_patients": 149,
+    "remote_availability": {
+      "mnms": {
+        "repo": "zhuyinheng/mnms",
+        "reachable": true,
+        "total_sa_nii_gz_files": 345,
+        "total_sa_gb": 15.263,
+        "dev_seen_pool_matched": 155,
+        "dev_seen_pool_total": 155,
+        "dev_seen_pool_gb": 3.864,
+        "all_eligible_mnms_matched": 320,
+        "all_eligible_mnms_total": 320
+      },
+      "acdc": {
+        "source": "CREATIS Girder (folder/637218e573e9f0047faa00fc)",
+        "reachable": false,
+        "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='humanheart-project.creatis.insa-lyon.fr', port=443): Read timed out. (read timeout=15)\"))"
+      }
+    }
+  },
+  "phase6_pilot_cache_audit": {
+    "tensors_mathematically_compatible_with_C01": true,
+    "schema_ready_for_direct_phase7_reuse": false,
+    "checks_pass": 4,
+    "checks_partial": 1,
+    "checks_gap": 6,
+    "recommendation": "Do not promote Phase 6 pilot .npz directly as full resume store; re-extract or backfill metadata cleanly using student src/features cache writer with full Section 5 provenance.",
+    "phase6_measured_timings": {
+      "manifest_verify_and_filter_sec": 0.0783,
+      "load_and_mask_free_preproc_total_sec": 7.4795,
+      "mean_preproc_per_patient_sec": 1.2466,
+      "encoder_init_and_load_sec": 5.1225,
+      "encoder_warmup_1vol_sec": 6.7023,
+      "feature_extract_6patients_12vols_sec": 30.0016,
+      "mean_feature_extract_per_patient_2vols_sec": 5.0003,
+      "mean_feature_extract_per_volume_sec": 2.5001,
+      "feature_serialization_sec": 0.0732,
+      "reload_and_sha256_verify_sec": 0.0921,
+      "end_to_end_total_sec": 52.4599
+    }
+  },
+  "cpu_budget_rows": [
+    {
+      "cohort_scope": "Phase 6 Pilot (DEV_SEEN_POOL subset)",
+      "patients": 6,
+      "volumes_3d": 12,
+      "measurement_type": "MEASURED",
+      "preproc_sec": 7.4795,
+      "extract_sec": 30.0016,
+      "total_compute_sec": 52.4599,
+      "total_compute_min": 0.87,
+      "peak_ram_mb": 1487.03,
+      "projected_cache_mb": 0.254
+    },
+    {
+      "cohort_scope": "DEV_SEEN_POOL Full Extraction (Phase 7 Priority)",
+      "patients": 155,
+      "volumes_3d": 310,
+      "measurement_type": "DERIVED_FROM_PHASE6_CPU",
+      "preproc_sec": 193.2,
+      "extract_sec": 775.0,
+      "total_compute_sec": 980.1,
+      "total_compute_min": 16.33,
+      "peak_ram_mb": 1487.03,
+      "projected_cache_mb": 6.562
+    },
+    {
+      "cohort_scope": "Full Eligible Cohort (Future Phase Only \u2014 LOCKED IN PHASE 7)",
+      "patients": 470,
+      "volumes_3d": 940,
+      "measurement_type": "DERIVED_FROM_PHASE6_CPU",
+      "preproc_sec": 585.9,
+      "extract_sec": 2350.1,
+      "total_compute_sec": 2947.9,
+      "total_compute_min": 49.13,
+      "peak_ram_mb": 1487.03,
+      "projected_cache_mb": 19.897
+    }
+  ],
+  "phase7_gate_decision": "BLOCKED"
+}

@@ -1,0 +1,82 @@
+# Phase 9.5 Master Configuration — Scientific Validation and Model Improvement
+# Strictly scoped to DEV_SEEN_POOL (155 patients / 310 ED+ES volumes).
+# Held-out partitions (TEST_SEEN, TEST_UNSEEN_VENDOR, EXT_ACDC_CORE, OOD_NOVEL_PATH, EXCLUDED) are LOCKED.
+
+experiment:
+  project_name: Triad-Reliability-AI
+  phase_id: PHASE_09_5
+  protocol_version: v2.3_phase9_5_dev_validation
+  authoring_disclosure: "AI-assisted implementation authorized by researcher"
+  device: cpu
+  dtype: float32
+  kaggle_gpu_status: UNVERIFIED
+  primary_metric: balanced_accuracy
+  co_primary_metrics: [macro_f1, macro_auroc]
+  class_names: [NOR, DCM, HCM]
+  folds: [0, 1, 2, 3]
+  seeds: [42, 101, 2026]
+  bootstrap_resamples: 10000
+  bootstrap_seed: 42
+  permutation_resamples: 1000
+  contingency_mc_resamples: 10000
+  ece_bins: 15
+  ece_bin_sensitivity: [5, 10, 15, 20]
+  selective_coverages: [1.00, 0.95, 0.90, 0.80, 0.70, 0.60, 0.50]
+
+inputs:
+  cohort_manifest: FINAL_COHORT_MANIFEST.csv
+  expected_cohort_manifest_sha256: "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc"
+  dev_features_npz: data/processed/phase7_c01_dev_cache/dev_seen_pool_c01_features.npz
+  expected_dev_features_npz_sha256: "700a9ce6f83986da06d87ab749133fefea9fddc2cdce8690c321a4adaf48468b"
+  dev_features_manifest: data/processed/phase7_c01_dev_cache/dev_seen_pool_c01_manifest.json
+  dev_raw_dir: data/raw/mnms_dev_raw
+  phase7_config: configs/phase7_c01_dev.yaml
+  phase8_config: configs/phase8_baselines.yaml
+  phase9_config: configs/phase9_proposed.yaml
+  phase8_oof: results/phase_08/oof_predictions.csv
+  phase9_oof: results/phase_09/oof_predictions.csv
+  allowed_partition: DEV_SEEN_POOL
+  forbidden_partitions:
+    - TEST_SEEN
+    - TEST_UNSEEN_VENDOR
+    - EXT_ACDC_CORE
+    - OOD_NOVEL_PATH
+    - EXCLUDED
+  expected_patients: 155
+  expected_volumes: 310
+
+representations:
+  C01:
+    description: "Existing 64^3, 256 mm FOV, 4.0 mm spacing, global average pooling"
+    target_shape: [64, 64, 64]
+    fov_mm: 256.0
+    roi_mode: geometric_midpoint
+    spatial_pooling: gap_only
+    cache_dir: data/processed/phase7_c01_dev_cache
+  C02:
+    description: "Higher-resolution 96^3, 256 mm FOV, 2.667 mm spacing, global average pooling"
+    target_shape: [96, 96, 96]
+    fov_mm: 256.0
+    roi_mode: geometric_midpoint
+    spatial_pooling: gap_only
+    cache_dir: data/processed/phase9_5_c02_96_cache
+  C04:
+    description: "Mask-free cine temporal-motion cardiac ROI (160 mm FOV at 64^3 = 2.5 mm spacing)"
+    target_shape: [64, 64, 64]
+    fov_mm: 160.0
+    roi_mode: cine_motion_energy_shared_ed_es
+    spatial_pooling: gap_only
+    cache_dir: data/processed/phase9_5_c04_roi_cache
+  C05:
+    description: "C04 cardiac ROI + spatially informative multi-region pooling (GAP + GMP + 2x2x2 octant GAP on stages 3-4)"
+    target_shape: [64, 64, 64]
+    fov_mm: 160.0
+    roi_mode: cine_motion_energy_shared_ed_es
+    spatial_pooling: gap_gmp_octant_s3_s4
+    cache_dir: data/processed/phase9_5_c05_spatial_cache
+
+outputs:
+  results_dir: results/phase_09_5
+  figures_dir: figures/phase_09_5
+  checkpoints_dir: checkpoints/phase_09_5
+  configs_dir: configs/phase_09_5

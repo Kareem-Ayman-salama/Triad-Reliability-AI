@@ -1,0 +1,6 @@
+model_id,trainable_params,num_outer_runs,num_inner_runs,total_train_sec_all_runs,mean_inner_cv_sec_per_outer_fold,mean_refit_sec_per_outer_fold,mean_total_train_sec_per_outer_fold,mean_inference_ms_per_patient
+B01,3843,12,144,322.1865,26.6577,0.1912,26.8489,0.0134
+B02,3843,12,144,358.6411,29.6566,0.2302,29.8868,0.0207
+B03,7683,12,144,327.7501,26.9971,0.3154,27.3125,0.05
+B04,16371,12,144,393.0219,32.1405,0.6113,32.7518,0.1032
+B05,373011,12,144,508.8871,41.6387,0.7686,42.4073,0.0941

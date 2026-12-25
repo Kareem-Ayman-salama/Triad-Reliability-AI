@@ -1,0 +1,75 @@
+cohort,patient_id,official_split,pathology,is_core_3class,vendor,center,phase,file_path,file_size_bytes,orig_shape,orig_axcodes,spacing_mm,finite_ok
+M&Ms,A2N8V0,train,NOR,True,Siemens,1.0,ED,data/raw/mnms_sample/train/A2N8V0/A2N8V0_sax_ed.nii.gz,287351,192x192x11,LIP,1.00x1.00x10.00,True
+M&Ms,A2N8V0,train,NOR,True,Siemens,1.0,ES,data/raw/mnms_sample/train/A2N8V0/A2N8V0_sax_es.nii.gz,289525,192x192x11,LIP,1.00x1.00x10.00,True
+M&Ms,A3H1O5,train,NOR,True,Siemens,1.0,ED,data/raw/mnms_sample/train/A3H1O5/A3H1O5_sax_ed.nii.gz,283875,192x192x11,LIP,1.00x1.00x10.00,True
+M&Ms,A3H1O5,train,NOR,True,Siemens,1.0,ES,data/raw/mnms_sample/train/A3H1O5/A3H1O5_sax_es.nii.gz,283959,192x192x11,LIP,1.00x1.00x10.00,True
+M&Ms,A3B7E5,train,NOR,True,Philips,2.0,ED,data/raw/mnms_sample/train/A3B7E5/A3B7E5_sax_ed.nii.gz,339495,192x192x10,PIR,1.00x1.00x10.00,True
+M&Ms,A3B7E5,train,NOR,True,Philips,2.0,ES,data/raw/mnms_sample/train/A3B7E5/A3B7E5_sax_es.nii.gz,341001,192x192x10,PIR,1.00x1.00x10.00,True
+M&Ms,A9J8W7,train,NOR,True,Philips,2.0,ED,data/raw/mnms_sample/train/A9J8W7/A9J8W7_sax_ed.nii.gz,307560,192x192x10,LIP,1.00x1.00x10.00,True
+M&Ms,A9J8W7,train,NOR,True,Philips,2.0,ES,data/raw/mnms_sample/train/A9J8W7/A9J8W7_sax_es.nii.gz,304504,192x192x10,LIP,1.00x1.00x10.00,True
+M&Ms,D2U0V0,val,NOR,True,GE,4.0,ED,data/raw/mnms_sample/val/D2U0V0/D2U0V0_sax_ed.nii.gz,404571,192x192x13,PIR,1.00x1.00x10.00,True
+M&Ms,D2U0V0,val,NOR,True,GE,4.0,ES,data/raw/mnms_sample/val/D2U0V0/D2U0V0_sax_es.nii.gz,402125,192x192x13,PIR,1.00x1.00x10.00,True
+M&Ms,D7M8P9,val,NOR,True,GE,4.0,ED,data/raw/mnms_sample/val/D7M8P9/D7M8P9_sax_ed.nii.gz,337078,192x192x12,LPS,1.00x1.00x10.00,True
+M&Ms,D7M8P9,val,NOR,True,GE,4.0,ES,data/raw/mnms_sample/val/D7M8P9/D7M8P9_sax_es.nii.gz,337592,192x192x12,LPS,1.00x1.00x10.00,True
+M&Ms,D1S5T8,val,NOR,True,Canon,5.0,ED,data/raw/mnms_sample/val/D1S5T8/D1S5T8_sax_ed.nii.gz,321548,192x192x11,PIR,1.00x1.00x10.00,True
+M&Ms,D1S5T8,val,NOR,True,Canon,5.0,ES,data/raw/mnms_sample/val/D1S5T8/D1S5T8_sax_es.nii.gz,326762,192x192x11,PIR,1.00x1.00x10.00,True
+M&Ms,F6J9L9,val,NOR,True,Canon,5.0,ED,data/raw/mnms_sample/val/F6J9L9/F6J9L9_sax_ed.nii.gz,427243,192x192x14,PIL,1.00x1.00x10.00,True
+M&Ms,F6J9L9,val,NOR,True,Canon,5.0,ES,data/raw/mnms_sample/val/F6J9L9/F6J9L9_sax_es.nii.gz,425108,192x192x14,PIL,1.00x1.00x10.00,True
+M&Ms,A0S9V9,train,DCM,True,Siemens,1.0,ED,data/raw/mnms_sample/train/A0S9V9/A0S9V9_sax_ed.nii.gz,288402,192x192x12,PIL,1.00x1.00x10.00,True
+M&Ms,A0S9V9,train,DCM,True,Siemens,1.0,ES,data/raw/mnms_sample/train/A0S9V9/A0S9V9_sax_es.nii.gz,291212,192x192x12,PIL,1.00x1.00x10.00,True
+M&Ms,A1E9Q1,train,DCM,True,Siemens,1.0,ED,data/raw/mnms_sample/train/A1E9Q1/A1E9Q1_sax_ed.nii.gz,404938,192x192x13,PIL,1.00x1.00x10.00,True
+M&Ms,A1E9Q1,train,DCM,True,Siemens,1.0,ES,data/raw/mnms_sample/train/A1E9Q1/A1E9Q1_sax_es.nii.gz,404671,192x192x13,PIL,1.00x1.00x10.00,True
+M&Ms,A1O8Z3,train,DCM,True,Philips,3.0,ED,data/raw/mnms_sample/train/A1O8Z3/A1O8Z3_sax_ed.nii.gz,338939,192x192x11,PIR,1.00x1.00x10.00,True
+M&Ms,A1O8Z3,train,DCM,True,Philips,3.0,ES,data/raw/mnms_sample/train/A1O8Z3/A1O8Z3_sax_es.nii.gz,338097,192x192x11,PIR,1.00x1.00x10.00,True
+M&Ms,A5E0T8,train,DCM,True,Philips,3.0,ED,data/raw/mnms_sample/train/A5E0T8/A5E0T8_sax_ed.nii.gz,305328,192x192x11,PIR,1.00x1.00x10.00,True
+M&Ms,A5E0T8,train,DCM,True,Philips,3.0,ES,data/raw/mnms_sample/train/A5E0T8/A5E0T8_sax_es.nii.gz,301482,192x192x11,PIR,1.00x1.00x10.00,True
+M&Ms,C5L0R0,val,DCM,True,Canon,5.0,ED,data/raw/mnms_sample/val/C5L0R0/C5L0R0_sax_ed.nii.gz,405429,192x192x12,PIL,1.00x1.00x10.00,True
+M&Ms,C5L0R0,val,DCM,True,Canon,5.0,ES,data/raw/mnms_sample/val/C5L0R0/C5L0R0_sax_es.nii.gz,403014,192x192x12,PIL,1.00x1.00x10.00,True
+M&Ms,K5M7V5,val,DCM,True,Canon,5.0,ED,data/raw/mnms_sample/val/K5M7V5/K5M7V5_sax_ed.nii.gz,421982,192x192x14,PIR,1.00x1.00x10.00,True
+M&Ms,K5M7V5,val,DCM,True,Canon,5.0,ES,data/raw/mnms_sample/val/K5M7V5/K5M7V5_sax_es.nii.gz,421007,192x192x14,PIR,1.00x1.00x10.00,True
+M&Ms,A4B5U4,train,DCM,True,Siemens,1.0,ED,data/raw/mnms_sample/train/A4B5U4/A4B5U4_sax_ed.nii.gz,328635,192x192x13,PIL,1.00x1.00x10.00,True
+M&Ms,A4B5U4,train,DCM,True,Siemens,1.0,ES,data/raw/mnms_sample/train/A4B5U4/A4B5U4_sax_es.nii.gz,329503,192x192x13,PIL,1.00x1.00x10.00,True
+M&Ms,A6D5F9,train,DCM,True,Siemens,1.0,ED,data/raw/mnms_sample/train/A6D5F9/A6D5F9_sax_ed.nii.gz,283899,192x192x10,PIR,1.00x1.00x10.00,True
+M&Ms,A6D5F9,train,DCM,True,Siemens,1.0,ES,data/raw/mnms_sample/train/A6D5F9/A6D5F9_sax_es.nii.gz,285292,192x192x10,PIR,1.00x1.00x10.00,True
+M&Ms,A1D9Z7,train,HCM,True,Siemens,1.0,ED,data/raw/mnms_sample/train/A1D9Z7/A1D9Z7_sax_ed.nii.gz,341424,192x192x11,PIR,1.00x1.00x10.00,True
+M&Ms,A1D9Z7,train,HCM,True,Siemens,1.0,ES,data/raw/mnms_sample/train/A1D9Z7/A1D9Z7_sax_es.nii.gz,341102,192x192x11,PIR,1.00x1.00x10.00,True
+M&Ms,A2C0I1,train,HCM,True,Siemens,1.0,ED,data/raw/mnms_sample/train/A2C0I1/A2C0I1_sax_ed.nii.gz,263671,192x192x10,LIP,1.00x1.00x10.00,True
+M&Ms,A2C0I1,train,HCM,True,Siemens,1.0,ES,data/raw/mnms_sample/train/A2C0I1/A2C0I1_sax_es.nii.gz,266731,192x192x10,LIP,1.00x1.00x10.00,True
+M&Ms,A1D0Q7,train,HCM,True,Philips,2.0,ED,data/raw/mnms_sample/train/A1D0Q7/A1D0Q7_sax_ed.nii.gz,330760,192x192x10,PIR,1.00x1.00x10.00,True
+M&Ms,A1D0Q7,train,HCM,True,Philips,2.0,ES,data/raw/mnms_sample/train/A1D0Q7/A1D0Q7_sax_es.nii.gz,330739,192x192x10,PIR,1.00x1.00x10.00,True
+M&Ms,A6M1Q7,train,HCM,True,Philips,2.0,ED,data/raw/mnms_sample/train/A6M1Q7/A6M1Q7_sax_ed.nii.gz,333458,192x192x10,LIP,1.00x1.00x10.00,True
+M&Ms,A6M1Q7,train,HCM,True,Philips,2.0,ES,data/raw/mnms_sample/train/A6M1Q7/A6M1Q7_sax_es.nii.gz,335808,192x192x10,LIP,1.00x1.00x10.00,True
+M&Ms,K3R0Y7,val,HCM,True,GE,4.0,ED,data/raw/mnms_sample/val/K3R0Y7/K3R0Y7_sax_ed.nii.gz,312200,192x192x10,LIP,1.00x1.00x10.00,True
+M&Ms,K3R0Y7,val,HCM,True,GE,4.0,ES,data/raw/mnms_sample/val/K3R0Y7/K3R0Y7_sax_es.nii.gz,313838,192x192x10,LIP,1.00x1.00x10.00,True
+M&Ms,B0L3Y2,test,HCM,True,GE,4.0,ED,data/raw/mnms_sample/test/B0L3Y2/B0L3Y2_sax_ed.nii.gz,400522,192x192x14,LIA,1.00x1.00x10.00,True
+M&Ms,B0L3Y2,test,HCM,True,GE,4.0,ES,data/raw/mnms_sample/test/B0L3Y2/B0L3Y2_sax_es.nii.gz,396026,192x192x14,LIA,1.00x1.00x10.00,True
+M&Ms,J6M5O2,val,HCM,True,Canon,5.0,ED,data/raw/mnms_sample/val/J6M5O2/J6M5O2_sax_ed.nii.gz,370416,192x192x11,LIP,1.00x1.00x10.00,True
+M&Ms,J6M5O2,val,HCM,True,Canon,5.0,ES,data/raw/mnms_sample/val/J6M5O2/J6M5O2_sax_es.nii.gz,368302,192x192x11,LIP,1.00x1.00x10.00,True
+M&Ms,N2O7U5,val,HCM,True,Canon,5.0,ED,data/raw/mnms_sample/val/N2O7U5/N2O7U5_sax_ed.nii.gz,478835,192x192x14,LIP,1.00x1.00x10.00,True
+M&Ms,N2O7U5,val,HCM,True,Canon,5.0,ES,data/raw/mnms_sample/val/N2O7U5/N2O7U5_sax_es.nii.gz,476636,192x192x14,LIP,1.00x1.00x10.00,True
+ACDC,patient061,train,NOR,True,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient061/patient061_sax_ed.nii.gz,260062,192x192x9,LPS,1.00x1.00x10.00,True
+ACDC,patient061,train,NOR,True,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient061/patient061_sax_es.nii.gz,258244,192x192x9,LPS,1.00x1.00x10.00,True
+ACDC,patient062,train,NOR,True,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient062/patient062_sax_ed.nii.gz,260590,192x192x10,LPS,1.00x1.00x10.00,True
+ACDC,patient062,train,NOR,True,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient062/patient062_sax_es.nii.gz,261904,192x192x10,LPS,1.00x1.00x10.00,True
+ACDC,patient063,train,NOR,True,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient063/patient063_sax_ed.nii.gz,234197,192x192x8,LPS,1.00x1.00x10.00,True
+ACDC,patient063,train,NOR,True,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient063/patient063_sax_es.nii.gz,233357,192x192x8,LPS,1.00x1.00x10.00,True
+ACDC,patient001,train,DCM,True,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient001/patient001_sax_ed.nii.gz,304486,192x192x10,LPS,1.00x1.00x10.00,True
+ACDC,patient001,train,DCM,True,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient001/patient001_sax_es.nii.gz,307735,192x192x10,LPS,1.00x1.00x10.00,True
+ACDC,patient002,train,DCM,True,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient002/patient002_sax_ed.nii.gz,310144,192x192x10,LPS,1.00x1.00x10.00,True
+ACDC,patient002,train,DCM,True,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient002/patient002_sax_es.nii.gz,309950,192x192x10,LPS,1.00x1.00x10.00,True
+ACDC,patient003,train,DCM,True,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient003/patient003_sax_ed.nii.gz,292132,192x192x10,LPS,1.00x1.00x10.00,True
+ACDC,patient003,train,DCM,True,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient003/patient003_sax_es.nii.gz,292810,192x192x10,LPS,1.00x1.00x10.00,True
+ACDC,patient021,train,HCM,True,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient021/patient021_sax_ed.nii.gz,283082,192x192x10,LPS,1.00x1.00x10.00,True
+ACDC,patient021,train,HCM,True,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient021/patient021_sax_es.nii.gz,278384,192x192x10,LPS,1.00x1.00x10.00,True
+ACDC,patient022,train,HCM,True,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient022/patient022_sax_ed.nii.gz,183656,192x192x7,LPS,1.00x1.00x10.00,True
+ACDC,patient022,train,HCM,True,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient022/patient022_sax_es.nii.gz,177679,192x192x7,LPS,1.00x1.00x10.00,True
+ACDC,patient023,train,HCM,True,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient023/patient023_sax_ed.nii.gz,256730,192x192x9,LPS,1.00x1.00x10.00,True
+ACDC,patient023,train,HCM,True,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient023/patient023_sax_es.nii.gz,250090,192x192x9,LPS,1.00x1.00x10.00,True
+ACDC,patient041,train,MINF,False,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient041/patient041_sax_ed.nii.gz,194649,192x192x6,LPS,1.00x1.00x10.00,True
+ACDC,patient041,train,MINF,False,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient041/patient041_sax_es.nii.gz,192924,192x192x6,LPS,1.00x1.00x10.00,True
+ACDC,patient042,train,MINF,False,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient042/patient042_sax_ed.nii.gz,253608,192x192x9,LPS,1.00x1.00x10.00,True
+ACDC,patient042,train,MINF,False,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient042/patient042_sax_es.nii.gz,257220,192x192x9,LPS,1.00x1.00x10.00,True
+ACDC,patient081,train,RV,False,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient081/patient081_sax_ed.nii.gz,245597,192x192x8,LPS,1.00x1.00x10.00,True
+ACDC,patient081,train,RV,False,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient081/patient081_sax_es.nii.gz,237859,192x192x8,LPS,1.00x1.00x10.00,True
+ACDC,patient082,train,RV,False,Siemens (Dijon),Dijon_Univ_Hosp,ED,data/raw/acdc_sample/train/patient082/patient082_sax_ed.nii.gz,230218,192x192x8,LPS,1.00x1.00x10.00,True
+ACDC,patient082,train,RV,False,Siemens (Dijon),Dijon_Univ_Hosp,ES,data/raw/acdc_sample/train/patient082/patient082_sax_es.nii.gz,224975,192x192x8,LPS,1.00x1.00x10.00,True

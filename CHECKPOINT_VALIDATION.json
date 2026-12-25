@@ -1,0 +1,46 @@
+{
+  "Triad-SwinB-SimMIM.pth": {
+    "exists": true,
+    "size_bytes": 82125944,
+    "sha256": "d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922",
+    "sha256_match": true,
+    "num_state_dict_keys": 134,
+    "model_params": 18637362,
+    "strict_load": "<All keys matched successfully>",
+    "concat_feature_dim": 1488,
+    "last_stage_feature_dim": 768
+  },
+  "Triad-SwinB-MAE.pth": {
+    "exists": true,
+    "size_bytes": 82123278,
+    "sha256": "1b184cd9ffd9a43a105be3c51382377d96159dc38e9380309a387afee286243c",
+    "sha256_match": true,
+    "num_state_dict_keys": 134,
+    "model_params": 18637362,
+    "strict_load": "<All keys matched successfully>",
+    "concat_feature_dim": 1488,
+    "last_stage_feature_dim": 768
+  },
+  "Triad-PlainConvUNet-SimMIM.pth": {
+    "exists": true,
+    "size_bytes": 56123150,
+    "sha256": "86e21efba811f09942b02b9cd8b27f1b800dc08adb24985627c37ed7b2f9d9db",
+    "sha256_match": true,
+    "num_state_dict_keys": 96,
+    "model_params": 14025120,
+    "strict_load": "<All keys matched successfully>",
+    "concat_feature_dim": 1120,
+    "last_stage_feature_dim": 320
+  },
+  "Triad-PlainConvUNet-MAE.pth": {
+    "exists": true,
+    "size_bytes": 56122358,
+    "sha256": "bb0df9d7ba86ef10ed4bf0c216f8c696f38f4487772d16849350939299e100e5",
+    "sha256_match": true,
+    "num_state_dict_keys": 96,
+    "model_params": 14025120,
+    "strict_load": "<All keys matched successfully>",
+    "concat_feature_dim": 1120,
+    "last_stage_feature_dim": 320
+  }
+}

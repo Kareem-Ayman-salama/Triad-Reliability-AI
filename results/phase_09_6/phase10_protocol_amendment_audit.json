@@ -1,0 +1,31 @@
+{
+  "audit_version": "phase_09_6_independent_audit",
+  "audited_protocol": "results/phase_09_5/phase10_frozen_protocol.json (v3.0_post_phase9_5_frozen_for_phase10)",
+  "generated_utc": "2026-12-23T12:07:00+00:00",
+  "phase10_execution_gate": "HOLD_PENDING_PROTOCOL_V3_1_REMEDIATION",
+  "held_out_executed_in_phase9_6": false,
+  "identified_gaps_in_v3_0": [
+    "Missing checkpoint_path & SHA-256 for all 5 locked models (0 sklearn .pkl/.joblib checkpoints exist for C05b_L2_LogReg or CL_Ridge_Classifier)",
+    "Missing preprocessing_config_hash & src/phase9_5/representation.py SHA-256",
+    "Missing explicit inner-CV policy lock (Phase 9.5 C05b used random StratifiedKFold instead of frozen outer folds)",
+    "Missing ood_scoring_methods and dev-fitted abstention thresholds",
+    "Missing phase10_primary_statistical_test and clean Holm family definition",
+    "Missing prediction_aggregation_policy (logit averaging vs probability averaging under per-fold T*)",
+    "Missing missing_or_invalid_patient_policy and 1-based ACDC vs 0-based M&Ms frame-index assertions",
+    "C05b selected post-hoc on Stage C outer folds with -4.44 pp drop under matched frozen inner CV (0.6340 -> 0.5896)"
+  ],
+  "recommended_v3_1_amendments_before_phase10_launch": {
+    "save_and_hash_all_fitted_models": "Persist and SHA-256 hash 4-fold fitted scalers, classifiers, and inner-OOF R01 temperatures for every Phase 10 candidate (including sklearn Ridge/LogReg pipelines).",
+    "primary_model_candidates": [
+      "C04_160mm_STD_only_4464__FrozenCV_L2_LogReg (4464-d, AUROC=0.8095, NLL=0.7989, zero extra Triad FLOPs)",
+      "C02_96_256mm_GAP_STD_8928__FrozenCV_L2_LogReg (8928-d, BAcc=0.6298, fold_std=0.0577, C1=0.6564)",
+      "C05b_160mm_GAP_STD_8928__FrozenCV_L2_LogReg (8928-d, BAcc=0.5896 matched / 0.6348 Ridge alpha=1000)",
+      "CL_Ridge_Classifier__paired_4464 (C01 baseline)",
+      "B05 (Phase 8 neural baseline + R01)",
+      "P01 (Phase 9 adapter negative control + R01)"
+    ],
+    "mandatory_confounding_control": "Report header-only geometry baseline (n_slices, slice_spacing_mm, slab_thickness_mm, inplane_fov_mm) alongside every image model in Phase 10.",
+    "mandatory_statistical_fix": "Use Phipson-Smyth (k+1)/(B+1) MC p-value floor and separate confirmatory primary Holm family from exploratory calibration/oracle contrasts.",
+    "optional_unexecuted_ablation": "Resume data/processed/phase9_6_mid160_cache (22/155 shards saved) to separate 160 mm FOV effect from cine-motion localization effect."
+  }
+}

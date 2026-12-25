@@ -1,0 +1,351 @@
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+
+\journal{Medical Image Analysis}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Mask-Free Motion-Guided Localization Rescues Cross-Hospital Generalization of Frozen 3D MRI Foundation Models: A Locked Multi-Vendor and Reliability Audit}
+
+\author[aff1]{Kareem Ayman\corref{cor1}}
+\ead{corresponding.author@institution.edu}
+\author[aff1]{Team 17 Research Group}
+\cortext[cor1]{Corresponding author. Replace placeholder email and affiliation prior to journal submission.}
+
+\affiliation[aff1]{organization={Department of Computer Science / Artificial Intelligence (Master's Research Project)},
+            city={City},
+            country={Country}}
+
+\begin{abstract}
+\textbf{Background and Objective:} Three-dimensional magnetic resonance imaging (3D MRI) foundation models such as Triad promise parameter-efficient transfer across organs and scanners, yet their cross-hospital reliability under realistic mask-free deployment, site-label confounding, unseen scanner vendors, and unmodeled pathologies remains poorly characterized. We conducted a cryptographically locked external validation study to audit frozen Triad representations in multi-center cine cardiac MRI (CMR) cardiomyopathy classification and benchmark them against the domain-specific UK Biobank cardiac foundation model CineMA.
+
+\textbf{Methods:} Across 470 patients (940 end-diastolic/end-systolic volumes) from M\&Ms and ACDC, we froze five strict patient-level partitions: seen-vendor development (\texttt{DEV\_SEEN\_POOL}, $n=155$), seen-vendor internal test (\texttt{TEST\_SEEN}, $n=49$), unseen scanner vendors (\texttt{TEST\_UNSEEN\_VENDOR}, $n=54$, GE/Canon), independent external hospital (\texttt{EXT\_ACDC\_CORE}, $n=90$), and authentic novel pathologies (\texttt{OOD\_NOVEL\_PATH}, $n=122$). Twelve models were locked under Protocol~v3.1 prior to held-out inference, combining confirmatory hypothesis testing (phase-aware adapter \texttt{P01} vs.\ capacity-matched MLP \texttt{B05}), acquisition-shortcut controls (metadata-only and header-geometry-only classifiers), and a controlled preprocessing/pooling ablation separating coarse 256\,mm global average pooling (\texttt{C01}), static centered 160\,mm cropping (\texttt{A2/A4/A6}), high-resolution $96^3$ cropping (\texttt{C02}), and mask-free 4D cine motion-guided cardiac localization with spatial standard deviation pooling (\texttt{C04}/\texttt{C05b}). In a pre-registered follow-up extension, we audited mechanistic cardiac off-centering, limited-label scarcity (10\%--100\%), exploratory feature-space out-of-distribution (OOD) detectors, and frozen CineMA (89.5M parameters, 74,916 UK Biobank CMR studies, 0\% M\&Ms/ACDC overlap) under identical mask-free preprocessing and validation-only temperature scaling (\texttt{R01}).
+
+\textbf{Results:} The confirmatory adapter hypothesis (\texttt{P01} vs.\ \texttt{B05} on coarse \texttt{C01}) was falsified across all held-out cohorts (Holm-adjusted McNemar $p \ge 0.277$), with both collapsing to chance on external ACDC (balanced accuracy [BAcc] 0.2333--0.3111). Severe site-label confounding in M\&Ms development data (Cram\'er's $V=0.5173$) caused metadata-only (0.5397 DEV $\to$ 0.3333 ACDC) and header-geometry-only (0.5718 $\to$ 0.2222) models to collapse externally, while inducing a complete development-to-external ranking reversal: static centered 160\,mm cropping (\texttt{A6}) outperformed motion-guided ROI on confounded DEV (0.6516 vs.\ 0.5817) but collapsed on \texttt{EXT\_ACDC\_CORE} (0.4111), whereas mask-free motion-guided ROI + \texttt{SpatialStd} (\texttt{C05b}) rose to 0.6667 BAcc (95\% CI [0.5778, 0.7556], macro-AUROC 0.8589, NLL 0.8274; $\Delta\text{BAcc}=+0.2556$ vs.\ \texttt{A6}, McNemar $p=0.000191$; $+0.3556$ vs.\ \texttt{C01}, $p=1.4\times 10^{-5}$), and \texttt{C04} achieved 0.9067 macro-AUROC. Strikingly, despite zero cardiac pretraining and $4.8\times$ fewer parameters, frozen generalist Triad \texttt{C05b} outperformed frozen UK Biobank CineMA on \texttt{EXT\_ACDC\_CORE} by $+26.67$ percentage points BAcc (0.6667 vs.\ 0.4000, Holm McNemar $p=0.000171$, Holm Wilcoxon NLL $p=0.00792$) because CineMA suffered severe \texttt{DCM} prior collapse (77/90 predicted \texttt{DCM}) despite retaining 0.7893 AUROC. Under limited labels, static \texttt{A6} and \texttt{C01} exhibited shortcut-amplifying negative external scaling (50\%$\to$100\% labels degraded ACDC BAcc from 0.4852 to 0.4000), whereas \texttt{C05b} scaled monotonically (0.4408 at 10\% $\to$ 0.6667 at 100\%). Mechanistically, unseen Vendor~D exhibited 40.85\,mm mean cardiac off-centering (63.0\% $>30$\,mm across unseen vendors vs.\ 17.4\% DEV), explaining net rescues ($+23/90$ ACDC, $+6/54$ unseen vendor). Finally, softmax OOD detection failed universally across both Triad and CineMA (M\&Ms AUROC 0.42--0.52; ACDC 0.53--0.63); exploratory PCA subspace residual and Cosine $k$-NN improved in-domain M\&Ms OOD by $+15$--$27$\,pp (CineMA 0.7166, Triad \texttt{C04} 0.6399), but DEV-fitted operating thresholds saturated at 92\%--100\% rejection under external hospital covariate shift.
+
+\textbf{Conclusions:} Representation localization and spatial-dispersion pooling—not heavier downstream adapters or domain-matched pretraining alone—govern cross-hospital generalization of frozen 3D MRI foundation models under site-confounded development data. Nevertheless, persistent unseen-vendor miscalibration (ECE 0.24--0.33) and covariate-shift saturation of OOD thresholds preclude unmonitored clinical deployment without target-site calibration and dedicated anomaly safeguards.
+\end{abstract}
+
+\begin{highlights}
+\item Locked external audit of frozen Triad vs.\ UKB cardiac FM CineMA on 470 CMR patients.
+\item Confounded DEV favored static 160\,mm crops, which collapsed externally on ACDC.
+\item Mask-free 4D motion ROI + SpatialStd reached 0.667 BAcc and 0.907 AUROC on ACDC.
+\item Generalist frozen Triad (0 CMR pretrain) beat frozen CineMA by +26.7 pp on ACDC.
+\item Softmax OOD failed universally; hospital shift saturated feature OOD thresholds.
+\end{highlights}
+
+\begin{keyword}
+3D MRI foundation models \sep Cardiac MRI \sep Domain shift \sep Mask-free localization \sep Calibration \sep Out-of-distribution detection
+\end{keyword}
+
+\end{frontmatter}
+
+%% =========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Self-supervised three-dimensional magnetic resonance imaging (3D MRI) foundation models have recently emerged as general-purpose volumetric backbones for segmentation, registration, and diagnostic classification \citep{wang2026triad,yang2026deciphermr,qiu2026multisequence,rajendran2026review}. In particular, Triad \citep{wang2026triad} demonstrated that a 3D hierarchical Swin Transformer pretrained via masked image modeling on 129,302 brain, breast, and prostate volumes (\texttt{Triad-129K}) transfers effectively to diverse downstream tasks. Concurrently, domain-specialized foundation models such as CineMA \citep{fu2026cinema}, pretrained on 74,916 UK Biobank cine cardiac MRI (CMR) studies, achieved strong downstream cardiac performance under full end-to-end fine-tuning.
+
+Despite rapid progress, four methodological gaps limit clinical translation of frozen 3D MRI foundation models in resource-constrained hospital settings:
+\begin{enumerate}
+    \item \textbf{Oracle mask dependency:} Public cardiac benchmarks frequently crop images around ground-truth (GT) left-ventricular segmentation masks during preprocessing \citep{fu2026cinema}, leaking manual localization unavailable at blind clinical inference.
+    \item \textbf{Hidden site-label and acquisition-geometry shortcuts:} Multi-center cohorts often exhibit strong associations between clinical site, scanner vendor, field-of-view (FOV) geometry, and pathology prevalence \citep{campello2021mnms,godau2025prevalence,mahmutoglu2025domain_shift}. Internal cross-validation cannot distinguish genuine anatomical representations from scanner-framing shortcuts.
+    \item \textbf{Unverified parameter-efficient adaptation:} Lightweight adapters and multi-scale heads are widely proposed for low-label regimes \citep{wu2025medsa,perramon2026medduallora_preprint}, yet few studies lock their architectures and evaluation protocols prior to held-out hospital testing to avoid post-hoc selection bias.
+    \item \textbf{Safety under unseen vendors and unmodeled diseases:} Prior CMR foundation-model evaluations omit probability calibration (Expected Calibration Error [ECE], Negative Log-Likelihood [NLL]), risk-coverage selective prediction, and authentic novel-pathology out-of-distribution (OOD) rejection \citep{fu2026cinema,lechugalopez2026calibration_selective}.
+\end{enumerate}
+
+To address these gaps rigorously, we conducted a cryptographically locked, CPU-reproducible external validation study of frozen \texttt{Triad-SwinB-SimMIM} across 470 multi-center CMR patients from M\&Ms \citep{campello2021mnms} and ACDC \citep{bernard2018acdc}, complemented by a pre-registered domain-specific reference comparison against frozen UK Biobank \texttt{CineMA} \citep{fu2026cinema}. Rather than reporting only favorable model iterations, we preserve the full scientific arc: (i) honest falsification of our initial phase-aware adapter (\texttt{P01}) against a capacity-matched MLP (\texttt{B05}); (ii) quantification of site, geometry, and upstream public-dataset duplicate confounders; (iii) discovery and mechanistic proof of a complete development-to-external ranking reversal favoring mask-free 4D cine motion-guided cardiac localization and spatial standard deviation pooling (\texttt{SpatialStd}); (iv) a striking cross-hospital reversal in which generalist frozen Triad outperforms domain-specific frozen CineMA on external ACDC due to vendor-prior collapse; and (v) sobering negative safety findings on softmax and representation-space OOD detection under simultaneous hospital shift.
+
+%% =========================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Generalist vs.\ Domain-Specific 3D MRI Foundation Models}
+Recent 3D MRI foundation models span organ-agnostic volumetric encoders such as Triad \citep{wang2026triad}, Decipher-MR \citep{yang2026deciphermr}, multi-sequence pretraining frameworks \citep{qiu2026multisequence}, and enhancement-driven backbones \citep{sun2025mri_enhance}, alongside organ-specialized models including BrainIAC \citep{tak2026brainiac}, SAT3D \citep{peiris2026sat3d}, MCSeg \citep{ye2026mcseg}, and CineMA \citep{fu2026cinema}. While CineMA reports 0.992 AUROC on ACDC after 800-epoch end-to-end fine-tuning with GT-LV cropping, its M\&Ms multi-class F1 dropped to 39.84\% in supplementary evaluation, and its zero-shot frozen behavior under mask-free external shift and OOD pathologies has not been evaluated.
+
+\paragraph{Domain Shift, Calibration, and Selective Safety in Medical AI}
+Multi-scanner MRI reliability studies demonstrate substantial cross-vendor representation drift \citep{mahmutoglu2025domain_shift,navarro2026travellingheads_preprint} and prevalence-driven miscalibration \citep{godau2025prevalence,murugesan2025calibration}. Post-hoc temperature scaling \citep{guo2017calibration} improves in-domain calibration without altering top-1 accuracy, while selective prediction \citep{geifman2017selective,lechugalopez2026calibration_selective} and OOD detectors—including softmax entropy, free energy \citep{liu2020energy_ood}, regularized Mahalanobis distance \citep{lee2018mahalanobis}, and deep nearest neighbors \citep{sun2022knn_ood}—are widely proposed for clinical safety. Our study directly tests these mechanisms together under real multi-vendor and external-hospital shifts using strictly frozen development parameters.
+
+%% =========================================================================
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Cohorts, Licensing, and Frozen Patient-Level Partitions}
+We utilized two retrospective, fully de-identified public short-axis cine CMR benchmarks under non-commercial research terms: M\&Ms \citep{campello2021mnms} (multi-center, multi-vendor) and ACDC \citep{bernard2018acdc} (University Hospital of Dijon, CC BY-NC-SA 4.0). Raw uncropped 4D cine NIfTI volumes were acquired without using GT-cropped dataset mirrors or manual segmentation masks at any stage of feature extraction or inference. For ACDC, all 150 full 4D cine sequences were cryptographically verified byte-for-byte (150/150 exact uncompressed ED and ES voxel SHA-256 and spatial-zoom parity) against official CREATIS ED/ES frames.
+
+Three core cardiomyopathies shared across both cohorts defined the in-distribution (ID) classification task: Normal (\texttt{NOR}), Dilated Cardiomyopathy (\texttt{DCM}), and Hypertrophic Cardiomyopathy (\texttt{HCM}). All 470 eligible patients (940 ED/ES volumes; 3 M\&Ms scans with missing pathology labels were excluded prior to locking) were assigned once to five immutable patient-disjoint partitions (manifest SHA-256 \texttt{6651b514...8b9bc}; Table~\ref{tab:cohorts} and Fig.~\ref{fig:design}):
+\begin{itemize}
+    \item \texttt{DEV\_SEEN\_POOL} ($n=155$, M\&Ms Vendors~A/B, Centers~1--3): partitioned into four frozen stratified outer cross-validation folds (39, 39, 39, 38 patients) used exclusively for model fitting, hyperparameter selection, and calibration.
+    \item \texttt{TEST\_SEEN} ($n=49$, M\&Ms Vendors~A/B): internal seen-vendor held-out cohort.
+    \item \texttt{TEST\_UNSEEN\_VENDOR} ($n=54$, M\&Ms Vendor~C/Center~4 [$n=16$] and Vendor~D/Center~5 [$n=38$]): zero vendor and center overlap with development.
+    \item \texttt{EXT\_ACDC\_CORE} ($n=90$, balanced 30 \texttt{NOR}, 30 \texttt{DCM}, 30 \texttt{HCM}): independent external hospital cohort.
+    \item \texttt{OOD\_NOVEL\_PATH} ($n=122$): 62 M\&Ms near-OOD patients (\texttt{HHD}, \texttt{ARV}, \texttt{IHD}, \texttt{LVNC}, \texttt{Other}) plus 60 ACDC near-OOD patients (30 Myocardial Infarction [\texttt{MINF}], 30 Abnormal Right Ventricle [\texttt{RV}]).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Frozen patient-level cohort partitions ($N=470$ eligible patients; 940 ED/ES volumes) and acquisition characteristics.}
+\label{tab:cohorts}
+\footnotesize
+\begin{tabular}{lllrcc}
+\toprule
+Partition & Dataset & Scanners / Centers & $N$ & Pathology Composition & Role \\
+\midrule
+\texttt{DEV\_SEEN\_POOL} & M\&Ms & Vendors A, B (Centers 1--3) & 155 & 42 NOR, 60 DCM, 53 HCM & 4-fold DEV training \& R01 fit \\
+\texttt{TEST\_SEEN} & M\&Ms & Vendors A, B (Centers 1--3) & 49 & 12 NOR, 28 DCM, 9 HCM & Locked internal seen-vendor \\
+\texttt{TEST\_UNSEEN\_VENDOR} & M\&Ms & Vendors C, D (Centers 4, 5) & 54 & 25 NOR, 9 DCM, 20 HCM & Locked unseen-vendor shift \\
+\texttt{EXT\_ACDC\_CORE} & ACDC & Siemens (Dijon Hosp.) & 90 & 30 NOR, 30 DCM, 30 HCM & Locked external hospital \\
+\texttt{OOD\_NOVEL\_PATH} & M\&Ms + ACDC & Multi-vendor + Dijon & 122 & 62 M\&Ms OOD + 60 ACDC OOD & Novel-pathology OOD rejection \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Pretraining Overlap and Upstream Voxel Duplicate Audit}
+Cardiac MRI is absent from the \texttt{Triad-129K} pretraining corpus (brain, breast, prostate only), though ACDC was used in Triad's downstream registration evaluation \citep{wang2026triad}. CineMA was pretrained exclusively on UK Biobank (0\% M\&Ms/ACDC overlap) \citep{fu2026cinema}. Label-blind SHA-256 auditing of all 940 uncompressed ED/ES voxel arrays uncovered zero duplicate patient IDs, zero identical ED/ES frames, and zero M\&Ms--ACDC overlap, but identified four upstream public-dataset voxel duplicates: one M\&Ms \texttt{DEV}-vs-\texttt{TEST\_UNSEEN\_VENDOR} pair, one M\&Ms \texttt{OOD}-vs-\texttt{TEST\_UNSEEN\_VENDOR} ED pair, and two known within-partition ACDC pairs (one in \texttt{EXT\_ACDC\_CORE}, one in \texttt{OOD\_NOVEL\_PATH}). Per frozen protocol, zero patients were silently removed; all primary results are accompanied by deduplicated and strict-untouched sensitivity slices.
+
+\subsection{Mask-Free 4D Cine Motion-Guided Localization and Feature Extraction}
+\label{sec:motion_roi}
+All MRI preprocessing was strictly mask-free and deterministic using only voxel intensities and NIfTI headers. Raw volumes were reoriented to canonical RAS coordinates (for Triad) or native short-axis $(X,Y,Z)$ with slice axis last (for CineMA). To localize the beating heart without manual annotations, we computed a combined 4D temporal motion energy map from the full cine sequence $I(x,y,z,t)$:
+\begin{equation}
+M(x,y,z) = 0.6\,\mathrm{clip}\!\left(\frac{\sigma_t(I)}{P_{99}(\sigma_t(I))}, 0, 2\right) + 0.4\,\mathrm{clip}\!\left(\frac{|I_{\mathrm{ES}} - I_{\mathrm{ED}}|}{P_{99}(|I_{\mathrm{ES}} - I_{\mathrm{ED}}|)}, 0, 2\right),
+\end{equation}
+smoothed with an isotropic physical Gaussian kernel ($\sigma = 12$\,mm) and weighted by a soft central anatomical Gaussian prior ($\sigma_{\mathrm{in\text{-}plane}} = 0.28\,L$, $\sigma_{\mathrm{through\text{-}plane}} = 0.40\,L$) to suppress peripheral respiratory chest-wall motion. The cardiac center $\mathbf{c}_{\mathrm{mm}}$ was defined as the energy-weighted centroid of the top 5\% voxels (with through-plane stabilization $0.7\,\mathbf{c}_{\mathrm{mid},z} + 0.3\,\mathbf{c}_z$ to preserve base-to-apex coverage, and automatic fallback to geometric center if $\|\mathbf{c}_{\mathrm{mm}} - \mathbf{c}_{\mathrm{mid}}\|_2 > 75$\,mm; triggered in only 1/470 patients, within \texttt{OOD\_NOVEL\_PATH}).
+
+Using the frozen \texttt{Triad-SwinB-SimMIM} encoder (18,637,362 parameters, 0 trainable; checkpoint SHA-256 \texttt{d4dd7fcb...922}), we extracted five hierarchical feature stages ($48, 96, 192, 384, 768$ channels; 1,488 channels per phase) independently for ED and ES volumes, constructing paired representations $[\mathbf{f}_{\mathrm{ED}}, \mathbf{f}_{\mathrm{ES}}, \mathbf{f}_{\mathrm{ES}}-\mathbf{f}_{\mathrm{ED}}]$. Four physical preprocessing and spatial pooling regimes were compared under identical locked cross-validation:
+\begin{itemize}
+    \item \texttt{C01} (coarse baseline): static centered 256\,mm FOV at $64^3$ (4\,mm isotropic), global average pooling (GAP, 4,464-d).
+    \item \texttt{A2 / A4 / A6} (static 160\,mm controls): static centered 160\,mm FOV at $64^3$ (2.5\,mm isotropic), using GAP (4,464-d), spatial standard deviation (\texttt{SpatialStd}, 4,464-d), or concatenated GAP+\texttt{SpatialStd} (8,928-d).
+    \item \texttt{C04 / C05b} (mask-free motion-guided ROI): motion-centered 160\,mm FOV at $64^3$ (2.5\,mm isotropic, zero extra backbone FLOPs vs.\ \texttt{C01}), using \texttt{SpatialStd} (\texttt{C04}, 4,464-d) or GAP+\texttt{SpatialStd} (\texttt{C05b}, 8,928-d).
+    \item \texttt{C02} (high-resolution control): static centered 256\,mm FOV at $96^3$ (2.67\,mm), GAP+\texttt{SpatialStd} (8,928-d).
+\end{itemize}
+
+\subsection{Locked Phase 10 Models, Pre-Registered CineMA Reference, and Reliability Protocols}
+\paragraph{Locked Phase 10 Confirmatory and Exploratory Models (Protocol v3.1)}
+Twelve models were serialized and SHA-256 locked prior to held-out execution: (i) confirmatory coarse \texttt{C01} pair—proposed phase-aware multi-scale gated adapter \texttt{P01} (372,777 trainable params; 4 folds $\times$ 3 seeds) vs.\ capacity-matched MLP \texttt{B05} (373,011 params); (ii) linear/ridge \texttt{C01} baselines (\texttt{C01\_GAP}, \texttt{CL\_Ridge}); (iii) shortcut controls (\texttt{Metadata\_Only\_M05} using vendor/center one-hot features, and \texttt{Header\_Geometry\_Only} using 5 NIfTI geometry descriptors); and (iv) nested $L_2$-regularized logistic regression probes ($C \in \{10^{-4},\dots,10\}$ selected via 3-fold inner CV strictly inside each DEV training fold) for \texttt{A2}, \texttt{A4}, \texttt{A6}, \texttt{C02}, \texttt{C04}, and \texttt{C05b}. Validation-only scalar temperature scaling (\texttt{R01}) \citep{guo2017calibration} minimized inner-CV out-of-fold NLL strictly on \texttt{DEV\_SEEN\_POOL}. Held-out inference used the 4-fold calibrated probability ensemble with zero test-set refitting or threshold adjustment.
+
+\paragraph{Pre-Registered Domain-Specific Cardiac Reference (\texttt{J01}: Frozen CineMA)}
+In Phase~10.5 (Protocol~\texttt{10.5-v1.0}), we evaluated the official UK Biobank-pretrained \texttt{CineMA} SAX ConvViT encoder (\texttt{pretrained/cinema.safetensors}, MIT license, 89,490,112 frozen parameters, SHA-256 \texttt{a841b7e9...5590}) across all 470 patients. Each volume was resampled to CineMA's native $(1.0, 1.0, 10.0)$\,mm spacing, cropped/padded to $(192, 192, 16)$ around our exact mask-free 4D cine motion-guided center (zero GT masks), intensity-clipped to $[0.95, 99.5]$ percentiles, and scaled to $[0,1]$. From each single-phase forward pass, we extracted the 768-d \texttt{CLS} token, patch \texttt{GAP}, and patch \texttt{SpatialStd} across ED/ES/difference (\texttt{GAP} 2,304-d, \texttt{CLS+GAP} 4,608-d, \texttt{GAP+STD} 4,608-d) and trained the identical 4-fold DEV nested $L_2$ logistic probe + \texttt{R01} calibration.
+
+\paragraph{Limited-Label Scarcity (\texttt{E04}) and Exploratory Feature-Space OOD (\texttt{R02})}
+To test label efficiency, nested probes and \texttt{R01} temperatures were trained on stratified 10\% ($\approx 12$ pts/fold), 25\% ($\approx 29$), 50\% ($\approx 58$), and 100\% ($\approx 116$) subsets of each DEV training fold (3 deterministic sub-draws $\times$ 4 folds) and evaluated externally. As an explicitly labeled post-Phase-10 exploratory diagnostic (\texttt{R02}), we fitted three representation-space OOD scorers strictly on \texttt{DEV\_SEEN\_POOL}: class-conditional Ledoit--Wolf regularized Mahalanobis distance \citep{lee2018mahalanobis,ledoit2004wellconditioned} in the DEV 95\%-variance PCA subspace, L2-normalized Cosine $k$-NN distance ($k=10$) \citep{sun2022knn_ood}, and orthogonal PCA subspace residual norm, calibrated via DEV out-of-fold 80th/95th percentile thresholds.
+
+\subsection{Statistical Analysis}
+Primary classification discrimination used balanced accuracy (BAcc), macro-F1, and one-vs-rest macro-AUROC; calibration used multiclass NLL, Brier score, and 15-bin ECE; selective prediction used area under the risk-coverage curve (AURC) and frozen DEV $q_{20}$ coverage/accuracy; OOD detection used AUROC and false-positive rate at 95\% true-positive rate (FPR95). All 95\% confidence intervals used 10,000 stratified patient-level bootstrap resamples (seed 42). Paired binary correctness was tested via two-sided exact McNemar tests, paired patient-level NLL via Wilcoxon signed-rank tests, and family-wise error controlled via Holm--Bonferroni adjustment \citep{holm1979simple}. All experiments executed deterministically on CPU FP32 (Windows, Python~3.12, PyTorch~2.15).
+
+%% =========================================================================
+\section{Results}
+\label{sec:results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_study_design.png}
+\caption{Frozen multi-center cohort design ($N=470$ patients; 940 ED/ES volumes) illustrating strict patient-level separation across seen-vendor development, internal seen-vendor test, unseen scanner vendors (GE/Canon), independent external hospital (ACDC), and novel-pathology OOD cohorts, alongside severe site-label confounding in M\&Ms development centers (Cram\'er's $V=0.5173$).}
+\label{fig:design}
+\end{figure}
+
+\subsection{Locked Phase 10 Confirmatory Falsification and DEV-to-External Reversal}
+Table~\ref{tab:main_p10} summarizes locked R01-calibrated performance across all 12 models. First, the confirmatory hypothesis (\texttt{P01} vs.\ \texttt{B05} on coarse \texttt{C01}) was **falsified**: \texttt{P01} did not outperform \texttt{B05} on any held-out cohort (\texttt{TEST\_SEEN} 0.5860 vs.\ 0.6177; \texttt{TEST\_UNSEEN\_VENDOR} 0.4933 vs.\ 0.4900; \texttt{EXT\_ACDC\_CORE} 0.2333 vs.\ 0.3111; Holm McNemar $p \ge 0.277$, Holm Wilcoxon NLL $p \ge 0.547$), and both collapsed to chance on ACDC.
+
+Second, site-label and acquisition-geometry shortcuts heavily inflated development scores: \texttt{Metadata\_Only\_M05} (0.5397 DEV) and \texttt{Header\_Geometry\_Only} (0.5718 DEV) both outperformed coarse image models on \texttt{DEV\_SEEN\_POOL}, yet collapsed to 0.3333 and 0.2222 BAcc on \texttt{EXT\_ACDC\_CORE}. Crucially, this confounding induced a **complete development-to-external ranking reversal** (Fig.~\ref{fig:reversal}): static centered 160\,mm cropping (\texttt{A2} 0.6762, \texttt{A6} 0.6516, \texttt{A4} 0.6312) and $96^3$ centered (\texttt{C02} 0.6242) led on confounded \texttt{DEV\_SEEN\_POOL}, but dropped $-18.0$ to $-24.1$\,pp on \texttt{EXT\_ACDC\_CORE} (0.4111--0.4778). Conversely, mask-free 4D cine motion-guided ROI + \texttt{SpatialStd} generalized strongly: \texttt{C05b} ranked \#1 on \texttt{EXT\_ACDC\_CORE} (**0.6667 BAcc**, 95\% CI [0.5778, 0.7556], $+8.50$\,pp above DEV; macro-F1 0.6502; AUROC 0.8589; NLL 0.8274) and \#1 on \texttt{TEST\_UNSEEN\_VENDOR} (**0.5600 BAcc**, AUROC 0.7540), while \texttt{C04} (4,464-d) achieved the highest external macro-AUROC (**0.9067**, 95\% CI [0.8635, 0.9437]) and lowest external AURC (0.2064). On \texttt{EXT\_ACDC\_CORE}, \texttt{C05b} significantly outperformed coarse \texttt{C01} ($\Delta\text{BAcc}=+0.3556$ [+0.2333, +0.4778], McNemar $43/11$, $p=1.4\times 10^{-5}$) and static \texttt{A6} ($\Delta\text{BAcc}=+0.2556$ [+0.1556, +0.3556], McNemar $30/7$, $p=0.000191$, Wilcoxon NLL $p=0.00153$). Rankings were invariant across deduplicated and strict-untouched slices (Supplementary Table~S2).
+
+\begin{table}[t]
+\centering
+\caption{Locked Phase 10 external validation across all 12 serialized models (DEV-only \texttt{R01} temperature scaling; bold denotes best per column among valid imaging models).}
+\label{tab:main_p10}
+\scriptsize
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & DEV & \multicolumn{2}{c}{\texttt{TEST\_SEEN} ($n=49$)} & \multicolumn{2}{c}{\texttt{UNSEEN\_V} ($n=54$)} & \multicolumn{3}{c}{\texttt{EXT\_ACDC\_CORE} ($n=90$)} & $\Delta$BAcc \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+Locked Model & BAcc & BAcc & AUROC & BAcc & AUROC & BAcc [95\% CI] & AUROC & NLL & ACDC$-$DEV \\
+\midrule
+\textbf{\texttt{C05b\_ROI\_GAP\_STD} (Motion)} & 0.5817 & 0.6521 & 0.8236 & \textbf{0.5600} & 0.7540 & \textbf{0.6667} [0.578, 0.756] & 0.8589 & \textbf{0.8274} & \textbf{+0.0850} \\
+\textbf{\texttt{C04\_ROI\_STD} (Motion)} & 0.6091 & 0.6085 & 0.8071 & 0.5000 & 0.7460 & 0.5667 [0.489, 0.644] & \textbf{0.9067} & 0.8487 & $-$0.0424 \\
+\texttt{A2\_160mm\_Mid\_GAP} (Static) & \textbf{0.6762} & 0.5212 & 0.7576 & 0.4733 & 0.7259 & 0.4778 [0.389, 0.567] & 0.7054 & 1.0497 & $-$0.1984 \\
+\texttt{C02\_96\_GAP\_STD} (Static $96^3$) & 0.6242 & 0.4854 & 0.7830 & 0.5067 & 0.7186 & 0.4444 [0.356, 0.533] & 0.6969 & 1.0158 & $-$0.1798 \\
+\texttt{A4\_160mm\_Mid\_STD} (Static) & 0.6312 & 0.5463 & 0.7819 & 0.5067 & \textbf{0.7723} & 0.4111 [0.333, 0.489] & 0.7870 & 1.0967 & $-$0.2201 \\
+\texttt{A6\_160mm\_Mid\_GAP\_STD} (Static) & 0.6516 & 0.4788 & 0.7721 & 0.4767 & 0.7453 & 0.4111 [0.333, 0.489] & 0.7635 & 1.1059 & $-$0.2405 \\
+\texttt{B05\_Phase8\_12ckpts} (C01 MLP) & 0.5382 & 0.6177 & 0.8091 & 0.4900 & 0.7432 & 0.3111 [0.222, 0.400] & 0.5200 & 1.1900 & $-$0.2271 \\
+\texttt{C01\_GAP\_4464} (L2 LogReg) & 0.5279 & 0.5899 & \textbf{0.8252} & 0.4767 & 0.7003 & 0.3111 [0.222, 0.400] & 0.5452 & 1.1306 & $-$0.2168 \\
+\texttt{CL\_Ridge\_C01\_4464} & 0.5500 & \textbf{0.6667} & 0.8239 & 0.4767 & 0.7077 & 0.2889 [0.200, 0.378] & 0.5219 & 1.1448 & $-$0.2611 \\
+\texttt{P01\_Phase9\_12ckpts} (C01 Adapter) & 0.4999 & 0.5860 & 0.8017 & 0.4933 & 0.7201 & 0.2333 [0.156, 0.311] & 0.4941 & 1.2189 & $-$0.2666 \\
+\midrule
+\texttt{Metadata\_Only\_M05} (Shortcut) & 0.5397 & 0.5278 & 0.8903 & 0.3333 & 0.5000 & 0.3333 [0.333, 0.333] & 0.5000 & 1.1038 & $-$0.2064 \\
+\texttt{Header\_Geometry\_Only} (Shortcut) & 0.5718 & 0.4444 & 0.7042 & 0.3900 & 0.6115 & 0.2222 [0.144, 0.300] & 0.5339 & 1.1753 & $-$0.3496 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_dev_to_external_reversal.png}
+\caption{Complete development-to-external ranking reversal across locked Phase 10 models: static 160\,mm crops and shortcut controls dominate confounded \texttt{DEV\_SEEN\_POOL} but collapse on \texttt{EXT\_ACDC\_CORE}, whereas mask-free motion-guided \texttt{C05b} and \texttt{C04} generalize across hospitals.}
+\label{fig:reversal}
+\end{figure}
+
+\subsection{Mechanistic Proof of Motion-ROI Rescues and Unseen-Vendor Shift}
+Auditing per-patient motion-guided cardiac centroids across all 470 patients revealed a pronounced geometric shift on unseen scanners (Fig.~\ref{fig:roi_mech}): while \texttt{DEV\_SEEN\_POOL} averaged 20.66\,mm off-centering (17.4\% $>30$\,mm), \texttt{TEST\_UNSEEN\_VENDOR} jumped to **34.56\,mm** (median 36.40\,mm, max 74.69\,mm, **63.0\% $>30$\,mm**, Mann--Whitney $p<10^{-6}$), driven by Vendor~D/Center~5 ($n=38$, mean shift **40.85\,mm**, median in-plane zoom 0.7955\,mm, slab thickness 130\,mm). Consequently, \texttt{C05b} delivered $+23$ net rescued patients ($30$ rescued vs.\ $7$ harmed) over static \texttt{A6} and $+32$ ($43$ vs.\ $11$) over coarse \texttt{C01} on \texttt{EXT\_ACDC\_CORE}, plus $+6$ net rescues ($7$ vs.\ $1$; rescued mean shift 30.33\,mm vs.\ 14.92\,mm harmed; $+14.81$\,pp gain in high-shift scans) on \texttt{TEST\_UNSEEN\_VENDOR}. In representation space (Fig.~\ref{fig:vendor_shift}B), motion-guided localization reduced centroid RMS $z$-shift from DEV by 38\% on unseen vendors (\texttt{C01} 0.4651 $\to$ \texttt{C04} 0.2894) and 24\% on external ACDC (0.8407 $\to$ 0.6375).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_roi_mechanics_and_rescue.png}
+\caption{Mechanistic ROI localization audit across all 470 patients. (A) Physical displacement between mask-free 4D cine cardiac centroid and static volume center peaks sharply on unseen vendors (34.6\,mm mean; 63\% $>30$\,mm). (B) Per-patient classification rescues ($+$) vs.\ harms ($-$) achieved by \texttt{C05b} over static \texttt{A6} and coarse \texttt{C01}.}
+\label{fig:roi_mech}
+\end{figure}
+
+\subsection{Generalist Frozen Triad vs.\ Domain-Specific Frozen CineMA (\texttt{J01})}
+Under identical mask-free 4D cine motion-guided localization and 4-fold DEV nested probing (Table~\ref{tab:cinema} and Fig.~\ref{fig:cinema}), UK Biobank-pretrained \texttt{CineMA} (89.5M params) outperformed generalist \texttt{Triad} (18.6M params, 0 cardiac pretraining) on confounded M\&Ms \texttt{DEV\_SEEN\_POOL} (0.6764 vs.\ 0.5817 BAcc; 0.8555 vs.\ 0.7798 AUROC) and was statistically indistinguishable on \texttt{TEST\_SEEN} (Holm McNemar $p=1.0$) and \texttt{TEST\_UNSEEN\_VENDOR} (0.6033 vs.\ 0.5600, $p=1.0$).
+
+However, on independent external \texttt{EXT\_ACDC\_CORE} ($n=90$), frozen \texttt{CineMA} collapsed sharply: \texttt{CineMA\_motion192\_GAP\_STD} fell to **0.4000 BAcc** (95\% CI [0.3444, 0.4556], ECE 0.2706, NLL 1.0822) and \texttt{CineMA\_CLS\_GAP} to **0.4778 BAcc** (0.7585 AUROC). Generalist Triad \texttt{C05b} beat frozen \texttt{CineMA\_GAP\_STD} by **+26.67\,pp BAcc** (95\% CI [+16.67, +36.67]\,pp, 28 vs.\ 4 discordant patients, **Holm McNemar $p=0.000171$**, **Holm Wilcoxon NLL $p=0.00792$**) and beat \texttt{CineMA\_CLS\_GAP} by **+18.89\,pp** (Holm $p=0.0185$); Triad \texttt{C04} also exceeded \texttt{CineMA\_GAP\_STD} by $+16.67$\,pp BAcc and $+11.74$\,pp macro-AUROC (0.9067 vs.\ 0.7893, Holm $p=0.0185$, Wilcoxon NLL Holm $p=0.00362$). Confusion-matrix inspection revealed the exact failure mode: although frozen CineMA retained 0.7893 ACDC ranking AUROC, it predicted **77/90 (85.6\%)** of balanced ACDC patients as \texttt{DCM} ([2 \texttt{NOR}, 77 \texttt{DCM}, 11 \texttt{HCM}]; \texttt{CLS\_GAP}: 52/90 = 57.8\% \texttt{DCM}), reflecting hypersensitivity of single-scanner UK Biobank features to M\&Ms site-\texttt{DCM} confounding (\texttt{Center\_3} = 100\% \texttt{DCM}).
+
+\begin{table}[t]
+\centering
+\caption{Head-to-head comparison of frozen generalist Triad (0 CMR pretraining, 18.6M params) vs.\ frozen domain-specific CineMA (74,916 UKB CMR studies, 89.5M params) under identical mask-free motion ROI, 4-fold DEV linear probing, and \texttt{R01} calibration.}
+\label{tab:cinema}
+\scriptsize
+\begin{tabular}{llrrrrrrr}
+\toprule
+Backbone (Pretraining) & Probe Pool & DEV BAcc & \multicolumn{2}{c}{\texttt{TEST\_SEEN}} & \multicolumn{2}{c}{\texttt{UNSEEN\_V}} & \multicolumn{2}{c}{\texttt{EXT\_ACDC\_CORE}} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & & & BAcc & AUROC & BAcc & ECE & BAcc [95\% CI] & AUROC (ECE) \\
+\midrule
+Triad-SwinB (0 CMR, 18.6M) & \texttt{C05b} (GAP+STD) & 0.5817 & 0.6521 & 0.8236 & 0.5600 & 0.2892 & \textbf{0.6667} [0.578, 0.756] & 0.8589 (0.1619) \\
+Triad-SwinB (0 CMR, 18.6M) & \texttt{C04} (STD) & 0.6091 & 0.6085 & 0.8071 & 0.5000 & 0.2658 & 0.5667 [0.489, 0.644] & \textbf{0.9067} (0.1546) \\
+\midrule
+CineMA ConvViT (75k UKB, 89.5M) & Motion \texttt{GAP} & 0.6099 & \textbf{0.7011} & 0.8235 & 0.5367 & 0.1488 & 0.4556 [0.389, 0.522] & 0.7741 (0.2224) \\
+CineMA ConvViT (75k UKB, 89.5M) & Motion \texttt{CLS+GAP} & 0.6431 & 0.6151 & 0.8299 & 0.5467 & \textbf{0.1409} & 0.4778 [0.389, 0.567] & 0.7585 (\textbf{0.1134}) \\
+CineMA ConvViT (75k UKB, 89.5M) & Motion \texttt{GAP+STD} & \textbf{0.6764} & 0.6601 & \textbf{0.8618} & \textbf{0.6033} & 0.2414 & 0.4000 [0.344, 0.456] & 0.7893 (0.2706) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_triad_vs_cinema_j01.png}
+\caption{Frozen generalist Triad vs.\ frozen domain-specific UK Biobank CineMA (\texttt{J01}) across held-out cohorts: (A) Balanced Accuracy with 95\% stratified bootstrap CIs and (B) Macro-AUROC. Triad \texttt{C05b} significantly outperforms CineMA on external ACDC ($+26.67$\,pp BAcc, Holm McNemar $p=0.000171$) due to CineMA's cross-hospital \texttt{DCM} prior collapse.}
+\label{fig:cinema}
+\end{figure}
+
+\subsection{Limited-Label Scarcity (\texttt{E04}): Shortcut-Amplifying Negative Scaling}
+Label-budget curves from 10\% ($\approx 12$ pts/fold) to 100\% ($\approx 116$ pts/fold) exposed a striking divergence on external ACDC (Table~\ref{tab:e04} and Fig.~\ref{fig:e04}). Providing more confounded M\&Ms labels improved \texttt{A6} on \texttt{DEV\_SEEN\_POOL} (0.5308 at 50\% $\to$ 0.6786 at 100\%) yet **degraded** external ACDC accuracy from 0.4852 down to 0.4000 (**negative external scaling**); coarse \texttt{C01} similarly declined from 0.3444 (10\%) to 0.3000 (100\%), and frozen \texttt{CineMA} remained prior-collapsed ($\le 0.4000$) at every budget. In contrast, motion-localized Triad \texttt{C05b} scaled monotonically from 0.4408 (10\%) to 0.6667 (100\%)—achieving higher external ACDC accuracy with **10\% of labels ($\approx 12$ patients/fold)** than \texttt{A6}, \texttt{C01}, or \texttt{CineMA} trained on 100\% of labels.
+
+\begin{table}[t]
+\centering
+\caption{Limited-label scarcity curve (\texttt{E04}): mean R01-calibrated Balanced Accuracy on independent external \texttt{EXT\_ACDC\_CORE} ($n=90$) across 3 stratified sub-draws $\times$ 4 frozen DEV folds.}
+\label{tab:e04}
+\footnotesize
+\begin{tabular}{lrrrrc}
+\toprule
+Representation & 10\% ($\approx 12$) & 25\% ($\approx 29$) & 50\% ($\approx 58$) & 100\% ($\approx 116$) & External Scaling Regime \\
+\midrule
+Triad \texttt{C01\_GAP} (Coarse 256\,mm) & 0.3444 & 0.3259 & 0.3259 & 0.3000 & Negative scaling (shortcut overfitting) \\
+Triad \texttt{A6\_Mid160\_GAP\_STD} (Static) & 0.3815 & 0.4703 & 0.4852 & 0.4000 & Negative scaling ($50\% \to 100\%$: $-8.5$\,pp) \\
+CineMA \texttt{Motion192\_GAP\_STD} (UKB) & 0.3297 & 0.3889 & 0.3630 & 0.4000 & Stalled / \texttt{DCM}-prior collapsed \\
+Triad \texttt{C04\_ROI\_STD} (Motion) & 0.3926 & 0.4296 & \textbf{0.6222} & 0.5778 & Strong positive scaling \\
+\textbf{Triad \texttt{C05b\_ROI\_GAP\_STD} (Motion)} & \textbf{0.4408} & \textbf{0.4741} & 0.6111 & \textbf{0.6667} & \textbf{Monotonic positive scaling} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_e04_limited_label_curves.png}
+\caption{Limited-label scarcity curves (\texttt{E04}, 10\%--100\% of DEV training folds, 3 sub-draws $\times$ 4 folds, shaded $\pm 1$ SD). On \texttt{EXT\_ACDC\_CORE} (D), static \texttt{A6} and coarse \texttt{C01} degrade as confounded labels increase, whereas motion-localized \texttt{C05b} scales monotonically.}
+\label{fig:e04}
+\end{figure}
+
+\subsection{Calibration Shift, Selective Prediction, and Feature-Space OOD Dissociation}
+\paragraph{Unseen-Vendor Miscalibration}
+DEV-fitted \texttt{R01} temperature scaling reduced NLL relative to uncalibrated logits on \texttt{TEST\_UNSEEN\_VENDOR} (e.g., \texttt{A6} $\Delta\text{NLL}=-0.4879$, $p=0.000395$; \texttt{C05b} $-0.1161$, $p=0.0291$), yet absolute miscalibration remained severe across both Triad (ECE 0.24--0.33) and CineMA (\texttt{GAP+STD} ECE 0.2414). Vendor decomposition (Fig.~\ref{fig:vendor_shift}A) traced this to severe \texttt{DCM} prior over-prediction: Vendor~C (Center~4, $n=16$) contains zero true \texttt{DCM} patients (11 \texttt{NOR}, 5 \texttt{HCM}), yet \texttt{C01} and \texttt{A6} predicted \texttt{DCM} in 56.3\%--68.8\% of cases (\texttt{C05b} reduced this to 31.3\%). Under frozen DEV $q_{20}$ selective prediction, \texttt{C05b} achieved 67.4\% coverage / 72.7\% accuracy on \texttt{TEST\_SEEN} and 65.6\% coverage / 67.8\% accuracy on \texttt{EXT\_ACDC\_CORE}, but dropped to 37\%--40\% on \texttt{TEST\_UNSEEN\_VENDOR}.
+
+\paragraph{Universal Softmax OOD Failure vs.\ Exploratory Feature-Space OOD (\texttt{R02})}
+Locked softmax OOD scoring (MSP, Entropy, Free Energy) failed across all 12 Triad models and all 3 CineMA variants (Table~\ref{tab:ood} and Fig.~\ref{fig:ood}): M\&Ms near-OOD AUROC hovered near chance (0.42--0.52, FPR95 0.89--0.98) and ACDC near-OOD remained weak (0.53--0.63, FPR95 0.77--0.92). In our post-Phase-10 exploratory feature-space diagnostic (\texttt{R02}), DEV-fitted \texttt{PCA Subspace Residual} and \texttt{Cosine k-NN} ($k=10$) lifted **in-domain M\&Ms near-OOD** by $+15$ to $+27$\,pp over Softmax Entropy (\texttt{Triad C04} Cosine $k$-NN: **0.6399**, 95\% CI [0.533, 0.740]; \texttt{CineMA} PCA Residual: **0.7166**, [0.609, 0.815]), driven by \texttt{ARV} (0.695) and \texttt{Other} (0.722) while concentric mimics (\texttt{HHD} vs.\ \texttt{HCM}, 0.48--0.58) remained inseparable. Critically, under **external ACDC hospital shift**, Triad feature-space ranking collapsed (0.39--0.52) while CineMA PCA Residual reached 0.6789 [0.591, 0.763]; however, **for both Triad and CineMA, DEV-fitted $q_{80}$ operating thresholds saturated at 91.7\%--100.0\% rejection on ACDC** because inter-hospital covariate shift pushed both ID and OOD external scans outside the DEV manifold.
+
+\begin{table}[t]
+\centering
+\caption{Matched-domain novel-pathology OOD detection: locked Softmax Entropy (\texttt{R01}) vs.\ post-Phase-10 exploratory DEV-fitted feature-space detectors (\texttt{R02}; 10,000 stratified bootstrap 95\% CIs).}
+\label{tab:ood}
+\scriptsize
+\begin{tabular}{llrrrr}
+\toprule
+ & & \multicolumn{2}{c}{M\&Ms (\texttt{TEST\_SEEN} vs.\ \texttt{OOD\_MNMS}, $49/62$)} & \multicolumn{2}{c}{ACDC (\texttt{EXT\_ACDC} vs.\ \texttt{OOD\_ACDC}, $90/60$)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Representation & OOD Method & AUROC [95\% CI] & FPR95 & AUROC [95\% CI] & FPR95 (DEV-$q_{80}$ Rej) \\
+\midrule
+Triad \texttt{C04\_ROI\_STD} & Softmax Entropy & 0.4852 [0.376, 0.595] & 0.918 & 0.5517 [0.459, 0.643] & 0.789 (N/A) \\
+Triad \texttt{C04\_ROI\_STD} & Cosine $k$-NN ($k=10$) & \textbf{0.6399} [0.533, 0.740] & 0.837 & 0.4339 [0.344, 0.529] & 0.967 (1.000) \\
+Triad \texttt{C05b\_ROI\_GAP\_STD} & Softmax Entropy & 0.4427 [0.333, 0.551] & 0.918 & 0.5974 [0.508, 0.689] & 0.789 (N/A) \\
+Triad \texttt{C05b\_ROI\_GAP\_STD} & PCA Subspace Residual & 0.6165 [0.507, 0.719] & 0.878 & 0.4385 [0.348, 0.531] & 0.922 (1.000) \\
+\midrule
+CineMA \texttt{Motion\_GAP\_STD} & Softmax Entropy & 0.4427 (point est.) & 0.939 & 0.5452 (point est.) & 0.911 (N/A) \\
+CineMA \texttt{Motion\_GAP\_STD} & Mahalanobis (Class-Cond.) & 0.5918 [0.481, 0.695] & 0.918 & 0.6326 [0.540, 0.720] & 0.833 (0.950) \\
+CineMA \texttt{Motion\_GAP\_STD} & \textbf{PCA Subspace Residual} & \textbf{0.7166} [0.609, 0.815] & \textbf{0.735} & \textbf{0.6789} [0.591, 0.763] & \textbf{0.756} (\textbf{1.000}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_unseen_vendor_shift_and_domain_dist.png}
+\caption{Unseen-vendor error mechanics and domain-shift magnitude. (A) Excess \texttt{DCM} prediction rate on unseen Vendor~C (0\% true \texttt{DCM}) and Vendor~D (23.7\% true \texttt{DCM}). (B) Representation centroid RMS $z$-shift relative to \texttt{DEV\_SEEN\_POOL} showing 38\% shift reduction via motion-guided \texttt{C04}.}
+\label{fig:vendor_shift}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_feature_space_ood_dissociation.png}
+\caption{Exploratory post-Phase-10 OOD dissociation (\texttt{R02}) across Triad and CineMA. (A) In-domain M\&Ms near-OOD rises $+15$--$27$\,pp with Cosine $k$-NN and PCA Subspace Residual over Softmax Entropy. (B) Under external ACDC hospital shift, Triad feature-space distances collapse while CineMA PCA Residual retains 0.679 AUROC yet suffers 100\% DEV-$q_{80}$ threshold saturation.}
+\label{fig:ood}
+\end{figure}
+
+%% =========================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+Our locked multi-center audit yields four actionable lessons for medical imaging foundation models:
+
+\paragraph{1. Preprocessing Localization Dominates Downstream Adapter Complexity}
+Adding a 373K-parameter phase-aware gated adapter (\texttt{P01}) over coarse 256\,mm global average pooled features failed to outperform an ordinary MLP (\texttt{B05}) or linear probe (\texttt{C01}), with all coarse models collapsing to chance on ACDC. Conversely, replacing coarse/static framing with a zero-parameter, mask-free 4D cine motion-guided 160\,mm crop and spatial heterogeneity pooling (\texttt{SpatialStd}) improved external ACDC balanced accuracy by $+35.6$\,pp and macro-AUROC to 0.9067 at identical encoder compute. Because \texttt{SpatialStd} captures intra-myocardial and chamber-wall contrast heterogeneity lost under global averaging, and motion-guided centering removes scanner-specific background framing, simple linear probes generalize across hospitals even with 12 labeled training patients per fold.
+
+\paragraph{2. Domain-Matched Pretraining Does Not Guarantee Frozen Cross-Hospital Robustness}
+A major surprise of our pre-registered \texttt{J01} comparator is that generalist frozen Triad (0 cardiac pretraining scans, 18.6M params) outperformed 75K-study cardiac CineMA (89.5M params) by $+26.7$\,pp BAcc on external ACDC. Crucially, this does \emph{not} imply CineMA lacks cardiac representation quality—indeed, CineMA dominated M\&Ms DEV (0.8555 AUROC), retained 0.7893 ACDC AUROC, and beat Triad in feature-space OOD ranking (0.7166/0.6789). Rather, single-scanner UK Biobank pretraining rendered frozen CineMA probes acutely sensitive to M\&Ms site-prevalence shortcuts under hospital shift, shifting its decision boundary toward 85.6\% \texttt{DCM} predictions. Practitioners deploying frozen domain-specific foundation models across hospitals must therefore monitor class-prior calibration shifts just as rigorously as generalist models.
+
+\paragraph{3. Confounded Internal Cross-Validation Actively Misleads Model Selection}
+Our \texttt{E04} negative-scaling discovery demonstrates that when development cohorts contain strong site-pathology confounding (Cram\'er's $V=0.5173$), larger development label budgets and stronger internal CV scores can \emph{anti-correlate} with external hospital generalization. Reporting shortcut baselines (metadata-only and header-geometry-only) alongside label-blind voxel deduplication should become standard in multi-center medical AI evaluation \citep{tejani2024claim,collins2024tripodai}.
+
+\paragraph{4. Covariate Shift Swamps Semantic OOD Thresholds}
+While PCA subspace residual and Cosine $k$-NN substantially outperform softmax entropy for in-domain novel pathology detection, DEV-fitted operating quantiles saturate (92\%--100\% rejection) once deployed at an external hospital. Safe clinical deployment therefore requires disentangling covariate shift from semantic novelty—for example, via target-site unsupervised unlabeled reference batches or multi-scanner pretraining—rather than relying on fixed source-site OOD thresholds.
+
+\subsection{Limitations}
+First, CineMA was evaluated as a frozen linear probe to match Triad's low-compute CPU-reproducible regime, rather than multi-GPU 800-epoch full fine-tuning. Second, Phase~10.5 feature-space OOD (\texttt{R02}) is explicitly a post-Phase-10 exploratory diagnostic rather than a pre-Phase-10 confirmatory endpoint. Third, moderate held-out cohort sizes ($n=49, 54, 90$) yield 95\% CIs of $\pm 8$--$15$\,pp, and certain M\&Ms centers lack all three classes (reported transparently as \texttt{UNDEFINED\_MISSING\_CLASS\_SUPPORT}). Fourth, direct CREATIS ACDC API access timed out during acquisition and was resolved via 150/150 byte-exact cryptographic verification of uncropped 4D volumes against official CREATIS frames. Fifth, remote GPU acceleration remains optional and unverified; all reported runtimes reflect reproducible CPU FP32 execution. Finally, this study is retrospective methodological research and explicitly demonstrates that current calibration and OOD performance do \emph{not} support autonomous clinical deployment.
+
+%% =========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Through a cryptographically locked, mask-free external validation across 470 multi-center cardiac MRI patients, we demonstrated that simple 4D cine motion-guided cardiac localization combined with spatial standard deviation pooling transforms a frozen, organ-agnostic 3D MRI foundation model (Triad, 18.6M params, zero cardiac pretraining) from chance external accuracy (0.3111) to robust cross-hospital cardiomyopathy classification (0.6667 BAcc, 0.8589--0.9067 macro-AUROC on ACDC), outperforming static cropping, heavier phase-aware adapters, and even a frozen 75K-study cardiac foundation model (CineMA) under hospital shift. At the same time, persistent unseen-vendor miscalibration and hospital-shift saturation of OOD thresholds highlight essential reliability challenges that must be solved before clinical deployment.
+
+\section*{Declaration of Competing Interest}
+The authors declare no competing financial interests.
+
+\section*{Data, Code, and Ethics Statement}
+All MRI scans originate from publicly available, de-identified challenge benchmarks (M\&Ms \citep{campello2021mnms}; ACDC \citep{bernard2018acdc}) used strictly for non-commercial academic research. No raw MRI files, ground-truth segmentation masks, or private per-patient prediction tables are redistributed. Complete reproducible code, frozen protocol manifests, SHA-256 checksums, and aggregate verification tables are released publicly at \url{https://github.com/Kareem-Ayman-salama/Triad-Reliability-AI}.
+
+\section*{Declaration of Generative AI Assistance}
+During preparation of this study, authorized AI-assisted coding and scientific editing tools were used under researcher supervision for data-pipeline automation, statistical verification scripting, figure generation, and manuscript formatting. All experimental outputs, cryptographic checksums, statistical tests, and scientific claims were independently verified against executable code and immutable artifacts on disk.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

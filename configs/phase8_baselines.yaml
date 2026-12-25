@@ -1,0 +1,95 @@
+# Phase 8 Configuration — Baseline Classification Experiments (B01–B05)
+# Strictly scoped to DEV_SEEN_POOL (155 patients, frozen 4-fold cv_fold_4_dev).
+# Held-out cohorts (TEST_SEEN, TEST_UNSEEN_VENDOR, EXT_ACDC_CORE, OOD_NOVEL_PATH) remain LOCKED.
+
+experiment:
+  project_name: Triad-Reliability-AI
+  phase_id: PHASE_08
+  authoring_disclosure: "AI-assisted implementation authorized by researcher on 2026-12-15"
+  device: cpu
+  dtype: float32
+  kaggle_gpu_status: UNVERIFIED
+  primary_metric: balanced_accuracy
+  co_primary_metrics:
+    - macro_f1
+    - macro_auroc
+  seeds: [42, 101, 2026]
+  folds: [0, 1, 2, 3]
+  class_names: [NOR, DCM, HCM]
+  bootstrap_resamples: 10000
+  bootstrap_seed: 42
+  ece_bins: 15
+  planned_p01_trainable_params: 372777
+
+inputs:
+  features_npz: data/processed/phase7_c01_dev_cache/dev_seen_pool_c01_features.npz
+  expected_features_npz_sha256: "700a9ce6f83986da06d87ab749133fefea9fddc2cdce8690c321a4adaf48468b"
+  features_manifest: data/processed/phase7_c01_dev_cache/dev_seen_pool_c01_manifest.json
+  cohort_manifest: FINAL_COHORT_MANIFEST.csv
+  expected_cohort_manifest_sha256: "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc"
+  allowed_partition: DEV_SEEN_POOL
+  forbidden_partitions:
+    - TEST_SEEN
+    - TEST_UNSEEN_VENDOR
+    - EXT_ACDC_CORE
+    - OOD_NOVEL_PATH
+    - EXCLUDED
+  expected_patients: 155
+  expected_fold_counts:
+    "0": 39
+    "1": 39
+    "2": 39
+    "3": 38
+  expected_class_counts:
+    DCM: 60
+    HCM: 53
+    NOR: 42
+  stage_dims: [48, 96, 192, 384, 768]
+
+models:
+  B01:
+    name: Frozen Triad ED-Only Last-Stage Linear
+    feature_mode: ed_last_stage
+    input_dim: 768
+    expected_trainable_params: 3843
+  B02:
+    name: Frozen Triad ES-Only Last-Stage Linear
+    feature_mode: es_last_stage
+    input_dim: 768
+    expected_trainable_params: 3843
+  B03:
+    name: Frozen Triad [ED, ES] Last-Stage Linear
+    feature_mode: ed_es_last_stage
+    input_dim: 1536
+    expected_trainable_params: 7683
+  B04:
+    name: Frozen Triad Multi-Scale Stage-LN [ED, ES, ES-ED] Linear
+    feature_mode: multiscale_ed_es_stages
+    input_dim: 2976
+    projected_dim: 4464
+    expected_trainable_params: 16371
+  B05:
+    name: Parameter-Matched Conventional 2-Layer MLP
+    feature_mode: paired_4464
+    input_dim: 4464
+    hidden_dim: 80
+    dropout: 0.3
+    expected_trainable_params: 373011
+
+training:
+  optimizer: adamw
+  loss: weighted_cross_entropy
+  batch_size: 32
+  max_epochs: 150
+  early_stopping_patience: 20
+  min_refit_epochs: 10
+  grad_clip_norm: 1.0
+  inner_cv_strategy: remaining_3_frozen_folds
+  hyperparameter_grid:
+    lr: [0.001, 0.0003]
+    weight_decay: [0.01, 0.1]
+
+outputs:
+  results_dir: results/phase_08
+  figures_dir: figures/phase_08
+  checkpoints_dir: checkpoints/phase_08

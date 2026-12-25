@@ -1,0 +1,3 @@
+vendor_code,clinical_centers,n_patients,true_NOR,true_DCM,true_HCM,mean_roi_shift_mm,median_inplane_zoom_mm,median_slice_thickness_mm,median_slab_thickness_mm
+C,Center_4,16,11,0,5,19.63,1.4844,10.0,110.0
+D,Center_5,38,14,9,15,40.85,0.7955,10.0,130.0

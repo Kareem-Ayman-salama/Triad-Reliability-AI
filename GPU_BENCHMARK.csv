@@ -1,0 +1,13 @@
+model,input_shape,device,params,warm_latency_sec,gpu_peak_vram_mb,cpu_working_set_mb,cpu_peak_rss_mb,candidate_id,phase,feature_dim,repeat_max_abs_diff,notes
+Triad-SwinB-SimMIM,1x1x64x64x64,cpu,18637362,3.2991,N/A (CPU-only; T4 pending),581.9,1067.96,Phase4_Ref,Phase4_Smoke_Baseline,1488,0.0,Preserved Phase 4 isolated single-volume CPU baseline
+Triad-SwinB-SimMIM,1x1x96x96x96,cpu,18637362,8.8039,N/A (CPU-only; T4 pending),609.28,1985.21,Phase4_Ref,Phase4_Smoke_Baseline,1488,0.0,Preserved Phase 4 isolated single-volume CPU baseline
+Triad-PlainConvUNet-SimMIM,1x1x64x64x64,cpu,14025120,0.8464,N/A (CPU-only; T4 pending),575.02,1985.21,Phase4_Ref,Phase4_Smoke_Baseline,1120,0.0,Preserved Phase 4 isolated single-volume CPU baseline
+Triad-SwinB-SimMIM,1x1x64x64x64,cpu,18637362,4.4160,BLOCKED_NO_LOCAL_CUDA (T4 pending),676.46,2561.29,C01_B1,Phase5_Remediation_Raw_MaskFree,1488,0.0,Real raw mask-free M&Ms+ACDC dev sample (B=1; peak RSS measured after B=1+B=4)
+Triad-SwinB-SimMIM,4x1x64x64x64,cpu,18637362,10.8127,BLOCKED_NO_LOCAL_CUDA (T4 pending),676.46,2561.29,C01_B4,Phase5_Remediation_Raw_MaskFree,1488,0.0,Real raw mask-free batch=4 (2.7032s/vol amortized; b4_finite=true)
+Triad-SwinB-SimMIM,1x1x96x96x96,cpu,18637362,4.4477,BLOCKED_NO_LOCAL_CUDA (T4 pending),199.72,4872.95,C02_B1,Phase5_Remediation_Raw_MaskFree,1488,0.0,Real raw mask-free 96^3 B=1 (peak RSS 4.87GB driven by B=4 pass; check T4 VRAM carefully)
+Triad-SwinB-SimMIM,4x1x96x96x96,cpu,18637362,34.1184,BLOCKED_NO_LOCAL_CUDA (T4 pending),199.72,4872.95,C02_B4,Phase5_Remediation_Raw_MaskFree,1488,0.0,Real raw mask-free 96^3 B=4 (8.5296s/vol amortized; high host RAM 4872.95MB)
+Triad-PlainConvUNet-SimMIM,1x1x64x64x64,cpu,14025120,0.7390,BLOCKED_NO_LOCAL_CUDA (T4 pending),962.76,1140.50,C03_B1,Phase5_Remediation_Raw_MaskFree,1120,0.0,Real raw mask-free CNN fallback comparator B=1
+Triad-PlainConvUNet-SimMIM,4x1x64x64x64,cpu,14025120,2.1851,BLOCKED_NO_LOCAL_CUDA (T4 pending),962.76,1140.50,C03_B4,Phase5_Remediation_Raw_MaskFree,1120,0.0,Real raw mask-free CNN fallback comparator B=4 (0.5463s/vol amortized)
+Triad-SwinB-SimMIM,1x1x64x64x64,cuda_t4_pending,18637362,PENDING_KAGGLE_T4,PENDING_KAGGLE_T4,N/A,N/A,C01_T4,Phase5_Kaggle_T4_Required,1488,PENDING,Requires remote Kaggle T4 execution (fp32 vs autocast AMP VRAM + latency)
+Triad-SwinB-SimMIM,1x1x96x96x96,cuda_t4_pending,18637362,PENDING_KAGGLE_T4,PENDING_KAGGLE_T4,N/A,N/A,C02_T4,Phase5_Kaggle_T4_Required,1488,PENDING,Requires remote Kaggle T4 execution (fp32 vs autocast AMP VRAM + latency)
+Triad-PlainConvUNet-SimMIM,1x1x64x64x64,cuda_t4_pending,14025120,PENDING_KAGGLE_T4,PENDING_KAGGLE_T4,N/A,N/A,C03_T4,Phase5_Kaggle_T4_Required,1120,PENDING,Requires remote Kaggle T4 execution (fp32 vs autocast AMP VRAM + latency)

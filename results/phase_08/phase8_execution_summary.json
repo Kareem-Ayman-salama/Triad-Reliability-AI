@@ -1,0 +1,166 @@
+{
+  "completed_utc": "2026-12-15T17:35:07.726692+00:00",
+  "phase_id": "PHASE_08",
+  "smoke_mode": false,
+  "authoring_disclosure": "AI-assisted implementation authorized by researcher on 2026-12-15",
+  "device": "cpu",
+  "dtype": "float32",
+  "kaggle_gpu_status": "UNVERIFIED",
+  "primary_metric": "balanced_accuracy",
+  "features_npz_sha256": "700a9ce6f83986da06d87ab749133fefea9fddc2cdce8690c321a4adaf48468b",
+  "cohort_manifest_sha256": "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc",
+  "config_sha256": "699ee891da07ce087f559cbf987e7dcdf5bdd4fcb573c91af9f239f903e55046",
+  "held_out_partitions_locked": [
+    "TEST_SEEN",
+    "TEST_UNSEEN_VENDOR",
+    "EXT_ACDC_CORE",
+    "OOD_NOVEL_PATH",
+    "EXCLUDED"
+  ],
+  "held_out_access_count": 0,
+  "completed_primary_runs": 60,
+  "completed_inner_cv_runs": 720,
+  "oof_prediction_rows": 2325,
+  "b05_vs_planned_p01_param_diff_pct": 0.0628,
+  "majority_class_reference": {
+    "n_patients": 155,
+    "balanced_accuracy": 0.3333333333333333,
+    "macro_f1": 0.18604651162790697,
+    "accuracy": 0.3870967741935484,
+    "macro_auroc": 0.48374382524201304,
+    "macro_auprc": 0.3253005646829722,
+    "mcc": 0.0,
+    "nll": 1.0888140334463483,
+    "brier_score": 0.6602753752803567,
+    "ece": 2.139128946693214e-05,
+    "confusion_matrix": [
+      [
+        0,
+        42,
+        0
+      ],
+      [
+        0,
+        60,
+        0
+      ],
+      [
+        0,
+        53,
+        0
+      ]
+    ],
+    "per_class": {
+      "NOR": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "f1_score": 0.0,
+        "auroc": 0.4848293299620733,
+        "auprc": 0.2648284639068049,
+        "support": 42
+      },
+      "DCM": {
+        "precision": 0.3870967741935484,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "f1_score": 0.5581395348837209,
+        "auroc": 0.4783333333333333,
+        "auprc": 0.37476279436791116,
+        "support": 60
+      },
+      "HCM": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "f1_score": 0.0,
+        "auroc": 0.4880688124306326,
+        "auprc": 0.3363104357742005,
+        "support": 53
+      }
+    }
+  },
+  "label_permutation_sanity_check": {
+    "n_patients": 155,
+    "balanced_accuracy": 0.3669961066187481,
+    "macro_f1": 0.36588307600713915,
+    "accuracy": 0.38064516129032255,
+    "macro_auroc": 0.5379211771124188,
+    "macro_auprc": 0.37423623599625705,
+    "mcc": 0.055862490724229864,
+    "nll": 2.9351793658708694,
+    "brier_score": 1.0543398397761636,
+    "ece": 0.49977611841694003,
+    "confusion_matrix": [
+      [
+        10,
+        12,
+        20
+      ],
+      [
+        13,
+        28,
+        19
+      ],
+      [
+        11,
+        21,
+        21
+      ]
+    ],
+    "per_class": {
+      "NOR": {
+        "precision": 0.29411764705882354,
+        "recall": 0.23809523809523808,
+        "sensitivity": 0.23809523809523808,
+        "specificity": 0.7876106194690266,
+        "f1_score": 0.2631578947368421,
+        "auroc": 0.5518331226295828,
+        "auprc": 0.3183193520413974,
+        "support": 42
+      },
+      "DCM": {
+        "precision": 0.45901639344262296,
+        "recall": 0.4666666666666667,
+        "sensitivity": 0.4666666666666667,
+        "specificity": 0.6526315789473685,
+        "f1_score": 0.4628099173553719,
+        "auroc": 0.5449122807017543,
+        "auprc": 0.46077439935067394,
+        "support": 60
+      },
+      "HCM": {
+        "precision": 0.35,
+        "recall": 0.39622641509433965,
+        "sensitivity": 0.39622641509433965,
+        "specificity": 0.6176470588235294,
+        "f1_score": 0.37168141592920356,
+        "auroc": 0.5170181280059193,
+        "auprc": 0.34361495659669994,
+        "support": 53
+      }
+    }
+  },
+  "generated_figures": [
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig01_baseline_macro_f1.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig01_baseline_macro_f1.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig02_baseline_balanced_accuracy.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig02_baseline_balanced_accuracy.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig03_per_class_performance.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig03_per_class_performance.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig04_confusion_matrices.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig04_confusion_matrices.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig05_multiclass_roc_curves.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig05_multiclass_roc_curves.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig06_precision_recall_curves.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig06_precision_recall_curves.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig07_training_efficiency.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig07_training_efficiency.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig08_trainable_parameters.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_08\\fig08_trainable_parameters.svg"
+  ],
+  "total_wall_sec": 2485.287
+}

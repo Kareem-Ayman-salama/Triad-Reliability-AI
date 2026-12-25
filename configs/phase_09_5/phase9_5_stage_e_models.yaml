@@ -1,0 +1,54 @@
+locked_before_outer_eval_utc: '2026-12-21T20:59:50.270982+00:00'
+allowed_partition: DEV_SEEN_POOL
+folds:
+- 0
+- 1
+- 2
+- 3
+seeds:
+- 42
+- 101
+- 2026
+hp_grid:
+- lr: 0.001
+  weight_decay: 0.01
+  dropout: 0.45
+  label_smoothing: 0.0
+- lr: 0.0005
+  weight_decay: 0.05
+  dropout: 0.45
+  label_smoothing: 0.05
+- lr: 0.0005
+  weight_decay: 0.1
+  dropout: 0.55
+  label_smoothing: 0.05
+- lr: 0.0002
+  weight_decay: 0.1
+  dropout: 0.5
+  label_smoothing: 0.0
+models:
+  P02_SharedPhase_LowRank_C01:
+    input_representation: C01_paired_4464
+    input_dim: 4464
+    trainable_params: 67075
+    matched_control: Control_MLP_Matched_P02_C01
+  Control_MLP_Matched_P02_C01:
+    input_representation: C01_paired_4464
+    input_dim: 4464
+    hidden1: 13
+    hidden2: 32
+    trainable_params: 67520
+    param_diff_pct: 0.66
+  P03_MultiStat_CardiacROI_Adapter:
+    input_representation: C05b_ROI_GAP_STD_8928
+    n_stats: 2
+    input_dim: 8928
+    trainable_params: 99265
+    matched_control: Control_MLP_Matched_P03_StageC
+  Control_MLP_Matched_P03_StageC:
+    input_representation: C05b_ROI_GAP_STD_8928
+    input_dim: 8928
+    hidden1: 9
+    hidden2: 32
+    trainable_params: 98636
+    param_diff_pct: 0.63

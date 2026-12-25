@@ -1,0 +1,8 @@
+{
+  "n_total_patients": 470,
+  "shift_mwu_unseen_vendor_vs_dev_p": 2.615208123493213e-08,
+  "shift_mwu_acdc_vs_dev_p": 0.8450700303163612,
+  "roi_summary_rows": 12,
+  "rescue_rows": 9,
+  "vendor_decomp_rows": 21
+}

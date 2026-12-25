@@ -1,0 +1,73 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Restricted Clinical MRI Data, Caches & Private Per-Patient Predictions (NEVER commit)
+data/
+*.nii
+*.nii.gz
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# Pretrained & Trained Model Checkpoints (reproducible via SHA-256 verified scripts)
+checkpoints/
+*.pth
+*.pt
+*.safetensors
+*.joblib
+*.pkl
+*.ckpt
+*.part
+
+# Third-Party Cloned Repositories (pinned by exact Git commit in README.md)
+third_party/
+
+# Archives, Logs, Intermediate Figures & Per-Patient Audit Logs
+*.zip
+*.tar
+*.tar.gz
+logs/
+mlruns/
+wandb/
+results/cache/
+figures/
+manuscript/figures/**/*.svg
+results/**/*oof_predictions*.csv
+results/phase_10/phase10_raw_acquisition_manifest.csv
+results/phase_09_5/oracle_gt_clinical_*.csv
+
+# LaTeX Build Artifacts
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fdb_latexmk
+manuscript/*.fls
+manuscript/*.log
+manuscript/*.out
+manuscript/*.synctex.gz
+manuscript/*.toc
+
+# Credentials & Secrets (NEVER store in repository)
+.env
+.env.*
+kaggle.json
+.kaggle/
+*credentials*
+*secret*
+*.pem
+*.key
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

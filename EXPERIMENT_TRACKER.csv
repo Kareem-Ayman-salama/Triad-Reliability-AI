@@ -1,0 +1,11 @@
+exp_id,phase,name,dataset,model,status,primary_metric,value,notes
+EXP-001,Phase 4,Checkpoint Strict Load & Hash Verification,"N/A","All 4 Triad Checkpoints",COMPLETED AND VERIFIED,strict_load_pass,"4/4","All 4 official .pth matched SHA-256 and strict=True"
+EXP-002,Phase 4,Single-Volume Inference & Determinism Smoke Test,"M&Ms sample (A2N8V0)","Triad-SwinB-SimMIM",COMPLETED AND VERIFIED,max_diff_determinism,0.0,"Isolated CPU warm 64^3: 3.30s, peak RSS 1067.96 MB; 96^3: 8.80s, peak RSS 1985.21 MB; smoke suite 64^3 RSS 1206.11 MB"
+EXP-003,Phase 4,24-Patient Frozen Feature Extraction & Freeze Check,"M&Ms dev subset (24 pts / 48 vols)","Triad-SwinB-SimMIM + Linear Head",COMPLETED AND VERIFIED,4fold_cv_bacc,0.6250,"Loss 1.14212 -> 0.16590; max encoder delta 0.0; head reload diff 0.0"
+EXP-004,Phase 4,Kaggle T4 GPU Smoke Test & VRAM Measurement,"M&Ms dev subset","Triad-SwinB-SimMIM",NOT STARTED,gpu_peak_vram_mb,PENDING,"Notebook Kaggle_Smoke_Test.ipynb prepared; not yet executed on Kaggle GPU"
+EXP-B01,Phase 7,3D CNN / ResNet Baseline,"M&Ms + ACDC","3D ResNet",NOT STARTED,,,
+EXP-B02,Phase 7,Scratch Swin-B Baseline,"M&Ms + ACDC","Swin-B (Random Init)",NOT STARTED,,,
+EXP-B03,Phase 7,Frozen Triad + Linear Classifier,"M&Ms + ACDC","Triad-SwinB-SimMIM + Linear",NOT STARTED,,,
+EXP-B04,Phase 7,Frozen Triad + MLP Head,"M&Ms + ACDC","Triad-SwinB-SimMIM + MLP",NOT STARTED,,,
+EXP-B05,Phase 7,Frozen Triad + Standard Bottleneck Adapter,"M&Ms + ACDC","Triad-SwinB-SimMIM + Adapter",NOT STARTED,,,
+EXP-P01,Phase 7,Proposed Reliability-Preserving Multi-Scale Phase Adapter,"M&Ms + ACDC","Triad-SwinB-SimMIM + RPM-Adapter",NOT STARTED,,,

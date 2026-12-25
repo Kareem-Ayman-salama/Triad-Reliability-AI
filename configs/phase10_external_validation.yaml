@@ -1,0 +1,512 @@
+# Phase 10 Configuration — External Validation, Domain Shift, OOD Detection & Selective Prediction
+# Protocol locked pre-outcome (v2.2_phase10_locked). Held-out fitting or tuning is strictly forbidden.
+
+experiment:
+  project_name: Triad-Reliability-AI
+  phase_id: PHASE_10
+  protocol_version: v2.2.1_phase10_dedup_amendment
+  authoring_disclosure: AI-assisted implementation authorized by researcher within
+    applicable academic requirements
+  device: cpu
+  dtype: float32
+  kaggle_gpu_status: UNVERIFIED
+  primary_metric: balanced_accuracy
+  co_primary_metrics:
+  - macro_f1
+  - macro_auroc
+  secondary_metrics:
+  - accuracy
+  - macro_auprc
+  - mcc
+  - nll
+  - brier_score
+  - ece
+  - aurc
+  - e_aurc
+  primary_comparison: P01_vs_B05
+  secondary_comparisons:
+  - A01_vs_B05
+  - P01_vs_B04
+  - R01_vs_Uncal
+  multiplicity_correction: holm_bonferroni
+  class_names:
+  - NOR
+  - DCM
+  - HCM
+  folds:
+  - 0
+  - 1
+  - 2
+  - 3
+  seeds:
+  - 42
+  - 101
+  - 2026
+  bootstrap_resamples: 10000
+  bootstrap_seed: 42
+  ece_bins: 15
+manifest:
+  path: FINAL_COHORT_MANIFEST.csv
+  expected_sha256: 6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc
+  allowed_heldout_partitions:
+  - TEST_SEEN
+  - TEST_UNSEEN_VENDOR
+  - EXT_ACDC_CORE
+  - OOD_NOVEL_PATH
+  dev_partition: DEV_SEEN_POOL
+  excluded_partition: EXCLUDED
+  expected_counts:
+    DEV_SEEN_POOL: 155
+    TEST_SEEN: 49
+    TEST_UNSEEN_VENDOR: 54
+    EXT_ACDC_CORE: 90
+    OOD_NOVEL_PATH: 122
+    HELDOUT_TOTAL: 315
+    HELDOUT_VOLUMES: 630
+  dual_reporting_policy:
+  - full_locked_cohort
+  - untouched_pixel_slice
+  - untouched_strict_no_header_slice
+  - ext_acdc_official_test_n30
+  - deduplicated_unique
+  - untouched_deduplicated
+  upstream_within_cohort_duplicate_policy: preserve_full_cohort_and_report_lexicographic_dedup_slice
+  known_upstream_duplicate_exclusions_for_dedup_slice:
+  - patient076
+  - patient118
+inputs:
+  dev_features_npz: data/processed/phase7_c01_dev_cache/dev_seen_pool_c01_features.npz
+  expected_dev_features_npz_sha256: 700a9ce6f83986da06d87ab749133fefea9fddc2cdce8690c321a4adaf48468b
+  dev_features_manifest: data/processed/phase7_c01_dev_cache/dev_seen_pool_c01_manifest.json
+  phase8_config_path: configs/phase8_baselines.yaml
+  phase8_summary: results/phase_08/baseline_summary.csv
+  phase8_oof: results/phase_08/oof_predictions.csv
+  phase8_run_logs_dir: results/phase_08/run_logs
+  phase9_config_path: configs/phase9_proposed.yaml
+  phase9_summary: results/phase_09/proposed_summary.csv
+  phase9_oof: results/phase_09/oof_predictions.csv
+  expected_preproc_config_sha256: d539176b71ae32bbb98257de209dbfde04d33f837b1a0076dc6e6a15aba9900b
+data_acquisition:
+  mnms_authorized_repo: zhuyinheng/mnms
+  mnms_raw_dir: data/raw/mnms_phase10_raw
+  acdc_girder_api_base: https://humanheart-project.creatis.insa-lyon.fr/database/api/v1
+  acdc_root_folder_id: 637218e573e9f0047faa00fc
+  acdc_raw_dir: data/raw/acdc_phase10_raw
+  banned_cropped_mirrors:
+  - viennh2012/cardiac_cine_mnms
+  - mathpluscode/ACDC
+  forbid_gt_download: true
+  timeout_sec: 120
+  max_retries: 5
+  chunk_bytes: 1048576
+preprocessing:
+  orientation: RAS
+  preserve_pixdim_before_reorient: true
+  axis_mapping: forward_xfm_in_to_out
+  mask_free: true
+  forbid_gt_masks: true
+  target_shape:
+  - 64
+  - 64
+  - 64
+  fov_mm: 256.0
+  target_spacing_mm:
+  - 4.0
+  - 4.0
+  - 4.0
+  interpolation_order: 1
+  center_mode: geometric_midpoint
+  intensity_clip_percentiles:
+    qmin: 0.5
+    qmax: 99.5
+  foreground_min_eps: 1.0e-06
+  output_dtype: float32
+  output_range:
+  - 0.0
+  - 1.0
+  reject_empty_or_constant: true
+model:
+  backbone: Triad-SwinB-SimMIM
+  checkpoint_path: checkpoints/Triad-SwinB-SimMIM.pth
+  expected_checkpoint_sha256: d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922
+  spatial_dims: 3
+  in_channels: 1
+  feature_size: 48
+  dropout_path_rate: 0.0
+  use_checkpoint: false
+  strict_load: true
+  freeze_encoder: true
+  stage_dims:
+  - 48
+  - 96
+  - 192
+  - 384
+  - 768
+  phase_dim: 1488
+  paired_formula: '[ED, ES, ES-ED]'
+  paired_dim: 4464
+cache:
+  base_dir: data/processed/phase10_c01_caches
+  shards_subdir: shards
+  partition_filenames:
+    TEST_SEEN:
+      npz: test_seen_c01_features.npz
+      manifest: test_seen_c01_manifest.json
+    TEST_UNSEEN_VENDOR:
+      npz: test_unseen_vendor_c01_features.npz
+      manifest: test_unseen_vendor_c01_manifest.json
+    EXT_ACDC_CORE:
+      npz: ext_acdc_core_c01_features.npz
+      manifest: ext_acdc_core_c01_manifest.json
+    OOD_NOVEL_PATH:
+      npz: ood_novel_path_c01_features.npz
+      manifest: ood_novel_path_c01_manifest.json
+  atomic_write: true
+  resume_enabled: true
+prediction_policy:
+  aggregation: 12_checkpoint_mean_probability
+  per_seed_aggregation: 4_fold_mean_probability
+  scaler_source: checkpoint_saved_train_fold_scaler
+  dev_vs_heldout_amendment_note: DEV_SEEN_POOL uses 1-fold OOF predictions per seed
+    (3-seed ensemble); held-out cohorts use 4-fold mean probabilities per seed (12-checkpoint
+    ensemble).
+calibration:
+  method: temperature_scaling_lbfgs
+  fit_source: dev_inner_cv_oof_logits_only
+  min_temp: 0.05
+  max_temp: 10.0
+  reconstruct_b04_b05_from_dev: true
+  allow_heldout_fitting: false
+ood_detection:
+  ood_positive_label: 1
+  higher_score_means_more_ood: true
+  scores:
+  - msp_ood
+  - predictive_entropy
+  - neg_energy_ood
+  dev_id_acceptance_targets:
+  - 0.9
+  - 0.95
+  source_matched_pairs:
+  - pair_id: MNM_TEST_SEEN_VS_MNM_OOD
+    id_source: TEST_SEEN
+    ood_source: MNM_OOD
+  - pair_id: MNM_ALL_ID_VS_MNM_OOD
+    id_source: MNM_ID_ALL
+    ood_source: MNM_OOD
+  - pair_id: ACDC_CORE_VS_ACDC_OOD
+    id_source: EXT_ACDC_CORE
+    ood_source: ACDC_OOD
+  - pair_id: ALL_HELDOUT_ID_VS_ALL_OOD
+    id_source: ALL_HELDOUT_ID
+    ood_source: ALL_OOD
+  - pair_id: ACDC_UNTOUCHED_81_VS_56
+    id_source: EXT_ACDC_CORE_UNTOUCHED
+    ood_source: ACDC_OOD_UNTOUCHED
+  - pair_id: MNM_UNTOUCHED_91_VS_61
+    id_source: MNM_ID_UNTOUCHED
+    ood_source: MNM_OOD_UNTOUCHED
+  - pair_id: ACDC_CORE_DEDUP_89_VS_59
+    id_source: EXT_ACDC_CORE_DEDUP
+    ood_source: ACDC_OOD_DEDUP
+selective_prediction:
+  confidence_metric: max_softmax_probability
+  target_coverages:
+  - 0.5
+  - 0.6
+  - 0.7
+  - 0.8
+  - 0.9
+  - 1.0
+  fixed_confidence_thresholds:
+  - 0.5
+  - 0.6
+  - 0.7
+  - 0.8
+  dev_coverage_targets:
+  - 0.7
+  - 0.8
+candidates:
+  B04:
+    source_phase: PHASE_08
+    trainable_params: 16371
+    checkpoints:
+    - fold_id: 0
+      seed: 42
+      path: checkpoints/phase_08/B04_fold0_seed42.pt
+      sha256: d072e7722a9fbd1109105dfb05443ba464837933cb4f03de4102a76b437b68d2
+      trainable_params: 16371
+    - fold_id: 0
+      seed: 101
+      path: checkpoints/phase_08/B04_fold0_seed101.pt
+      sha256: cc6f859d7071737e12410777e6294fe8e60d65d204a9a79d2788f7efe1c3ee13
+      trainable_params: 16371
+    - fold_id: 0
+      seed: 2026
+      path: checkpoints/phase_08/B04_fold0_seed2026.pt
+      sha256: 6b0f9a82c48e61cd5493a88f944b90560776fb6855e283b8c5d1104e1af4993a
+      trainable_params: 16371
+    - fold_id: 1
+      seed: 42
+      path: checkpoints/phase_08/B04_fold1_seed42.pt
+      sha256: b1c99b59f06ba48a958f76de50129b1a1c2ca1a1311bdd29f5a46533f07d9fa6
+      trainable_params: 16371
+    - fold_id: 1
+      seed: 101
+      path: checkpoints/phase_08/B04_fold1_seed101.pt
+      sha256: bc4b44482693d84271565fe19185c1f45e8a49194a0ac32dc1ce9647cfda8376
+      trainable_params: 16371
+    - fold_id: 1
+      seed: 2026
+      path: checkpoints/phase_08/B04_fold1_seed2026.pt
+      sha256: 6f0a75f5e3acb4487b381b90c47992a6b4b992e26e1b63949c02bad90f022393
+      trainable_params: 16371
+    - fold_id: 2
+      seed: 42
+      path: checkpoints/phase_08/B04_fold2_seed42.pt
+      sha256: c7f37d9e9c8dc6e846b96727f8756fb2fcdc763210cd4b27b9976003f64e491c
+      trainable_params: 16371
+    - fold_id: 2
+      seed: 101
+      path: checkpoints/phase_08/B04_fold2_seed101.pt
+      sha256: 3694989dcf2ecf20caa8043c4bd2588b5dd13675ca719c96dbc12aaf7f650226
+      trainable_params: 16371
+    - fold_id: 2
+      seed: 2026
+      path: checkpoints/phase_08/B04_fold2_seed2026.pt
+      sha256: 1c8a46bed04d8b18717fde75c27f3d387781f73c04dccd7f99365b9ae2f2559f
+      trainable_params: 16371
+    - fold_id: 3
+      seed: 42
+      path: checkpoints/phase_08/B04_fold3_seed42.pt
+      sha256: 3fadefed909eaa6de4c0987d89412fdba35854841ed62bfa3cd513062c50c892
+      trainable_params: 16371
+    - fold_id: 3
+      seed: 101
+      path: checkpoints/phase_08/B04_fold3_seed101.pt
+      sha256: 3ed12e1977351cf0b492ecc412dd8e6e430c6cfd71f957a612c2485014022789
+      trainable_params: 16371
+    - fold_id: 3
+      seed: 2026
+      path: checkpoints/phase_08/B04_fold3_seed2026.pt
+      sha256: 596539ebeeacbcd7a229b6d8dc7f473c4314096f0f44d64ddd2dcab573354ebe
+      trainable_params: 16371
+  B05:
+    source_phase: PHASE_08
+    trainable_params: 373011
+    checkpoints:
+    - fold_id: 0
+      seed: 42
+      path: checkpoints/phase_08/B05_fold0_seed42.pt
+      sha256: a7781582f24777250e16250b53ddaefd2bd8836d577c62fb0bedb3f03e60cf6e
+      trainable_params: 373011
+    - fold_id: 0
+      seed: 101
+      path: checkpoints/phase_08/B05_fold0_seed101.pt
+      sha256: 54cf8ee9d03f305e6fc4097df712503b6f6684f66620ccb7a6f1f622f3d9d154
+      trainable_params: 373011
+    - fold_id: 0
+      seed: 2026
+      path: checkpoints/phase_08/B05_fold0_seed2026.pt
+      sha256: 65f7cb444f7495e0e49307a625926e519abd688a6d207ec910ef5bf157ad85bc
+      trainable_params: 373011
+    - fold_id: 1
+      seed: 42
+      path: checkpoints/phase_08/B05_fold1_seed42.pt
+      sha256: 85cebbd3379dcb48f2a1d1694cea5b73cae0c81d7953381977e4af38b6eb12bf
+      trainable_params: 373011
+    - fold_id: 1
+      seed: 101
+      path: checkpoints/phase_08/B05_fold1_seed101.pt
+      sha256: a4c088d922f66d353119cff494e8200301f358acc9d368cacb7649d6338740b6
+      trainable_params: 373011
+    - fold_id: 1
+      seed: 2026
+      path: checkpoints/phase_08/B05_fold1_seed2026.pt
+      sha256: 5852b175ac61af51f78b1db3f7b30798400fd6e9e281477f368d8aa96d557f7c
+      trainable_params: 373011
+    - fold_id: 2
+      seed: 42
+      path: checkpoints/phase_08/B05_fold2_seed42.pt
+      sha256: aac146fa8a9fe003d053ab08fb4a5d0f3fc601c4bc045519a1aea7eb37a4045d
+      trainable_params: 373011
+    - fold_id: 2
+      seed: 101
+      path: checkpoints/phase_08/B05_fold2_seed101.pt
+      sha256: 63c2a2d8f0e20bf24c7b614b4964334bd8cd577a5c5cd9387dae15a72d16559f
+      trainable_params: 373011
+    - fold_id: 2
+      seed: 2026
+      path: checkpoints/phase_08/B05_fold2_seed2026.pt
+      sha256: 7ce8e139481486e5b4db82a50c2f610f33e51655e5a3a293a47e978d341e59d4
+      trainable_params: 373011
+    - fold_id: 3
+      seed: 42
+      path: checkpoints/phase_08/B05_fold3_seed42.pt
+      sha256: 6d366886caefae0dd2b282af10cb1b042f655f0de9a7bf2bb2a04e6502dade44
+      trainable_params: 373011
+    - fold_id: 3
+      seed: 101
+      path: checkpoints/phase_08/B05_fold3_seed101.pt
+      sha256: 0be84cb2c7d90877583e79399e2ae3732b0c3d5176c8a661a44559510f405765
+      trainable_params: 373011
+    - fold_id: 3
+      seed: 2026
+      path: checkpoints/phase_08/B05_fold3_seed2026.pt
+      sha256: e4308b0e50849c21c47066e7259e97bf5682475b83d9956b7fab2b5977837617
+      trainable_params: 373011
+  P01:
+    source_phase: PHASE_09
+    trainable_params: 372976
+    checkpoints:
+    - fold_id: 0
+      seed: 42
+      path: checkpoints/phase_09/P01_fold0_seed42.pt
+      sha256: 142277781cb3153f227e2ef32eb1f9803571a8d5bb44cebd7a1dad1d4ee19feb
+      trainable_params: 372976
+      temperature_r01: 2.0973885059
+    - fold_id: 0
+      seed: 101
+      path: checkpoints/phase_09/P01_fold0_seed101.pt
+      sha256: f10a9800074b4f0fe03f31d61a9ba207a197208462b424420778d1479ed3af9f
+      trainable_params: 372976
+      temperature_r01: 1.8532189131
+    - fold_id: 0
+      seed: 2026
+      path: checkpoints/phase_09/P01_fold0_seed2026.pt
+      sha256: 4ea2f2b0c06d766077d802545370d00919261640429dab648f275f35a656b1ed
+      trainable_params: 372976
+      temperature_r01: 1.475279808
+    - fold_id: 1
+      seed: 42
+      path: checkpoints/phase_09/P01_fold1_seed42.pt
+      sha256: 85a311b4b4bb55e6aa4b0ee458d42e92f70dddca5c6139736a67d7d8c0c26d77
+      trainable_params: 372976
+      temperature_r01: 2.6164524555
+    - fold_id: 1
+      seed: 101
+      path: checkpoints/phase_09/P01_fold1_seed101.pt
+      sha256: 83d5e7f65ccc431b5bb03684b66336cdf290ba8f335a35b3a72b6bff4c003d94
+      trainable_params: 372976
+      temperature_r01: 1.6040936708
+    - fold_id: 1
+      seed: 2026
+      path: checkpoints/phase_09/P01_fold1_seed2026.pt
+      sha256: 07084643ba5bc5ffc6b87d23f3992df25919dfee3d5e8f3868d96f8ecc2ce0fc
+      trainable_params: 372976
+      temperature_r01: 1.3361340761
+    - fold_id: 2
+      seed: 42
+      path: checkpoints/phase_09/P01_fold2_seed42.pt
+      sha256: b11780fa6a0308a1b690b32ac901271553fe3415069c17c221207aedfcee06ce
+      trainable_params: 372976
+      temperature_r01: 2.1366472244
+    - fold_id: 2
+      seed: 101
+      path: checkpoints/phase_09/P01_fold2_seed101.pt
+      sha256: 7e4c849a9cdf41b5e00460f447ecbe5ec57bdc2e6345e8c15c7416b15f4fe135
+      trainable_params: 372976
+      temperature_r01: 1.4835829735
+    - fold_id: 2
+      seed: 2026
+      path: checkpoints/phase_09/P01_fold2_seed2026.pt
+      sha256: d2915c60e836e8910d2b5bdb0e7437132f7114e9eb12763a5247d2067e3ce1ce
+      trainable_params: 372976
+      temperature_r01: 1.3904263973
+    - fold_id: 3
+      seed: 42
+      path: checkpoints/phase_09/P01_fold3_seed42.pt
+      sha256: 71fdfccb80e2384791e70bfd24980a9449289b72f92c7b5fc4aef496ea395109
+      trainable_params: 372976
+      temperature_r01: 1.8184947968
+    - fold_id: 3
+      seed: 101
+      path: checkpoints/phase_09/P01_fold3_seed101.pt
+      sha256: ecb92d8862b5ecfd2411271fe107d732f77dbe3b32db4717e3fb02fe5f9430dd
+      trainable_params: 372976
+      temperature_r01: 2.8217787743
+    - fold_id: 3
+      seed: 2026
+      path: checkpoints/phase_09/P01_fold3_seed2026.pt
+      sha256: 0866d4642dcf621cfe8420d8fa165b08a73274bb3c10ee471c5ef177ceca9d1a
+      trainable_params: 372976
+      temperature_r01: 2.4672677517
+  A01:
+    source_phase: PHASE_09
+    trainable_params: 368476
+    checkpoints:
+    - fold_id: 0
+      seed: 42
+      path: checkpoints/phase_09/A01_fold0_seed42.pt
+      sha256: 42dc874a541d09656d71dd65e2d8b8312444b5ceedd5ce6f8b55ad4df44ee855
+      trainable_params: 368476
+      temperature_r01: 1.5049048662
+    - fold_id: 0
+      seed: 101
+      path: checkpoints/phase_09/A01_fold0_seed101.pt
+      sha256: 42edc4b7877752972c04b168a329faa7604faa819e8f02ba4b6acaf5a575189e
+      trainable_params: 368476
+      temperature_r01: 2.2743144035
+    - fold_id: 0
+      seed: 2026
+      path: checkpoints/phase_09/A01_fold0_seed2026.pt
+      sha256: 83150fc233657df99c0f565a3c295d0eab8b11e60c99078fb8b5c4a7c8565f24
+      trainable_params: 368476
+      temperature_r01: 2.1224050522
+    - fold_id: 1
+      seed: 42
+      path: checkpoints/phase_09/A01_fold1_seed42.pt
+      sha256: 21b2ec85b94256dd832b13fc01ddb08116fa79b7967d506afa006c873d41a1fd
+      trainable_params: 368476
+      temperature_r01: 1.5338336229
+    - fold_id: 1
+      seed: 101
+      path: checkpoints/phase_09/A01_fold1_seed101.pt
+      sha256: 2ce7ba05b73af9083cb45bc9a100c3ac77fd288c1a23da6f73e706c318e65bbf
+      trainable_params: 368476
+      temperature_r01: 2.1163141727
+    - fold_id: 1
+      seed: 2026
+      path: checkpoints/phase_09/A01_fold1_seed2026.pt
+      sha256: 020538835fb945d77c96eb237791a2240eba031c73e23b4c3f7b5c6eadd63618
+      trainable_params: 368476
+      temperature_r01: 1.2575576305
+    - fold_id: 2
+      seed: 42
+      path: checkpoints/phase_09/A01_fold2_seed42.pt
+      sha256: 95c590ad5fb28174d34aa2169c84dc556bf79bfd0af2dea6e0b13885de49d5bc
+      trainable_params: 368476
+      temperature_r01: 1.1727758646
+    - fold_id: 2
+      seed: 101
+      path: checkpoints/phase_09/A01_fold2_seed101.pt
+      sha256: 3114c26d10635b0cae085f05a6fec51c660a4704714f9dc701f7f980a454bca5
+      trainable_params: 368476
+      temperature_r01: 2.4085476398
+    - fold_id: 2
+      seed: 2026
+      path: checkpoints/phase_09/A01_fold2_seed2026.pt
+      sha256: efe295f275302c73da6cee4d7a18a9893f27e7eccdafe029335ca11f13a5757e
+      trainable_params: 368476
+      temperature_r01: 2.1296896935
+    - fold_id: 3
+      seed: 42
+      path: checkpoints/phase_09/A01_fold3_seed42.pt
+      sha256: c08d0954e0a75f03ca80ddd51a76ba723c8bae6a5226801216bdaaa783d3d8bd
+      trainable_params: 368476
+      temperature_r01: 2.678119421
+    - fold_id: 3
+      seed: 101
+      path: checkpoints/phase_09/A01_fold3_seed101.pt
+      sha256: 506b57ae5fe99321b3123efcf64a31b6295304340bd6459fb1ba9d502757e396
+      trainable_params: 368476
+      temperature_r01: 2.0648412704
+    - fold_id: 3
+      seed: 2026
+      path: checkpoints/phase_09/A01_fold3_seed2026.pt
+      sha256: c3bd9a6273d3a3ef16891f23d88b0ac985d9ca290503257e228a5dba63e9a452
+      trainable_params: 368476
+      temperature_r01: 2.3521597385
+outputs:
+  results_dir: results/phase_10
+  figures_dir: figures/phase_10

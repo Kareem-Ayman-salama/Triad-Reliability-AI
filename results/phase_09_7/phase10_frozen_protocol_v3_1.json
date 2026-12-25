@@ -1,0 +1,309 @@
+{
+  "protocol_version": "v3.1_post_phase9_7_frozen_for_phase10",
+  "supersedes": "results/phase_09_5/phase10_frozen_protocol.json (v3.0 preserved unchanged)",
+  "frozen_utc": "2026-12-23T14:36:15.685529+00:00",
+  "phase10_executed": false,
+  "execution_guard_flag": "--execute-locked-phase10",
+  "primary_research_question": "Does mask-free cardiac-focused physical resolution and SpatialStd heterogeneity pooling improve reliability, calibration, and cross-center generalization of frozen 3D MRI foundation models over standard coarse whole-thorax GAP features under severe site confounding and distribution shift?",
+  "original_primary_hypothesis": "Phase-aware gated adaptation (P01) improves balanced accuracy over capacity-matched MLP (B05) on frozen Triad C01 features [FALSIFIED in Phase 9 on DEV_SEEN_POOL; retained as locked historical negative control].",
+  "exploratory_hypotheses_added_in_p95_p97": [
+    "H_exp1: C04_ROI_STD_4464 (zero extra backbone FLOPs) improves NLL and AUROC over C01_GAP_4464, B05, and metadata/header baselines.",
+    "H_exp2: C02_96_GAP_STD_8928 improves balanced accuracy and cross-center stability over C01_GAP_4464.",
+    "H_exp3: C05b_ROI_GAP_STD_8928 improves probabilistic calibration and OOD abstention over C01_GAP_4464.",
+    "H_exp4 (KEY P9.7 FINDING): Static 160 mm geometric-midpoint crop (A2/A4/A6) tests whether the 160 mm FOV / 2.5 mm physical resolution drives performance independently of motion-guided ROI localization (A3/A5/A7), which degraded DEV BAcc by -2.2 to -8.4 pp."
+  ],
+  "primary_evaluation_cohort": "TEST_SEEN (49) + TEST_UNSEEN_VENDOR (54) evaluated SEPARATELY (never pooled blindly with EXT_ACDC_CORE or OOD_NOVEL_PATH)",
+  "external_cohort": "EXT_ACDC_CORE (90; 1-based ED/ES frame indexing; NOR/DCM/HCM class mapping identical to M&Ms)",
+  "ood_cohorts_source_separated": {
+    "OOD_MNMS_NEAR_OOD": "M&Ms near-OOD pathologies only (scored separately from ACDC!)",
+    "OOD_ACDC_MINF_RV": "ACDC MINF (30) + RV (30) = 60 patients (scored separately from M&Ms!)",
+    "OOD_TOTAL_EXPECTED": 122
+  },
+  "primary_endpoint": "balanced_accuracy",
+  "secondary_endpoints": [
+    "macro_f1",
+    "macro_auroc",
+    "nll",
+    "brier_score",
+    "ece_15",
+    "adaptive_ece_15",
+    "aurc",
+    "e_aurc"
+  ],
+  "expected_hashes": {
+    "FINAL_COHORT_MANIFEST.csv": "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc",
+    "Triad-SwinB-SimMIM.pth": "d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922",
+    "phase7_c01_dev_npz": "700a9ce6f83986da06d87ab749133fefea9fddc2cdce8690c321a4adaf48468b",
+    "phase9_6_mid160_dev_npz": "b56f0f62b9f0a46705aee78359523f140061ddbd04694c093daf1b54261cc586",
+    "phase9_5_c04_c05_dev_npz": "4ce7f797e380ca719aa1a6ca796ddce7a769a519630560859c55d3abf4d2a6d5",
+    "phase9_5_c02_96_dev_npz": "e18b39212a0785fad63eaaa82349e0ed02e7b60c709ca237a1ec180ad3c6109c",
+    "preprocessing_config_hash": "9a7d2b7b371f9528e5a59465f66f14c554efe86c21695c151dcbd358d8e7c73f",
+    "phase9_5_master_config_hash": "b5e8429057a2ae3cc0a26aa292deaf6f4a71dc602a8d5a2801ecafb25e34b0be",
+    "representation_code_sha256": "857db8914d7524fb60f39c57766bc97f90ec155cad677982fe7a0ef45407be6b"
+  },
+  "locked_candidate_models": [
+    {
+      "bundle_name": "C01_GAP_4464__FrozenCV_L2_LogReg",
+      "path": "checkpoints/phase_09_7/C01_GAP_4464__FrozenCV_L2_LogReg.joblib",
+      "bytes": 580429,
+      "sha256": "fd41c080ee7491cf014e8869dd7e96f62251ad16b5cb6cc34861849347d7c6da",
+      "input_representation": "C01_256mm_GAP_4464",
+      "input_dim": 4464,
+      "n_folds": 4,
+      "reload_max_abs_diff": 0.0,
+      "reload_parity_pass": true,
+      "dev_msp_thresholds": {
+        "q10_90cov": 0.39423518198722285,
+        "q20_80cov": 0.42873527519910093,
+        "q30_70cov": 0.4488910575727802
+      }
+    },
+    {
+      "bundle_name": "CL_Ridge_C01_4464",
+      "path": "checkpoints/phase_09_7/CL_Ridge_C01_4464.joblib",
+      "bytes": 580525,
+      "sha256": "002904fbdc9bbb57f5ad8045613097a682f3146bb7ca8f84628a000417ba5242",
+      "input_representation": "C01_256mm_GAP_4464",
+      "input_dim": 4464,
+      "n_folds": 4,
+      "reload_max_abs_diff": 0.0,
+      "reload_parity_pass": true,
+      "dev_msp_thresholds": {
+        "q10_90cov": 0.38773026225810564,
+        "q20_80cov": 0.4124258353778634,
+        "q30_70cov": 0.45126684996114214
+      }
+    },
+    {
+      "bundle_name": "C04_ROI_STD_4464__FrozenCV_L2_LogReg",
+      "path": "checkpoints/phase_09_7/C04_ROI_STD_4464__FrozenCV_L2_LogReg.joblib",
+      "bytes": 574454,
+      "sha256": "adced8dde8bba4e83450cf05e56ba39fde82996a59b6c9fc5ef1ea6cddebe5d2",
+      "input_representation": "C04_160mm_MotionROI_STD_4464",
+      "input_dim": 4464,
+      "n_folds": 4,
+      "reload_max_abs_diff": 0.0,
+      "reload_parity_pass": true,
+      "dev_msp_thresholds": {
+        "q10_90cov": 0.42992102041623137,
+        "q20_80cov": 0.4616744612600775,
+        "q30_70cov": 0.5001067752106698
+      }
+    },
+    {
+      "bundle_name": "C05b_ROI_GAP_STD_8928__FrozenCV_L2_LogReg",
+      "path": "checkpoints/phase_09_7/C05b_ROI_GAP_STD_8928__FrozenCV_L2_LogReg.joblib",
+      "bytes": 1150350,
+      "sha256": "be0efcfbef79955e0b8d832187cae96c2f46fcdced3cc590191c4b3b73054506",
+      "input_representation": "C05b_160mm_MotionROI_GAP_STD_8928",
+      "input_dim": 8928,
+      "n_folds": 4,
+      "reload_max_abs_diff": 0.0,
+      "reload_parity_pass": true,
+      "dev_msp_thresholds": {
+        "q10_90cov": 0.41335582313056235,
+        "q20_80cov": 0.45783016966177903,
+        "q30_70cov": 0.49684397136463465
+      }
+    },
+    {
+      "bundle_name": "C02_96_GAP_STD_8928__FrozenCV_L2_LogReg",
+      "path": "checkpoints/phase_09_7/C02_96_GAP_STD_8928__FrozenCV_L2_LogReg.joblib",
+      "bytes": 1150962,
+      "sha256": "64703c12fcf8f73c213011451807ed73630e92efbdf97092f4797728a19eeb2c",
+      "input_representation": "C02_96_256mm_GAP_STD_8928",
+      "input_dim": 8928,
+      "n_folds": 4,
+      "reload_max_abs_diff": 0.0,
+      "reload_parity_pass": true,
+      "dev_msp_thresholds": {
+        "q10_90cov": 0.43843196548257585,
+        "q20_80cov": 0.47599158181477724,
+        "q30_70cov": 0.4957488324210692
+      }
+    },
+    {
+      "bundle_name": "Header_Geometry_Only__FrozenCV_L2_LogReg",
+      "path": "checkpoints/phase_09_7/Header_Geometry_Only__FrozenCV_L2_LogReg.joblib",
+      "bytes": 2733,
+      "sha256": "689220e471e5686b202be2696f5ca5ef43704116ff1aca7f1ba78a544debf796",
+      "input_representation": "Header_Geometry_5feat",
+      "input_dim": 5,
+      "n_folds": 4,
+      "reload_max_abs_diff": 0.0,
+      "reload_parity_pass": true,
+      "dev_msp_thresholds": {
+        "q10_90cov": 0.37487142253834665,
+        "q20_80cov": 0.39947947123625027,
+        "q30_70cov": 0.4081260723933557
+      }
+    },
+    {
+      "bundle_name": "Metadata_Only_M05",
+      "path": "checkpoints/phase_09_7/Metadata_Only_M05.joblib",
+      "bytes": 1776,
+      "sha256": "a17968dea21b21acf9502bd681c68f66cb3d84ae50f120daaf5f5291687349ce",
+      "input_representation": "Metadata_Center_Vendor_OneHot",
+      "input_dim": 5,
+      "n_folds": 4,
+      "reload_max_abs_diff": 0.0,
+      "reload_parity_pass": true,
+      "note": "Unseen centers/vendors handled via OneHotEncoder(handle_unknown='ignore')"
+    },
+    {
+      "bundle_name": "B05_Phase8_12ckpts",
+      "path": "checkpoints/phase_08",
+      "n_files": 12,
+      "file_sha256s": {
+        "B05_fold0_seed101.pt": "54cf8ee9d03f305e6fc4097df712503b6f6684f66620ccb7a6f1f622f3d9d154",
+        "B05_fold0_seed2026.pt": "65f7cb444f7495e0e49307a625926e519abd688a6d207ec910ef5bf157ad85bc",
+        "B05_fold0_seed42.pt": "a7781582f24777250e16250b53ddaefd2bd8836d577c62fb0bedb3f03e60cf6e",
+        "B05_fold1_seed101.pt": "a4c088d922f66d353119cff494e8200301f358acc9d368cacb7649d6338740b6",
+        "B05_fold1_seed2026.pt": "5852b175ac61af51f78b1db3f7b30798400fd6e9e281477f368d8aa96d557f7c",
+        "B05_fold1_seed42.pt": "85cebbd3379dcb48f2a1d1694cea5b73cae0c81d7953381977e4af38b6eb12bf",
+        "B05_fold2_seed101.pt": "63c2a2d8f0e20bf24c7b614b4964334bd8cd577a5c5cd9387dae15a72d16559f",
+        "B05_fold2_seed2026.pt": "7ce8e139481486e5b4db82a50c2f610f33e51655e5a3a293a47e978d341e59d4",
+        "B05_fold2_seed42.pt": "aac146fa8a9fe003d053ab08fb4a5d0f3fc601c4bc045519a1aea7eb37a4045d",
+        "B05_fold3_seed101.pt": "0be84cb2c7d90877583e79399e2ae3732b0c3d5176c8a661a44559510f405765",
+        "B05_fold3_seed2026.pt": "e4308b0e50849c21c47066e7259e97bf5682475b83d9956b7fab2b5977837617",
+        "B05_fold3_seed42.pt": "6d366886caefae0dd2b282af10cb1b042f655f0de9a7bf2bb2a04e6502dade44"
+      },
+      "input_representation": "C01_256mm_GAP_4464",
+      "reload_parity_pass": true
+    },
+    {
+      "bundle_name": "P01_Phase9_12ckpts",
+      "path": "checkpoints/phase_09",
+      "n_files": 12,
+      "file_sha256s": {
+        "P01_fold0_seed101.pt": "f10a9800074b4f0fe03f31d61a9ba207a197208462b424420778d1479ed3af9f",
+        "P01_fold0_seed2026.pt": "4ea2f2b0c06d766077d802545370d00919261640429dab648f275f35a656b1ed",
+        "P01_fold0_seed42.pt": "142277781cb3153f227e2ef32eb1f9803571a8d5bb44cebd7a1dad1d4ee19feb",
+        "P01_fold1_seed101.pt": "83d5e7f65ccc431b5bb03684b66336cdf290ba8f335a35b3a72b6bff4c003d94",
+        "P01_fold1_seed2026.pt": "07084643ba5bc5ffc6b87d23f3992df25919dfee3d5e8f3868d96f8ecc2ce0fc",
+        "P01_fold1_seed42.pt": "85a311b4b4bb55e6aa4b0ee458d42e92f70dddca5c6139736a67d7d8c0c26d77",
+        "P01_fold2_seed101.pt": "7e4c849a9cdf41b5e00460f447ecbe5ec57bdc2e6345e8c15c7416b15f4fe135",
+        "P01_fold2_seed2026.pt": "d2915c60e836e8910d2b5bdb0e7437132f7114e9eb12763a5247d2067e3ce1ce",
+        "P01_fold2_seed42.pt": "b11780fa6a0308a1b690b32ac901271553fe3415069c17c221207aedfcee06ce",
+        "P01_fold3_seed101.pt": "ecb92d8862b5ecfd2411271fe107d732f77dbe3b32db4717e3fb02fe5f9430dd",
+        "P01_fold3_seed2026.pt": "0866d4642dcf621cfe8420d8fa165b08a73274bb3c10ee471c5ef177ceca9d1a",
+        "P01_fold3_seed42.pt": "71fdfccb80e2384791e70bfd24980a9449289b72f92c7b5fc4aef496ea395109"
+      },
+      "input_representation": "C01_256mm_GAP_4464",
+      "reload_parity_pass": true
+    },
+    {
+      "bundle_name": "A2_160mm_Mid_GAP_4464__FrozenCV_L2_LogReg",
+      "path": "checkpoints/phase_09_7/A2_160mm_Mid_GAP_4464__FrozenCV_L2_LogReg.joblib",
+      "bytes": 581458,
+      "sha256": "262c11e5e6e49d79264627bb8e0d7d125109cf3dbe286086708843317f2550ce",
+      "input_representation": "A2_160mm_Mid_GAP_4464",
+      "input_dim": 4464,
+      "n_folds": 4,
+      "reload_max_abs_diff": 0.0,
+      "reload_parity_pass": true,
+      "dev_msp_thresholds": {
+        "q10_90cov": 0.4248477791625067,
+        "q20_80cov": 0.4740989193253234,
+        "q30_70cov": 0.5032062450539314
+      }
+    },
+    {
+      "bundle_name": "A4_160mm_Mid_STD_4464__FrozenCV_L2_LogReg",
+      "path": "checkpoints/phase_09_7/A4_160mm_Mid_STD_4464__FrozenCV_L2_LogReg.joblib",
+      "bytes": 574641,
+      "sha256": "019a0e0aad0a3269b97ed9eccb5881acd9501e241f46fe9145e2460ebab42b7e",
+      "input_representation": "A4_160mm_Mid_STD_4464",
+      "input_dim": 4464,
+      "n_folds": 4,
+      "reload_max_abs_diff": 0.0,
+      "reload_parity_pass": true,
+      "dev_msp_thresholds": {
+        "q10_90cov": 0.4676538293044303,
+        "q20_80cov": 0.5044447111001534,
+        "q30_70cov": 0.5367703238803576
+      }
+    },
+    {
+      "bundle_name": "A6_160mm_Mid_GAP_STD_8928__FrozenCV_L2_LogReg",
+      "path": "checkpoints/phase_09_7/A6_160mm_Mid_GAP_STD_8928__FrozenCV_L2_LogReg.joblib",
+      "bytes": 1150249,
+      "sha256": "891506dd8cec58bca739f94c2de8dc8a856ce94222b3efaac888753e1907e417",
+      "input_representation": "A6_160mm_Mid_GAP_STD_8928",
+      "input_dim": 8928,
+      "n_folds": 4,
+      "reload_max_abs_diff": 0.0,
+      "reload_parity_pass": true,
+      "dev_msp_thresholds": {
+        "q10_90cov": 0.45524395063892314,
+        "q20_80cov": 0.5039240615270952,
+        "q30_70cov": 0.5415250138423658
+      }
+    }
+  ],
+  "prediction_aggregation_policy": "Average R01-calibrated softmax probabilities across the 4 outer-fold serialized bundles (or 4x3=12 checkpoints for B05/P01), using each fold's own train-only StandardScaler and inner-OOF TemperatureScaler T*.",
+  "statistical_analysis_plan": {
+    "confidence_intervals": "10,000-resample stratified patient-level percentile bootstrap 95% CIs (seed=42), reported separately from hypothesis tests.",
+    "null_hypothesis_tests": "Exact two-sided McNemar test on paired binary correctness (BAcc/accuracy contrasts) and Wilcoxon signed-rank test on per-patient NLL differences.",
+    "multiplicity": "Holm-Bonferroni within a pre-locked family of confirmatory contrasts; exploratory contrasts flagged explicitly."
+  },
+  "ood_detection_methods": [
+    "MSP (1 - max p)",
+    "Predictive Entropy H(p)",
+    "Free Energy (-T log sum exp(z/T))"
+  ],
+  "abstention_thresholds_dev_fitted": {
+    "C04_ROI_STD_4464": {
+      "q10_90cov": 0.42992102041623137,
+      "q20_80cov": 0.4616744612600775,
+      "q30_70cov": 0.5001067752106698
+    },
+    "C05b_ROI_GAP_STD_8928": {
+      "q10_90cov": 0.41335582313056235,
+      "q20_80cov": 0.45783016966177903,
+      "q30_70cov": 0.49684397136463465
+    },
+    "C02_96_GAP_STD_8928": {
+      "q10_90cov": 0.43843196548257585,
+      "q20_80cov": 0.47599158181477724,
+      "q30_70cov": 0.4957488324210692
+    },
+    "policy": "Thresholds strictly frozen from DEV_SEEN_POOL OOF quantiles; NEVER tuned on any held-out or external cohort.",
+    "A2_160mm_Mid_GAP_4464": {
+      "q10_90cov": 0.4248477791625067,
+      "q20_80cov": 0.4740989193253234,
+      "q30_70cov": 0.5032062450539314
+    },
+    "A4_160mm_Mid_STD_4464": {
+      "q10_90cov": 0.4676538293044303,
+      "q20_80cov": 0.5044447111001534,
+      "q30_70cov": 0.5367703238803576
+    },
+    "A6_160mm_Mid_GAP_STD_8928": {
+      "q10_90cov": 0.45524395063892314,
+      "q20_80cov": 0.5039240615270952,
+      "q30_70cov": 0.5415250138423658
+    }
+  },
+  "historical_exposure_policy": {
+    "TEST_SEEN": "49/49 untouched in Phase 4/5 manifest (corrected from v3.0 typo that misattributed a TEST_UNSEEN_VENDOR smoke case to TEST_SEEN); partial raw download only on 2026-12-17, zero extraction/inference.",
+    "TEST_UNSEEN_VENDOR": "54 total; 44 pixel-untouched, 42 strict no-header-untouched (10 Phase 4/5 GT-cropped smoke cases, 2 header-bounds only). Report BOTH full (54) and strict untouched (42) slices.",
+    "EXT_ACDC_CORE": "90 total; 81 untouched in Phase 4/5 manifest, 90/90 C01-extracted pre-Phase-9.5 (2026-12-17T07:22Z) with ZERO model inference/metrics/inspection. Report BOTH full (90) and Phase 4/5 untouched (81) slices.",
+    "OOD_NOVEL_PATH": "122 total; 118 pixel-untouched, 117 strict no-header-untouched. Keep M&Ms and ACDC OOD strictly separate."
+  },
+  "missing_or_invalid_patient_policy": "Fail-loud on corrupt NIfTI or non-finite outputs; record exclusions explicitly without dropping silently or imputing labels.",
+  "unseen_center_and_vendor_policy": "Metadata OneHotEncoder uses handle_unknown='ignore' (falls back to global balanced prior); never fit scalers/thresholds on unseen centers/vendors.",
+  "external_class_mapping": {
+    "0": "NOR",
+    "1": "DCM",
+    "2": "HCM"
+  },
+  "runtime_failure_policy": "Resumable per-patient shard caching with atomic writes and SHA-256 verification.",
+  "reproducibility_settings": {
+    "device": "cpu",
+    "dtype": "float32",
+    "seed": 42,
+    "kaggle_gpu_status": "UNVERIFIED"
+  },
+  "readiness_decision": "READY_FOR_LOCKED_PHASE_10"
+}

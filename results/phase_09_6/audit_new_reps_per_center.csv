@@ -1,0 +1,5 @@
+model,pooled_bacc,C1_3class_bacc,C2_bin_HCM_NOR_bacc,C2_bin_auroc,C3_DCM_sens
+C04_160mm_STD_only_frozenIn,0.6011,0.5739,0.5701,0.6181,0.8
+C04_160mm_GAP_frozenIn,0.5928,0.5636,0.5549,0.5673,0.7667
+C05b_160mm_GAP_STD_frozenIn,0.5896,0.5428,0.6126,0.5728,0.7
+C02_96_GAP_STD_frozenIn,0.6298,0.6564,0.592,0.5962,0.7667

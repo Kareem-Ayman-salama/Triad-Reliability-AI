@@ -1,0 +1,25 @@
+{
+  "stages": {
+    "STAGE_A": {
+      "status": "COMPLETED",
+      "elapsed_sec": 863.68,
+      "n_patients": 155,
+      "heldout_accessed": false
+    },
+    "STAGE_B": {
+      "status": "COMPLETED",
+      "elapsed_sec": 2681.75,
+      "models_evaluated": 23
+    }
+  },
+  "last_updated_utc": "2026-12-21T20:51:42.134874+00:00",
+  "stage_c_complete": true,
+  "stage_d_complete": true,
+  "stage_e_complete": true,
+  "stage_f_complete": true,
+  "stage_g_audited": true,
+  "stage_h_complete": true,
+  "phase10_protocol_frozen": true,
+  "held_out_accessed": false,
+  "updated_utc": "2026-12-21T21:44:59.679739+00:00"
+}

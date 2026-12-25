@@ -1,0 +1,78 @@
+# Phase 10.5 — Q1 Strengthening & Diagnostic Extension Protocol (v1.0)
+# STRICT SCIENTIFIC GOVERNANCE:
+# - Locked Phase 10 v3.1 confirmatory results (results/phase_10/) are NEVER modified or re-tuned.
+# - WP1: Mechanistic ROI Centroid Offset, Per-Patient Rescue & Unseen-Vendor Shift Decomposition (diagnostic).
+# - WP2: Exploratory Post-Phase-10 Representation-Space OOD Detection (R02: Mahalanobis, Cosine-kNN, PCA Residual).
+#        All OOD detectors and operating quantiles (DEV q80, q95) are fitted STRICTLY on DEV_SEEN_POOL.
+# - WP3: Limited-Label Scarcity Curve (E04: 10%, 25%, 50%, 100% of DEV training folds; 3 sub-draws x 4 folds).
+# - WP4: Pre-Registered Domain-Specific Comparator (J01: Frozen CineMA UKB ConvViT, MIT license, 0% M&Ms/ACDC overlap).
+#        Trained strictly on DEV_SEEN_POOL with identical 4-fold nested L2 LogReg + R01 calibration;
+#        evaluated once under locked inference on TEST_SEEN, TEST_UNSEEN_VENDOR, EXT_ACDC_CORE, OOD_NOVEL_PATH.
+
+protocol_version: "10.5-v1.0"
+created_utc: "2026-12-25"
+locked_phase10_protocol_ref: "results/phase_09_7/phase10_frozen_protocol_v3_1.json"
+frozen_cohort_manifest: "FINAL_COHORT_MANIFEST.csv"
+frozen_cohort_manifest_sha256: "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc"
+
+class_mapping:
+  NOR: 0
+  DCM: 1
+  HCM: 2
+
+wp1_mechanistic:
+  output_dir: "results/phase_10_5/wp1_mechanistic"
+  roi_pairs:
+    - ["C05b_ROI_GAP_STD_8928__FrozenCV_L2_LogReg", "A6_160mm_Mid_GAP_STD_8928__FrozenCV_L2_LogReg"]
+    - ["C04_ROI_STD_4464__FrozenCV_L2_LogReg", "A4_160mm_Mid_STD_4464__FrozenCV_L2_LogReg"]
+    - ["C05b_ROI_GAP_STD_8928__FrozenCV_L2_LogReg", "C01_GAP_4464__FrozenCV_L2_LogReg"]
+
+wp2_exploratory_feature_ood:
+  epistemic_label: "POST_PHASE10_EXPLORATORY_DIAGNOSTIC"
+  output_dir: "results/phase_10_5/wp2_feature_ood"
+  fit_partition: "DEV_SEEN_POOL"
+  pca_variance_retained: 0.95
+  knn_k: 10
+  bootstrap_resamples: 10000
+  bootstrap_seed: 42
+  dev_oof_quantiles: [0.80, 0.90, 0.95]
+  representations:
+    - "C01_GAP_4464"
+    - "A6_Mid160_GAP_STD_8928"
+    - "C04_ROI_STD_4464"
+    - "C05b_ROI_GAP_STD_8928"
+    - "C02_96_GAP_STD_8928"
+
+wp3_limited_labels_e04:
+  epistemic_label: "E04_LIMITED_LABEL_SCARCITY_CURVE"
+  output_dir: "results/phase_10_5/wp3_limited_labels"
+  budgets: [0.10, 0.25, 0.50, 1.00]
+  subdraw_seeds: [42, 101, 2026]
+  c_grid: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0]
+  representations:
+    - "C01_GAP_4464"
+    - "A6_Mid160_GAP_STD_8928"
+    - "C04_ROI_STD_4464"
+    - "C05b_ROI_GAP_STD_8928"
+
+wp4_cinema_j01:
+  epistemic_label: "J01_DOMAIN_SPECIFIC_CARDIAC_FM_REFERENCE"
+  repo_id: "mathpluscode/CineMA"
+  repo_commit: "c10daa1d93f0ea28d8b9ad9206b0f673d25805c1"
+  checkpoint_file: "checkpoints/cinema_pretrained.safetensors"
+  pretraining_cohort: "UK Biobank (74,916 CMR studies; 0% M&Ms / ACDC overlap)"
+  license: "MIT"
+  sax_spacing_mm: [1.0, 1.0, 10.0]
+  sax_patch_size: [192, 192, 16]
+  intensity_clip_percentiles: [0.95, 99.5]
+  mask_free_variants:
+    - "CineMA_Static192_GAP"
+    - "CineMA_Static192_GAP_STD"
+    - "CineMA_Motion192_GAP"
+    - "CineMA_Motion192_GAP_STD"
+  probe_protocol: "Identical 4-fold DEV nested L2 LogReg (C grid [1e-4..10]) + DEV inner-CV R01 temperature scaling"
+  paired_comparisons_against_triad:
+    - ["CineMA_Motion192_GAP_STD", "C05b_ROI_GAP_STD_8928__FrozenCV_L2_LogReg"]
+    - ["CineMA_Motion192_GAP_STD", "C04_ROI_STD_4464__FrozenCV_L2_LogReg"]
+    - ["CineMA_Motion192_GAP_STD", "CineMA_Static192_GAP_STD"]
+    - ["CineMA_Static192_GAP_STD", "A6_160mm_Mid_GAP_STD_8928__FrozenCV_L2_LogReg"]

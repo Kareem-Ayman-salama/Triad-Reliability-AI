@@ -1,0 +1,91 @@
+# Phase 7 Configuration — CPU-First Feature Extraction (C01: Triad-SwinB-SimMIM)
+# Strictly scoped to DEV_SEEN_POOL (155 patients / 310 ED+ES 3D volumes).
+# Held-out cohorts (TEST_SEEN, TEST_UNSEEN_VENDOR, EXT_ACDC_CORE, OOD_NOVEL_PATH) remain LOCKED.
+
+experiment:
+  project_name: Triad-Reliability-AI
+  phase_id: PHASE_07
+  candidate_id: C01
+  execution_route: cpu_first_fp32
+  device: cpu
+  dtype: float32
+  seed: 42
+  kaggle_gpu_status: UNVERIFIED
+
+manifest:
+  path: FINAL_COHORT_MANIFEST.csv
+  expected_sha256: "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc"
+  allowed_partitions:
+    - DEV_SEEN_POOL
+  forbidden_partitions:
+    - TEST_SEEN
+    - TEST_UNSEEN_VENDOR
+    - EXT_ACDC_CORE
+    - OOD_NOVEL_PATH
+    - EXCLUDED
+  expected_patient_count: 155
+  expected_volume_count: 310
+  frame_index_convention: "0-based"
+
+data_acquisition:
+  dataset: M&Ms
+  authorized_raw_repo: zhuyinheng/mnms
+  repo_type: dataset
+  banned_cropped_mirrors:
+    - viennh2012/cardiac_cine_mnms
+    - mathpluscode/ACDC
+  raw_output_dir: data/raw/mnms_dev_raw
+  file_pattern: "{patient_id}_sa.nii.gz"
+  keep_raw_private_gitignored: true
+  timeout_sec: 120
+  max_retries: 5
+  chunk_bytes: 1048576
+
+preprocessing:
+  orientation: RAS
+  preserve_pixdim_before_reorient: true
+  axis_mapping: forward_xfm_in_to_out
+  mask_free: true
+  forbid_gt_masks: true
+  target_shape: [64, 64, 64]
+  fov_mm: 256.0
+  target_spacing_mm: [4.0, 4.0, 4.0]
+  interpolation_order: 1
+  center_mode: geometric_midpoint
+  intensity_clip_percentiles:
+    qmin: 0.5
+    qmax: 99.5
+  foreground_min_eps: 1.0e-6
+  output_dtype: float32
+  output_range: [0.0, 1.0]
+  reject_empty_or_constant: true
+
+model:
+  backbone: Triad-SwinB-SimMIM
+  checkpoint_path: checkpoints/Triad-SwinB-SimMIM.pth
+  expected_checkpoint_sha256: "d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922"
+  spatial_dims: 3
+  in_channels: 1
+  feature_size: 48
+  dropout_path_rate: 0.0
+  use_checkpoint: false
+  strict_load: true
+  freeze_encoder: true
+  stage_dims: [48, 96, 192, 384, 768]
+  phase_dim: 1488
+  paired_formula: "[ED, ES, ES-ED]"
+  paired_dim: 4464
+
+cache:
+  cache_dir: data/processed/phase7_c01_dev_cache
+  shards_subdir: shards
+  merged_filename: dev_seen_pool_c01_features.npz
+  manifest_filename: dev_seen_pool_c01_manifest.json
+  atomic_write: true
+  resume_enabled: true
+  require_raw_volume_sha256: true
+  require_voxel_array_sha256: true
+  require_preproc_config_sha256: true
+  detect_voxel_duplicates: true
+  reject_nan_or_inf: true
+  verify_reload_exactness: true

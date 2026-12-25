@@ -1,0 +1,12 @@
+requirement,phase6_pilot_status,evidence,action_for_phase7_src
+Patient-level identifiers,PASS,6 DEV_SEEN_POOL patient_id strings stored in JSON + .npz,Retain exact per-patient key mapping across 155 DEV_SEEN_POOL IDs
+Checkpoint SHA-256,PASS,Stored & matched d4dd7fcb510b886a...,Assert exact equality before writing or reusing cache
+Preprocessing configuration hash,GAP,"Raw preprocessing dict stored, but no explicit canonical preproc_config_sha256 key",Add deterministic SHA-256 over serialized canonical preprocessing spec
+Dataset provenance,GAP,Only cohort_manifest_file + frozen_partitions_included stored; omits dataset/vendor/center/raw_source per PID,"Record per-patient dataset, vendor, clinical_center, raw_source URI in cache manifest"
+Original volume hashes,GAP,Phase 6 cache manifest omits raw .nii.gz SHA-256 and uncompressed ED/ES voxel SHA-256,Compute & store raw file SHA-256 plus uncompressed 3D ED/ES array SHA-256 per patient
+ED/ES frame indices,PARTIAL,"Recorded in phase6_dev_pilot_per_patient.csv, but absent from dev_pilot_c01_manifest.json / .npz","Embed ed_frame_index, es_frame_index, and 0-based convention directly in cache manifest"
+Resume capability,GAP,Monolithic 6-patient single-shot np.savez; no per-patient shard checkpointing,Support per-patient atomic temp+rename shards and skip already-verified PIDs cleanly
+Atomic file writes,GAP,Direct np.savez / write_text without .tmp -> os.replace atomic commit,"Write .tmp file, flush/fsync, verify hash, then os.replace to final path"
+Duplicate detection (voxel arrays),GAP,Not automated inside Phase 6 pilot manifest (prior manual SHA check covered 11 patients only),Assert global uniqueness of uncompressed ED/ES voxel array SHA-256 across 155 patients
+Numerical validity & empty volume rejection,PASS,"0 NaN/Inf, range [0,1], float32, std>0 verified; mask-free empty guard implemented in live test_03",Reject empty/constant/zero-variance raw volumes explicitly as INVALID instead of zero-filling
+Corrupted cache detection,PASS,Verified .npz SHA-256 match (07516b3552648301...) and reload max diff == 0.0,Re-verify file SHA-256 + tensor finiteness + shape before loading any cached feature

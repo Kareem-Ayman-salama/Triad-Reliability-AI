@@ -1,0 +1,58 @@
+{
+  "c02_pilot_mean_sec_per_patient": 13.041,
+  "c02_projected_155_min": 33.69,
+  "c02_full_completed": true,
+  "c02_meta": {
+    "tag": "geometric_midpoint_96_256mm",
+    "cfg_hash": "c50fed83a8ab011e6ecd679713a201bf89fad791fe8a62155205373c83a6073d",
+    "checkpoint_sha256": "d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922",
+    "patient_count": 155,
+    "target_shape": [
+      96,
+      96,
+      96
+    ],
+    "fov_mm": 256.0,
+    "roi_mode": "geometric_midpoint",
+    "npz_path": "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\data\\processed\\phase9_5_c02_96_cache\\dev_geometric_midpoint_96_256mm_features.npz",
+    "npz_sha256": "e18b39212a0785fad63eaaa82349e0ed02e7b60c709ca237a1ec180ad3c6109c",
+    "npz_bytes": 24357266,
+    "newly_extracted": 149,
+    "resumed": 6,
+    "wall_sec": 2136.83,
+    "encoder_frozen_ok": true,
+    "created_utc": "2026-12-21T20:45:49.936941+00:00"
+  },
+  "c04_c05_meta": {
+    "tag": "cine_motion_energy_shared_ed_es_64_160mm",
+    "cfg_hash": "9f15fd87ae3b23dcca8a7952db08e0b10d45cd76fe33632061f99115f7feac8d",
+    "checkpoint_sha256": "d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922",
+    "patient_count": 155,
+    "target_shape": [
+      64,
+      64,
+      64
+    ],
+    "fov_mm": 160.0,
+    "roi_mode": "cine_motion_energy_shared_ed_es",
+    "npz_path": "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\data\\processed\\phase9_5_c04_c05_cache\\dev_cine_motion_energy_shared_ed_es_64_160mm_features.npz",
+    "npz_sha256": "4ce7f797e380ca719aa1a6ca796ddce7a769a519630560859c55d3abf4d2a6d5",
+    "npz_bytes": 24357266,
+    "newly_extracted": 155,
+    "resumed": 0,
+    "wall_sec": 1184.68,
+    "encoder_frozen_ok": true,
+    "created_utc": "2026-12-21T20:10:12.919755+00:00"
+  },
+  "c04_roi_audit_summary": {
+    "n_audited": 155,
+    "c04_mean_min_cov": 0.99996,
+    "c04_min_min_cov": 0.99419,
+    "c04_pct_ge_0_95": 100.0,
+    "mid160_mean_min_cov": 0.99333,
+    "c01_256_mean_min_cov": 1.0,
+    "fallback_count": 0,
+    "mean_shift_mm": 20.66
+  },
+  "updated_utc": "2026-12-21T20:58:50.596862+00:00"
+}

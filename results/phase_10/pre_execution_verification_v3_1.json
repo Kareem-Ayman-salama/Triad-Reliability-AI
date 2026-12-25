@@ -1,0 +1,392 @@
+{
+  "audit_name": "PHASE_10_PRE_EXECUTION_VERIFICATION_V3_1",
+  "timestamp_utc": "2026-12-23T19:02:23.184778+00:00",
+  "held_out_outcomes_evaluated": false,
+  "all_expected_hashes_match": true,
+  "expected_hash_checks": {
+    "FINAL_COHORT_MANIFEST.csv": {
+      "path": "FINAL_COHORT_MANIFEST.csv",
+      "expected": "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc",
+      "live": "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc",
+      "match": true
+    },
+    "Triad-SwinB-SimMIM.pth": {
+      "path": "checkpoints/Triad-SwinB-SimMIM.pth",
+      "expected": "d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922",
+      "live": "d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922",
+      "match": true
+    },
+    "phase7_c01_dev_npz": {
+      "path": "data/processed/phase7_c01_dev_cache/dev_seen_pool_c01_features.npz",
+      "expected": "700a9ce6f83986da06d87ab749133fefea9fddc2cdce8690c321a4adaf48468b",
+      "live": "700a9ce6f83986da06d87ab749133fefea9fddc2cdce8690c321a4adaf48468b",
+      "match": true
+    },
+    "phase9_6_mid160_dev_npz": {
+      "path": "data/processed/phase9_6_mid160_cache/dev_geometric_midpoint_64_160mm_features.npz",
+      "expected": "b56f0f62b9f0a46705aee78359523f140061ddbd04694c093daf1b54261cc586",
+      "live": "b56f0f62b9f0a46705aee78359523f140061ddbd04694c093daf1b54261cc586",
+      "match": true
+    },
+    "phase9_5_c04_c05_dev_npz": {
+      "path": "data/processed/phase9_5_c04_c05_cache/dev_cine_motion_energy_shared_ed_es_64_160mm_features.npz",
+      "expected": "4ce7f797e380ca719aa1a6ca796ddce7a769a519630560859c55d3abf4d2a6d5",
+      "live": "4ce7f797e380ca719aa1a6ca796ddce7a769a519630560859c55d3abf4d2a6d5",
+      "match": true
+    },
+    "phase9_5_c02_96_dev_npz": {
+      "path": "data/processed/phase9_5_c02_96_cache/dev_geometric_midpoint_96_256mm_features.npz",
+      "expected": "e18b39212a0785fad63eaaa82349e0ed02e7b60c709ca237a1ec180ad3c6109c",
+      "live": "e18b39212a0785fad63eaaa82349e0ed02e7b60c709ca237a1ec180ad3c6109c",
+      "match": true
+    },
+    "representation_code_sha256": {
+      "path": "src/phase9_5/representation.py",
+      "expected": "857db8914d7524fb60f39c57766bc97f90ec155cad677982fe7a0ef45407be6b",
+      "live": "857db8914d7524fb60f39c57766bc97f90ec155cad677982fe7a0ef45407be6b",
+      "match": true
+    }
+  },
+  "additional_artifact_hashes": {
+    "phase10_frozen_protocol_v3_1.json": "34473d19e3a512d5b3ce12b97eaac777d94c338ea2a03d4d0caac9da2e742803",
+    "phase10_frozen_protocol_v3_0.json": "de16420be821973e1887bebdf7af2a4e2b37fb363b95804a6e8d6db3c279f7c0",
+    "configs/phase7_c01_dev.yaml": "9a7d2b7b371f9528e5a59465f66f14c554efe86c21695c151dcbd358d8e7c73f",
+    "configs/phase10_external_validation.yaml": "349eb184505c17eeb410696dc4aafbbcec8968a8c3e31d7f761646e34b7d236a",
+    "scripts/run_phase10_locked_v3_1.py": "fa71c7f49214d4767e878ab62aa35e1a6bc5853dad5c749cf546fc9b1ace9bcd"
+  },
+  "all_12_locked_models_ok": false,
+  "locked_model_checks": [
+    {
+      "bundle_name": "C01_GAP_4464__FrozenCV_L2_LogReg",
+      "type": "joblib_4fold",
+      "sha_ok": true,
+      "n_folds": 4,
+      "has_dev_temperatures": true,
+      "has_scalers": true,
+      "dev_thresholds_present": true,
+      "unseen_handling_ok": true,
+      "note": ""
+    },
+    {
+      "bundle_name": "CL_Ridge_C01_4464",
+      "type": "joblib_4fold",
+      "sha_ok": true,
+      "n_folds": 4,
+      "has_dev_temperatures": true,
+      "has_scalers": true,
+      "dev_thresholds_present": true,
+      "unseen_handling_ok": true,
+      "note": ""
+    },
+    {
+      "bundle_name": "C04_ROI_STD_4464__FrozenCV_L2_LogReg",
+      "type": "joblib_4fold",
+      "sha_ok": true,
+      "n_folds": 4,
+      "has_dev_temperatures": true,
+      "has_scalers": true,
+      "dev_thresholds_present": true,
+      "unseen_handling_ok": true,
+      "note": ""
+    },
+    {
+      "bundle_name": "C05b_ROI_GAP_STD_8928__FrozenCV_L2_LogReg",
+      "type": "joblib_4fold",
+      "sha_ok": true,
+      "n_folds": 4,
+      "has_dev_temperatures": true,
+      "has_scalers": true,
+      "dev_thresholds_present": true,
+      "unseen_handling_ok": true,
+      "note": ""
+    },
+    {
+      "bundle_name": "C02_96_GAP_STD_8928__FrozenCV_L2_LogReg",
+      "type": "joblib_4fold",
+      "sha_ok": true,
+      "n_folds": 4,
+      "has_dev_temperatures": true,
+      "has_scalers": true,
+      "dev_thresholds_present": true,
+      "unseen_handling_ok": true,
+      "note": ""
+    },
+    {
+      "bundle_name": "Header_Geometry_Only__FrozenCV_L2_LogReg",
+      "type": "joblib_4fold",
+      "sha_ok": true,
+      "n_folds": 4,
+      "has_dev_temperatures": true,
+      "has_scalers": true,
+      "dev_thresholds_present": true,
+      "unseen_handling_ok": true,
+      "note": "keys=['classifier', 'fold_id', 'hp', 'scaler', 'temperature_r01']; finite=True"
+    },
+    {
+      "bundle_name": "Metadata_Only_M05",
+      "type": "joblib_4fold",
+      "sha_ok": true,
+      "n_folds": 4,
+      "has_dev_temperatures": false,
+      "has_scalers": false,
+      "dev_thresholds_present": false,
+      "unseen_handling_ok": true,
+      "note": "keys=['classifier', 'encoder', 'fold_id']; unseen_shape=(1, 5); finite=True"
+    },
+    {
+      "bundle_name": "B05_Phase8_12ckpts",
+      "type": "pytorch_12ckpt",
+      "n_files": 12,
+      "sha_ok": true,
+      "mismatches": []
+    },
+    {
+      "bundle_name": "P01_Phase9_12ckpts",
+      "type": "pytorch_12ckpt",
+      "n_files": 12,
+      "sha_ok": true,
+      "mismatches": []
+    },
+    {
+      "bundle_name": "A2_160mm_Mid_GAP_4464__FrozenCV_L2_LogReg",
+      "type": "joblib_4fold",
+      "sha_ok": true,
+      "n_folds": 4,
+      "has_dev_temperatures": true,
+      "has_scalers": true,
+      "dev_thresholds_present": true,
+      "unseen_handling_ok": true,
+      "note": ""
+    },
+    {
+      "bundle_name": "A4_160mm_Mid_STD_4464__FrozenCV_L2_LogReg",
+      "type": "joblib_4fold",
+      "sha_ok": true,
+      "n_folds": 4,
+      "has_dev_temperatures": true,
+      "has_scalers": true,
+      "dev_thresholds_present": true,
+      "unseen_handling_ok": true,
+      "note": ""
+    },
+    {
+      "bundle_name": "A6_160mm_Mid_GAP_STD_8928__FrozenCV_L2_LogReg",
+      "type": "joblib_4fold",
+      "sha_ok": true,
+      "n_folds": 4,
+      "has_dev_temperatures": true,
+      "has_scalers": true,
+      "dev_thresholds_present": true,
+      "unseen_handling_ok": true,
+      "note": ""
+    }
+  ],
+  "pytorch_48ckpt_verification": {
+    "B04": 12,
+    "B05": 12,
+    "P01": 12,
+    "A01": 12
+  },
+  "b05_r01_dev_reconstruction": {
+    "source": "DEV_SEEN_POOL inner-CV OOF logits only (zero held-out access)",
+    "max_inner_bacc_diff": 0.0,
+    "max_inner_nll_diff": 1.7879238178863943e-07,
+    "mean_temperatures": {
+      "B05": 1.109612,
+      "P01": 1.925064
+    },
+    "saved_path": "results/phase_10/dev_reconstructed_r01_temperatures.json"
+  },
+  "manifest_partition_counts": {
+    "DEV_SEEN_POOL": 155,
+    "OOD_NOVEL_PATH": 122,
+    "EXT_ACDC_CORE": 90,
+    "TEST_UNSEEN_VENDOR": 54,
+    "TEST_SEEN": 49
+  },
+  "manifest_duplicate_patient_ids": [],
+  "dev_vs_ext_acdc_voxel_overlap_count": 0,
+  "acdc_label_blind_duplicate_audit": {
+    "n_acdc_checked": 150,
+    "ed_equals_es_same_patient": [],
+    "identical_compressed_file_dups": [],
+    "identical_ed_voxel_array_dups": [
+      {
+        "ed_voxel_sha256": "c3381a2d3b496119b940babadb648f05d05336c231f99c6c1c26c19275fe4e4f",
+        "members": [
+          {
+            "patient_id": "patient055",
+            "partition": "OOD_NOVEL_PATH",
+            "ed_idx": 1,
+            "es_idx": 10,
+            "shape": [
+              256,
+              216,
+              9
+            ],
+            "zooms": [
+              1.4844,
+              1.4844,
+              10.0
+            ],
+            "ed_file_sha256": "6c02b74e40c5d442230b86f23e8cc0bd8041d102b8ddacd423135eee8a77b6b4",
+            "es_file_sha256": "3bc76e831d2079d6750adf86f6667f5bc6567883867d999a09e740e5fb383972"
+          },
+          {
+            "patient_id": "patient118",
+            "partition": "OOD_NOVEL_PATH",
+            "ed_idx": 1,
+            "es_idx": 10,
+            "shape": [
+              256,
+              216,
+              9
+            ],
+            "zooms": [
+              1.4844,
+              1.4844,
+              10.0
+            ],
+            "ed_file_sha256": "d124439b2c5774606c08f7b81d0064d7d842c42491966a9ff3610005b05a73ea",
+            "es_file_sha256": "d6d9b76e3201bd18e264b9b459280a6911d5d3b41d4a8b45b823e6d944bb2bc8"
+          }
+        ]
+      },
+      {
+        "ed_voxel_sha256": "5ba0fde5dc942e88b443b68cba8c5e2df9da8a40137fb46db6209c11ee23d8f0",
+        "members": [
+          {
+            "patient_id": "patient074",
+            "partition": "EXT_ACDC_CORE",
+            "ed_idx": 1,
+            "es_idx": 12,
+            "shape": [
+              256,
+              256,
+              8
+            ],
+            "zooms": [
+              1.5625,
+              1.5625,
+              10.0
+            ],
+            "ed_file_sha256": "a3a655adbc2bd8a5199226705abcb64c043f1291814fe8e8ede5c7e496eba16a",
+            "es_file_sha256": "5e659aa4c4829bb956670c1040179742afe2ffecf2f937df7fe745af666c47ed"
+          },
+          {
+            "patient_id": "patient076",
+            "partition": "EXT_ACDC_CORE",
+            "ed_idx": 1,
+            "es_idx": 12,
+            "shape": [
+              256,
+              256,
+              8
+            ],
+            "zooms": [
+              1.5625,
+              1.5625,
+              10.0
+            ],
+            "ed_file_sha256": "14354eb4f5991a4f4d40add0b9613a84ae87f14f7409812527a846aee6a4846e",
+            "es_file_sha256": "a9d335631fb461e0b0352c1cd2ddfe2183f425436e514eb6c059217a82ec0e58"
+          }
+        ]
+      }
+    ],
+    "identical_es_voxel_array_dups": [
+      {
+        "es_voxel_sha256": "8cd4e23eea307840c95ebbe093c46a17f2268193fb9abc1c8a49fce336db0edd",
+        "members": [
+          {
+            "patient_id": "patient055",
+            "partition": "OOD_NOVEL_PATH",
+            "ed_idx": 1,
+            "es_idx": 10,
+            "shape": [
+              256,
+              216,
+              9
+            ],
+            "zooms": [
+              1.4844,
+              1.4844,
+              10.0
+            ],
+            "ed_file_sha256": "6c02b74e40c5d442230b86f23e8cc0bd8041d102b8ddacd423135eee8a77b6b4",
+            "es_file_sha256": "3bc76e831d2079d6750adf86f6667f5bc6567883867d999a09e740e5fb383972"
+          },
+          {
+            "patient_id": "patient118",
+            "partition": "OOD_NOVEL_PATH",
+            "ed_idx": 1,
+            "es_idx": 10,
+            "shape": [
+              256,
+              216,
+              9
+            ],
+            "zooms": [
+              1.4844,
+              1.4844,
+              10.0
+            ],
+            "ed_file_sha256": "d124439b2c5774606c08f7b81d0064d7d842c42491966a9ff3610005b05a73ea",
+            "es_file_sha256": "d6d9b76e3201bd18e264b9b459280a6911d5d3b41d4a8b45b823e6d944bb2bc8"
+          }
+        ]
+      },
+      {
+        "es_voxel_sha256": "ce196b5b27c17e9133b34ea04fcb0fff6142da986a564e65b45781cfdff246d0",
+        "members": [
+          {
+            "patient_id": "patient074",
+            "partition": "EXT_ACDC_CORE",
+            "ed_idx": 1,
+            "es_idx": 12,
+            "shape": [
+              256,
+              256,
+              8
+            ],
+            "zooms": [
+              1.5625,
+              1.5625,
+              10.0
+            ],
+            "ed_file_sha256": "a3a655adbc2bd8a5199226705abcb64c043f1291814fe8e8ede5c7e496eba16a",
+            "es_file_sha256": "5e659aa4c4829bb956670c1040179742afe2ffecf2f937df7fe745af666c47ed"
+          },
+          {
+            "patient_id": "patient076",
+            "partition": "EXT_ACDC_CORE",
+            "ed_idx": 1,
+            "es_idx": 12,
+            "shape": [
+              256,
+              256,
+              8
+            ],
+            "zooms": [
+              1.5625,
+              1.5625,
+              10.0
+            ],
+            "ed_file_sha256": "14354eb4f5991a4f4d40add0b9613a84ae87f14f7409812527a846aee6a4846e",
+            "es_file_sha256": "a9d335631fb461e0b0352c1cd2ddfe2183f425436e514eb6c059217a82ec0e58"
+          }
+        ]
+      }
+    ],
+    "diagnosis": "Cross-patient upstream ACDC duplication of identical uncompressed ED and ES voxel arrays (gzip headers differ so raw file SHA-256 differs, while uncompressed voxel arrays match byte-for-byte). NOT identical ED==ES frames, NOT a logging bug. Preserved in full locked cohort and reported with lexicographic deduplicated sensitivity slice per frozen policy."
+  },
+  "acdc_4d_availability_audit": {
+    "creatis_direct_api_reachable": false,
+    "creatis_direct_api_error": "ConnectTimeout: HTTPSConnectionPool(host='humanheart-project.creatis.insa-lyon.fr', port=443): Max retries exceeded with url: /database/api/v1/folder?parentType=folder&parentId=637218e573e9f0047faa00fc&limit=5 (Caused by ConnectTimeoutError(<HTTPSConnection(host='humanheart-project.creatis.insa-lyon.fr', port=443) at 0x24463629760>, 'Connection to humanheart-project.creatis.insa-lyon.fr timed out. (connect timeout=10)'))",
+    "hf_uncropped_4d_mirror": "zhuyinheng/acdc",
+    "hf_4d_count": 150,
+    "hf_4d_total_mib": 2171.12,
+    "verification_policy": "Every downloaded ACDC _4d.nii.gz from zhuyinheng/acdc MUST pass exact byte-level uncompressed ED & ES voxel SHA-256 and spatial-zoom parity against the official CREATIS frameED/frameES files already on disk."
+  },
+  "wall_sec": 138.85
+}

@@ -1,0 +1,27 @@
+{
+  "mode": "DRY_RUN_DEV_ONLY_AND_SYNTHETIC_FIXTURE",
+  "held_out_accessed": false,
+  "protocol_version": "v3.1_post_phase9_7_frozen_for_phase10",
+  "guard_flag_verified": "--execute-locked-phase10",
+  "n_dev_fixture_patients": 3,
+  "n_synthetic_ood_fixtures": 5,
+  "frame_indexing_0based_1based_pass": true,
+  "bundles_loaded_and_sha_verified": [
+    "C01_GAP_4464__FrozenCV_L2_LogReg",
+    "CL_Ridge_C01_4464",
+    "C04_ROI_STD_4464__FrozenCV_L2_LogReg",
+    "C05b_ROI_GAP_STD_8928__FrozenCV_L2_LogReg"
+  ],
+  "encoder_frozen_ok": true,
+  "all_probs_finite_and_unit_sum": true,
+  "dev_fixture_metrics_smoke": {
+    "nll": 0.2224,
+    "adaptive_ece_3": 0.1955,
+    "aurc": 0.0,
+    "id_coverage_at_dev_q20": 1.0,
+    "synthetic_ood_mean_entropy": 0.5366
+  },
+  "atomic_write_verified": true,
+  "wall_sec": 32.48,
+  "completed_utc": "2026-12-23T14:38:52.316839+00:00"
+}

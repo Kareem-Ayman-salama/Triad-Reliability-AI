@@ -1,0 +1,100 @@
+{
+  "pilot_scope": "PHASE_6_DEV_SEEN_POOL_ONLY",
+  "candidate_id": "C01",
+  "backbone": "Triad-SwinB-SimMIM",
+  "checkpoint_sha256": "d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922",
+  "cohort_manifest_file": "FINAL_COHORT_MANIFEST.csv",
+  "cohort_manifest_sha256": "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc",
+  "frozen_partitions_included": [
+    "DEV_SEEN_POOL"
+  ],
+  "patient_ids": [
+    "A0S9V9",
+    "A1D0Q7",
+    "A1D9Z7",
+    "A1O8Z3",
+    "A2N8V0",
+    "A3B7E5"
+  ],
+  "preprocessing": {
+    "target_shape": [
+      64,
+      64,
+      64
+    ],
+    "fov_mm": 256.0,
+    "target_spacing_mm": [
+      4.0,
+      4.0,
+      4.0
+    ],
+    "qmin": 0.5,
+    "qmax": 99.5,
+    "orientation": "RAS_pixdim_preserved",
+    "mask_free": true
+  },
+  "tensor_shapes": {
+    "patient_id": [
+      6
+    ],
+    "cv_fold_4_dev": [
+      6
+    ],
+    "ed_concat_1488": [
+      6,
+      1488
+    ],
+    "es_concat_1488": [
+      6,
+      1488
+    ],
+    "paired_4464": [
+      6,
+      4464
+    ],
+    "ed_stage_0": [
+      6,
+      48
+    ],
+    "es_stage_0": [
+      6,
+      48
+    ],
+    "ed_stage_1": [
+      6,
+      96
+    ],
+    "es_stage_1": [
+      6,
+      96
+    ],
+    "ed_stage_2": [
+      6,
+      192
+    ],
+    "es_stage_2": [
+      6,
+      192
+    ],
+    "ed_stage_3": [
+      6,
+      384
+    ],
+    "es_stage_3": [
+      6,
+      384
+    ],
+    "ed_stage_4": [
+      6,
+      768
+    ],
+    "es_stage_4": [
+      6,
+      768
+    ]
+  },
+  "features_npz_file": "dev_pilot_c01_features.npz",
+  "features_npz_bytes": 254002,
+  "features_npz_sha256": "07516b35526483015aa21c6aff8384e4309970c891f92b7ef434d0b20a6f3657",
+  "created_utc": "2026-12-08T19:33:18.161265+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "tag": "geometric_midpoint_64_160mm",
+  "cfg_hash": "fc43ae967c3c333737be8044a1ea1aaca7e55aa8c74d927aa478ddaec3cc4701",
+  "checkpoint_sha256": "d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922",
+  "patient_count": 155,
+  "target_shape": [
+    64,
+    64,
+    64
+  ],
+  "fov_mm": 160.0,
+  "roi_mode": "geometric_midpoint",
+  "npz_path": "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\data\\processed\\phase9_6_mid160_cache\\dev_geometric_midpoint_64_160mm_features.npz",
+  "npz_sha256": "b56f0f62b9f0a46705aee78359523f140061ddbd04694c093daf1b54261cc586",
+  "npz_bytes": 24357266,
+  "newly_extracted": 133,
+  "resumed": 22,
+  "wall_sec": 815.98,
+  "encoder_frozen_ok": true,
+  "created_utc": "2026-12-23T14:32:25.308733+00:00"
+}

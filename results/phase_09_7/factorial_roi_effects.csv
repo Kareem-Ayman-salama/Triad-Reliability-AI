@@ -1,0 +1,10 @@
+contrast,delta_bacc,bacc_boot_ci95_low,bacc_boot_ci95_high,mcnemar_a_only,mcnemar_b_only,mcnemar_p_exact,delta_nll,nll_boot_ci95_low,nll_boot_ci95_high,wilcoxon_nll_p
+FOV_effect_GAP: A2_Mid160_vs_A1_Mid256,0.1484,0.0637,0.2343,36,12,0.000717,-0.0967,-0.1709,-0.0196,0.000297
+Motion_effect_GAP: A3_Motion_vs_A2_Mid160,-0.0842,-0.1778,0.0098,18,32,0.064909,0.0312,-0.0567,0.1197,0.352906
+Motion_effect_STD: A5_Motion_vs_A4_Mid160,-0.0222,-0.0977,0.0499,14,17,0.7201,0.0214,-0.0414,0.0836,0.300129
+Motion_effect_GAP_STD: A7_Motion_vs_A6_Mid160,-0.07,-0.1531,0.0124,14,26,0.08069,0.0692,-0.0028,0.1412,0.026744
+STD_effect_Mid160: A4_STD_vs_A2_GAP,-0.045,-0.1243,0.0349,15,23,0.255875,-0.0848,-0.1551,-0.0121,0.002265
+STD_effect_Motion160: A5_STD_vs_A3_GAP,0.017,-0.0645,0.0969,21,18,0.749259,-0.0946,-0.1476,-0.0424,0.000932
+Dim_effect_Motion160: A7_GAP_STD_vs_A5_STD,-0.0274,-0.0931,0.0383,10,15,0.424356,0.0552,0.0193,0.0914,0.014244
+Res_effect_96_vs_64: A8_96_GAP_STD_vs_A1_C01,0.0963,0.0108,0.1801,29,14,0.031539,-0.1073,-0.1744,-0.0408,0.001385
+Res_vs_MotionROI: A8_96_vs_A5_Motion_STD,0.0151,-0.0627,0.0918,19,17,0.867939,0.0527,-0.0186,0.125,0.085689

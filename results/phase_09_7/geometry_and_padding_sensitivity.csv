@@ -1,0 +1,12 @@
+target,scope,features,balanced_accuracy
+pathology_3class,ALL_DEV_155,n_slices+z_spacing+slab_mm+inplane_fov+pad_frac,0.5402
+clinical_center_3class,ALL_DEV_155,n_slices+z_spacing+slab_mm+inplane_fov+pad_frac,0.8869
+vendor_2class,ALL_DEV_155,n_slices+z_spacing+slab_mm+inplane_fov+pad_frac,0.994
+pathology_3class_within_Center1,Center_1_Siemens_71,n_slices+z_spacing+slab_mm+inplane_fov+pad_frac,0.5869
+pathology_HCM_vs_NOR_within_Center2,Center_2_Philips_54,n_slices+z_spacing+slab_mm+inplane_fov+pad_frac,0.5646
+pathology_3class_slab_only,ALL_DEV_155,slab_thickness_mm_only,0.5585
+pathology_3class_inplane_fov_only,ALL_DEV_155,inplane_fov_mm_only,0.3592
+corr_ed_std_s0_mean_vs_inplane_fov,ALL_DEV_155,Spearman_rho=0.6650,0.0
+corr_ed_std_s0_mean_vs_pad_frac_160,ALL_DEV_155,Spearman_rho=-0.0346,0.669146
+corr_ed_std_s4_mean_vs_inplane_fov,ALL_DEV_155,Spearman_rho=0.2820,0.000379
+corr_ed_std_s4_mean_vs_pad_frac_160,ALL_DEV_155,Spearman_rho=0.0156,0.84698

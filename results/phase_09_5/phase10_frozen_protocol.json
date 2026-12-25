@@ -1,0 +1,79 @@
+{
+  "protocol_version": "v3.0_post_phase9_5_frozen_for_phase10",
+  "frozen_utc": "2026-12-21T21:44:59.620301+00:00",
+  "held_out_executed_in_phase9_5": false,
+  "authoring_disclosure": "AI-assisted implementation authorized by researcher",
+  "expected_manifest_sha256": "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc",
+  "expected_c01_dev_cache_sha256": "700a9ce6f83986da06d87ab749133fefea9fddc2cdce8690c321a4adaf48468b",
+  "expected_c04_c05_dev_cache_sha256": "4ce7f797e380ca719aa1a6ca796ddce7a769a519630560859c55d3abf4d2a6d5",
+  "expected_c02_dev_cache_sha256": "e18b39212a0785fad63eaaa82349e0ed02e7b60c709ca237a1ec180ad3c6109c",
+  "research_positioning": "Option A + Option B Hybrid: Critical Scientific Diagnostic & Mask-Free Representation-Guided Adaptation of Frozen 3D MRI Foundation Models under Site Confounding and Distribution Shift",
+  "primary_endpoint": "balanced_accuracy",
+  "co_primary_endpoints": [
+    "macro_f1",
+    "macro_auroc",
+    "nll",
+    "ece_15",
+    "adaptive_ece_15",
+    "aurc"
+  ],
+  "locked_candidate_models_for_phase10": [
+    {
+      "model_id": "C05b_ROI_GAP_STD_8928__Fixed_L2_LogReg",
+      "role": "PRIMARY_PROPOSED_REPRESENTATION_PIPELINE",
+      "representation": "C05b (mask-free 160mm cine-motion ROI + GAP + SpatialStd)",
+      "calibration": "Inner-OOF R01 Temperature Scaling"
+    },
+    {
+      "model_id": "CL_Ridge_Classifier__paired_4464",
+      "role": "STRONGEST_CLASSICAL_C01_BASELINE",
+      "representation": "C01 (256mm geometric midpoint GAP)",
+      "calibration": "Inner-OOF R01 Temperature Scaling"
+    },
+    {
+      "model_id": "B05",
+      "role": "HISTORICAL_PHASE8_NEURAL_BASELINE",
+      "representation": "C01 (256mm geometric midpoint GAP)",
+      "calibration": "Inner-OOF R01 Temperature Scaling"
+    },
+    {
+      "model_id": "P01",
+      "role": "HISTORICAL_PHASE9_ADAPTER_NEGATIVE_CONTROL",
+      "representation": "C01 (256mm geometric midpoint GAP)",
+      "calibration": "Inner-OOF R01 Temperature Scaling"
+    },
+    {
+      "model_id": "P03_MultiStat_CardiacROI_Adapter",
+      "role": "NONLINEAR_CARDIAC_ROI_ADAPTER_COMPARATOR",
+      "representation": "C05b (mask-free 160mm cine-motion ROI + GAP + SpatialStd)",
+      "calibration": "Inner-OOF R01 Temperature Scaling"
+    }
+  ],
+  "locked_held_out_partitions": {
+    "TEST_SEEN": {
+      "n_total": 49,
+      "primary_unexposed_slice": 48,
+      "note": "B0L3Y2 excluded in primary sensitivity slice"
+    },
+    "TEST_UNSEEN_VENDOR": {
+      "n_total": 54,
+      "note": "Vendors C & D unseen during development"
+    },
+    "EXT_ACDC_CORE": {
+      "n_total": 90,
+      "note": "External cohort (NOR/DCM/HCM); 1-based ED/ES frame indexing"
+    },
+    "OOD_NOVEL_PATH": {
+      "n_total": 122,
+      "note": "Near/novel OOD cardiac pathologies (M&Ms + ACDC MINF/RV) for OOD detection & selective abstention only"
+    }
+  },
+  "mandatory_phase10_reporting_safeguards": [
+    "Report full-cohort AND site-stratified / vendor-stratified metrics to prevent site-label confounding illusions.",
+    "Report both uncalibrated and R01-calibrated metrics (NLL, Brier, ECE-15, Adaptive ECE-15, AURC, E-AURC) for every model.",
+    "Evaluate 10,000-resample patient-level stratified bootstrap CIs and Holm-Bonferroni adjusted paired tests.",
+    "Verify zero cross-partition voxel duplicates between DEV_SEEN_POOL and all held-out partitions before computing metrics.",
+    "Optional secondary comparator if compute permits: Zero-shot frozen CineMA UKB pretrained encoder (479.5 MiB, zero M&Ms/ACDC pretraining exposure) under identical linear probe + R01 protocol."
+  ],
+  "readiness_decision": "READY_FOR_PHASE_10_WITH_CONFIRMED_REPRESENTATION_GAIN"
+}

@@ -1,0 +1,88 @@
+{
+  "phase": "Phase 6 \u2014 Implementation Readiness & Development-Only CPU End-to-End Pilot",
+  "executed_utc": "2026-12-08T19:33:19.779809+00:00",
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "cuda_available": false,
+    "kaggle_t4_status": "PENDING_REMOTE_EXECUTION"
+  },
+  "scope_and_isolation": {
+    "candidate_config": "C01 (Triad-SwinB-SimMIM, 1x1x64x64x64, 256mm isotropic FOV)",
+    "checkpoint_strict_load": "<All keys matched successfully>",
+    "checkpoint_sha256_match": true,
+    "manifest_sha256_match": true,
+    "n_patients": 6,
+    "n_volumes_3d": 12,
+    "partitions_used": [
+      "DEV_SEEN_POOL"
+    ],
+    "held_out_test_opened": false,
+    "gt_masks_opened_count": 0
+  },
+  "measured_timings_sec": {
+    "manifest_verify_and_filter_sec": 0.0783,
+    "load_and_mask_free_preproc_total_sec": 7.4795,
+    "mean_preproc_per_patient_sec": 1.2466,
+    "encoder_init_and_load_sec": 5.1225,
+    "encoder_warmup_1vol_sec": 6.7023,
+    "feature_extract_6patients_12vols_sec": 30.0016,
+    "mean_feature_extract_per_patient_2vols_sec": 5.0003,
+    "mean_feature_extract_per_volume_sec": 2.5001,
+    "feature_serialization_sec": 0.0732,
+    "reload_and_sha256_verify_sec": 0.0921,
+    "end_to_end_total_sec": 52.4599
+  },
+  "memory_mb": {
+    "cpu_working_set_mb": 950.56,
+    "cpu_peak_rss_mb": 1487.03,
+    "serialized_npz_mb": 0.254
+  },
+  "tensor_dimensions": {
+    "input_ed_batch": [
+      6,
+      1,
+      64,
+      64,
+      64
+    ],
+    "input_es_batch": [
+      6,
+      1,
+      64,
+      64,
+      64
+    ],
+    "stage_dims": [
+      48,
+      96,
+      192,
+      384,
+      768
+    ],
+    "ed_concat_1488": [
+      6,
+      1488
+    ],
+    "es_concat_1488": [
+      6,
+      1488
+    ],
+    "paired_4464": [
+      6,
+      4464
+    ]
+  },
+  "numerical_validity": {
+    "preprocessed_nan_or_inf_count": 0,
+    "features_nan_or_inf_count": 0,
+    "paired_4464_min": -7.635711,
+    "paired_4464_max": 2.68402,
+    "paired_4464_mean": 0.0,
+    "paired_4464_std": 0.534606,
+    "max_swinvit_pool_vs_head_diff": 0.0,
+    "encoder_max_weight_delta": 0.0,
+    "reload_max_abs_diff_all_float_arrays": 0.0
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "case_label": "DEV_RV_OUTLIER_01",
+    "clinical_center": "Center_1",
+    "pathology": "DCM",
+    "ed_frame_index": 0,
+    "es_frame_index": 9,
+    "voxel_zooms_mm": [
+      1.625,
+      1.625,
+      9.6
+    ],
+    "LVEDV_ml": 413.611,
+    "LVESV_ml": 359.159,
+    "LVEF_pct": 13.165,
+    "RVEDV_ml": 455.083,
+    "RVESV_ml": 468.722,
+    "RVEF_pct": -2.997,
+    "ed_rv_nonzero_slices": 12,
+    "es_rv_nonzero_slices": 12,
+    "classification": "VALID_SEVERE_RV_DILATION_OR_BASAL_SEGMENTATION_VARIABILITY_PRESERVED_IN_COHORT"
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "bundle_name": "C01_GAP_4464__FrozenCV_L2_LogReg",
+    "path": "checkpoints/phase_09_7/C01_GAP_4464__FrozenCV_L2_LogReg.joblib",
+    "bytes": 580429,
+    "sha256": "fd41c080ee7491cf014e8869dd7e96f62251ad16b5cb6cc34861849347d7c6da",
+    "input_representation": "C01_256mm_GAP_4464",
+    "input_dim": 4464,
+    "n_folds": 4,
+    "reload_max_abs_diff": 0.0,
+    "reload_parity_pass": true,
+    "dev_msp_thresholds": {
+      "q10_90cov": 0.39423518198722285,
+      "q20_80cov": 0.42873527519910093,
+      "q30_70cov": 0.4488910575727802
+    }
+  },
+  {
+    "bundle_name": "CL_Ridge_C01_4464",
+    "path": "checkpoints/phase_09_7/CL_Ridge_C01_4464.joblib",
+    "bytes": 580525,
+    "sha256": "002904fbdc9bbb57f5ad8045613097a682f3146bb7ca8f84628a000417ba5242",
+    "input_representation": "C01_256mm_GAP_4464",
+    "input_dim": 4464,
+    "n_folds": 4,
+    "reload_max_abs_diff": 0.0,
+    "reload_parity_pass": true,
+    "dev_msp_thresholds": {
+      "q10_90cov": 0.38773026225810564,
+      "q20_80cov": 0.4124258353778634,
+      "q30_70cov": 0.45126684996114214
+    }
+  },
+  {
+    "bundle_name": "C04_ROI_STD_4464__FrozenCV_L2_LogReg",
+    "path": "checkpoints/phase_09_7/C04_ROI_STD_4464__FrozenCV_L2_LogReg.joblib",
+    "bytes": 574454,
+    "sha256": "adced8dde8bba4e83450cf05e56ba39fde82996a59b6c9fc5ef1ea6cddebe5d2",
+    "input_representation": "C04_160mm_MotionROI_STD_4464",
+    "input_dim": 4464,
+    "n_folds": 4,
+    "reload_max_abs_diff": 0.0,
+    "reload_parity_pass": true,
+    "dev_msp_thresholds": {
+      "q10_90cov": 0.42992102041623137,
+      "q20_80cov": 0.4616744612600775,
+      "q30_70cov": 0.5001067752106698
+    }
+  },
+  {
+    "bundle_name": "C05b_ROI_GAP_STD_8928__FrozenCV_L2_LogReg",
+    "path": "checkpoints/phase_09_7/C05b_ROI_GAP_STD_8928__FrozenCV_L2_LogReg.joblib",
+    "bytes": 1150350,
+    "sha256": "be0efcfbef79955e0b8d832187cae96c2f46fcdced3cc590191c4b3b73054506",
+    "input_representation": "C05b_160mm_MotionROI_GAP_STD_8928",
+    "input_dim": 8928,
+    "n_folds": 4,
+    "reload_max_abs_diff": 0.0,
+    "reload_parity_pass": true,
+    "dev_msp_thresholds": {
+      "q10_90cov": 0.41335582313056235,
+      "q20_80cov": 0.45783016966177903,
+      "q30_70cov": 0.49684397136463465
+    }
+  },
+  {
+    "bundle_name": "C02_96_GAP_STD_8928__FrozenCV_L2_LogReg",
+    "path": "checkpoints/phase_09_7/C02_96_GAP_STD_8928__FrozenCV_L2_LogReg.joblib",
+    "bytes": 1150962,
+    "sha256": "64703c12fcf8f73c213011451807ed73630e92efbdf97092f4797728a19eeb2c",
+    "input_representation": "C02_96_256mm_GAP_STD_8928",
+    "input_dim": 8928,
+    "n_folds": 4,
+    "reload_max_abs_diff": 0.0,
+    "reload_parity_pass": true,
+    "dev_msp_thresholds": {
+      "q10_90cov": 0.43843196548257585,
+      "q20_80cov": 0.47599158181477724,
+      "q30_70cov": 0.4957488324210692
+    }
+  },
+  {
+    "bundle_name": "Header_Geometry_Only__FrozenCV_L2_LogReg",
+    "path": "checkpoints/phase_09_7/Header_Geometry_Only__FrozenCV_L2_LogReg.joblib",
+    "bytes": 2733,
+    "sha256": "689220e471e5686b202be2696f5ca5ef43704116ff1aca7f1ba78a544debf796",
+    "input_representation": "Header_Geometry_5feat",
+    "input_dim": 5,
+    "n_folds": 4,
+    "reload_max_abs_diff": 0.0,
+    "reload_parity_pass": true,
+    "dev_msp_thresholds": {
+      "q10_90cov": 0.37487142253834665,
+      "q20_80cov": 0.39947947123625027,
+      "q30_70cov": 0.4081260723933557
+    }
+  },
+  {
+    "bundle_name": "Metadata_Only_M05",
+    "path": "checkpoints/phase_09_7/Metadata_Only_M05.joblib",
+    "bytes": 1776,
+    "sha256": "a17968dea21b21acf9502bd681c68f66cb3d84ae50f120daaf5f5291687349ce",
+    "input_representation": "Metadata_Center_Vendor_OneHot",
+    "input_dim": 5,
+    "n_folds": 4,
+    "reload_max_abs_diff": 0.0,
+    "reload_parity_pass": true,
+    "note": "Unseen centers/vendors handled via OneHotEncoder(handle_unknown='ignore')"
+  },
+  {
+    "bundle_name": "B05_Phase8_12ckpts",
+    "path": "checkpoints/phase_08",
+    "n_files": 12,
+    "file_sha256s": {
+      "B05_fold0_seed101.pt": "54cf8ee9d03f305e6fc4097df712503b6f6684f66620ccb7a6f1f622f3d9d154",
+      "B05_fold0_seed2026.pt": "65f7cb444f7495e0e49307a625926e519abd688a6d207ec910ef5bf157ad85bc",
+      "B05_fold0_seed42.pt": "a7781582f24777250e16250b53ddaefd2bd8836d577c62fb0bedb3f03e60cf6e",
+      "B05_fold1_seed101.pt": "a4c088d922f66d353119cff494e8200301f358acc9d368cacb7649d6338740b6",
+      "B05_fold1_seed2026.pt": "5852b175ac61af51f78b1db3f7b30798400fd6e9e281477f368d8aa96d557f7c",
+      "B05_fold1_seed42.pt": "85cebbd3379dcb48f2a1d1694cea5b73cae0c81d7953381977e4af38b6eb12bf",
+      "B05_fold2_seed101.pt": "63c2a2d8f0e20bf24c7b614b4964334bd8cd577a5c5cd9387dae15a72d16559f",
+      "B05_fold2_seed2026.pt": "7ce8e139481486e5b4db82a50c2f610f33e51655e5a3a293a47e978d341e59d4",
+      "B05_fold2_seed42.pt": "aac146fa8a9fe003d053ab08fb4a5d0f3fc601c4bc045519a1aea7eb37a4045d",
+      "B05_fold3_seed101.pt": "0be84cb2c7d90877583e79399e2ae3732b0c3d5176c8a661a44559510f405765",
+      "B05_fold3_seed2026.pt": "e4308b0e50849c21c47066e7259e97bf5682475b83d9956b7fab2b5977837617",
+      "B05_fold3_seed42.pt": "6d366886caefae0dd2b282af10cb1b042f655f0de9a7bf2bb2a04e6502dade44"
+    },
+    "input_representation": "C01_256mm_GAP_4464",
+    "reload_parity_pass": true
+  },
+  {
+    "bundle_name": "P01_Phase9_12ckpts",
+    "path": "checkpoints/phase_09",
+    "n_files": 12,
+    "file_sha256s": {
+      "P01_fold0_seed101.pt": "f10a9800074b4f0fe03f31d61a9ba207a197208462b424420778d1479ed3af9f",
+      "P01_fold0_seed2026.pt": "4ea2f2b0c06d766077d802545370d00919261640429dab648f275f35a656b1ed",
+      "P01_fold0_seed42.pt": "142277781cb3153f227e2ef32eb1f9803571a8d5bb44cebd7a1dad1d4ee19feb",
+      "P01_fold1_seed101.pt": "83d5e7f65ccc431b5bb03684b66336cdf290ba8f335a35b3a72b6bff4c003d94",
+      "P01_fold1_seed2026.pt": "07084643ba5bc5ffc6b87d23f3992df25919dfee3d5e8f3868d96f8ecc2ce0fc",
+      "P01_fold1_seed42.pt": "85a311b4b4bb55e6aa4b0ee458d42e92f70dddca5c6139736a67d7d8c0c26d77",
+      "P01_fold2_seed101.pt": "7e4c849a9cdf41b5e00460f447ecbe5ec57bdc2e6345e8c15c7416b15f4fe135",
+      "P01_fold2_seed2026.pt": "d2915c60e836e8910d2b5bdb0e7437132f7114e9eb12763a5247d2067e3ce1ce",
+      "P01_fold2_seed42.pt": "b11780fa6a0308a1b690b32ac901271553fe3415069c17c221207aedfcee06ce",
+      "P01_fold3_seed101.pt": "ecb92d8862b5ecfd2411271fe107d732f77dbe3b32db4717e3fb02fe5f9430dd",
+      "P01_fold3_seed2026.pt": "0866d4642dcf621cfe8420d8fa165b08a73274bb3c10ee471c5ef177ceca9d1a",
+      "P01_fold3_seed42.pt": "71fdfccb80e2384791e70bfd24980a9449289b72f92c7b5fc4aef496ea395109"
+    },
+    "input_representation": "C01_256mm_GAP_4464",
+    "reload_parity_pass": true
+  },
+  {
+    "bundle_name": "A2_160mm_Mid_GAP_4464__FrozenCV_L2_LogReg",
+    "path": "checkpoints/phase_09_7/A2_160mm_Mid_GAP_4464__FrozenCV_L2_LogReg.joblib",
+    "bytes": 581458,
+    "sha256": "262c11e5e6e49d79264627bb8e0d7d125109cf3dbe286086708843317f2550ce",
+    "input_representation": "A2_160mm_Mid_GAP_4464",
+    "input_dim": 4464,
+    "n_folds": 4,
+    "reload_max_abs_diff": 0.0,
+    "reload_parity_pass": true,
+    "dev_msp_thresholds": {
+      "q10_90cov": 0.4248477791625067,
+      "q20_80cov": 0.4740989193253234,
+      "q30_70cov": 0.5032062450539314
+    }
+  },
+  {
+    "bundle_name": "A4_160mm_Mid_STD_4464__FrozenCV_L2_LogReg",
+    "path": "checkpoints/phase_09_7/A4_160mm_Mid_STD_4464__FrozenCV_L2_LogReg.joblib",
+    "bytes": 574641,
+    "sha256": "019a0e0aad0a3269b97ed9eccb5881acd9501e241f46fe9145e2460ebab42b7e",
+    "input_representation": "A4_160mm_Mid_STD_4464",
+    "input_dim": 4464,
+    "n_folds": 4,
+    "reload_max_abs_diff": 0.0,
+    "reload_parity_pass": true,
+    "dev_msp_thresholds": {
+      "q10_90cov": 0.4676538293044303,
+      "q20_80cov": 0.5044447111001534,
+      "q30_70cov": 0.5367703238803576
+    }
+  },
+  {
+    "bundle_name": "A6_160mm_Mid_GAP_STD_8928__FrozenCV_L2_LogReg",
+    "path": "checkpoints/phase_09_7/A6_160mm_Mid_GAP_STD_8928__FrozenCV_L2_LogReg.joblib",
+    "bytes": 1150249,
+    "sha256": "891506dd8cec58bca739f94c2de8dc8a856ce94222b3efaac888753e1907e417",
+    "input_representation": "A6_160mm_Mid_GAP_STD_8928",
+    "input_dim": 8928,
+    "n_folds": 4,
+    "reload_max_abs_diff": 0.0,
+    "reload_parity_pass": true,
+    "dev_msp_thresholds": {
+      "q10_90cov": 0.45524395063892314,
+      "q20_80cov": 0.5039240615270952,
+      "q30_70cov": 0.5415250138423658
+    }
+  }
+]

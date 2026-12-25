@@ -1,0 +1,35 @@
+{
+  "total_patients_audited": 470,
+  "total_volumes_audited": 940,
+  "pid_duplicates": {},
+  "raw_file_duplicate_groups": 1,
+  "ed_voxel_duplicate_groups": 4,
+  "es_voxel_duplicate_groups": 3,
+  "within_patient_ed_eq_es_duplicates": [],
+  "cross_partition_duplicates": [
+    [
+      "DEV_SEEN_POOL:A7G0P5:ED",
+      "TEST_UNSEEN_VENDOR:K3R0Y7:ED"
+    ],
+    [
+      "DEV_SEEN_POOL:A7G0P5:ES",
+      "TEST_UNSEEN_VENDOR:K3R0Y7:ES"
+    ],
+    [
+      "OOD_NOVEL_PATH:C8O0P2:ED",
+      "TEST_UNSEEN_VENDOR:C8J7L5:ED"
+    ]
+  ],
+  "within_partition_duplicate_groups": 4,
+  "dev_vs_heldout_duplicates": [
+    [
+      "DEV_SEEN_POOL:A7G0P5:ED",
+      "TEST_UNSEEN_VENDOR:K3R0Y7:ED"
+    ],
+    [
+      "DEV_SEEN_POOL:A7G0P5:ES",
+      "TEST_UNSEEN_VENDOR:K3R0Y7:ES"
+    ]
+  ],
+  "cross_dataset_duplicates": []
+}

@@ -1,0 +1,82 @@
+{
+  "completed_utc": "2026-12-15T15:36:46.280870+00:00",
+  "phase_id": "PHASE_07",
+  "candidate_id": "C01",
+  "backbone": "Triad-SwinB-SimMIM",
+  "device": "cpu",
+  "dtype": "float32",
+  "kaggle_gpu_status": "UNVERIFIED",
+  "target_patient_count": 155,
+  "expected_full_dev_patients": 155,
+  "valid_patients_cached": 155,
+  "valid_ed_es_volumes": 310,
+  "extracted_count": 155,
+  "resumed_skipped_count": 0,
+  "invalid_or_missing_count": 0,
+  "invalid_records": [],
+  "held_out_partitions_locked": [
+    "TEST_SEEN",
+    "TEST_UNSEEN_VENDOR",
+    "EXT_ACDC_CORE",
+    "OOD_NOVEL_PATH",
+    "EXCLUDED"
+  ],
+  "held_out_unexpected_files": [],
+  "checkpoint_load_message": "<All keys matched successfully>",
+  "checkpoint_sha256": "d4dd7fcb510b886ac15094ea129cefad5718476935617db158b144f0b6d21922",
+  "preproc_config_sha256": "d539176b71ae32bbb98257de209dbfde04d33f837b1a0076dc6e6a15aba9900b",
+  "cohort_manifest_sha256": "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc",
+  "encoder_invariance": {
+    "total_parameters": 18637362,
+    "trainable_parameters": 0,
+    "non_none_grad_count": 0,
+    "changed_tensors": 0,
+    "encoder_max_weight_delta": 0.0
+  },
+  "duplicate_checks": {
+    "raw_file_sha256_dups": [],
+    "ed_voxel_array_sha256_dups": [],
+    "es_voxel_array_sha256_dups": [],
+    "ed_equals_es_voxel_sha256": []
+  },
+  "reload_verification": {
+    "merged_npz_sha256": "700a9ce6f83986da06d87ab749133fefea9fddc2cdce8690c321a4adaf48468b",
+    "patient_count": 155,
+    "reload_max_abs_diff": 0.0,
+    "nan_or_inf_count": 0
+  },
+  "pilot_cross_check": {
+    "pilot_archive_present": true,
+    "compared_patients": [
+      "A0S9V9",
+      "A1D0Q7",
+      "A1D9Z7",
+      "A1O8Z3",
+      "A2N8V0",
+      "A3B7E5"
+    ],
+    "per_patient_max_abs_diff": {
+      "A0S9V9": 0.0,
+      "A1D0Q7": 0.0,
+      "A1D9Z7": 0.0,
+      "A1O8Z3": 0.0,
+      "A2N8V0": 0.0,
+      "A3B7E5": 0.0
+    },
+    "max_abs_diff": 0.0
+  },
+  "cache_dir": "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\data\\processed\\phase7_c01_dev_cache",
+  "merged_npz_path": "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\data\\processed\\phase7_c01_dev_cache\\dev_seen_pool_c01_features.npz",
+  "merged_manifest_path": "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\data\\processed\\phase7_c01_dev_cache\\dev_seen_pool_c01_manifest.json",
+  "merged_npz_bytes": 7411802,
+  "merged_npz_sha256": "700a9ce6f83986da06d87ab749133fefea9fddc2cdce8690c321a4adaf48468b",
+  "measured_timings_sec": {
+    "encoder_init_and_load_sec": 43.639,
+    "preprocessing_sum_extracted_sec": 133.0555,
+    "feature_extraction_sum_extracted_sec": 571.2091,
+    "shard_serialization_sum_extracted_sec": 21.6657,
+    "merge_and_reload_verify_sec": 5.5515,
+    "end_to_end_wall_sec": 839.5151
+  },
+  "cpu_peak_rss_mb": 0.0
+}

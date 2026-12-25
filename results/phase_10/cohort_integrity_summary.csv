@@ -1,0 +1,5 @@
+frozen_partition,expected_patients,verified_patients,verified_volumes,total_size_gb,raw_sha256_duplicates,ed_voxel_sha256_duplicates,es_voxel_sha256_duplicates,within_patient_ed_eq_es_duplicates,cross_partition_duplicates,upstream_within_partition_voxel_duplicates,dev_vs_heldout_duplicates,cross_dataset_duplicates,gt_files_present,info_cfg_verified_count,status
+TEST_SEEN,49,49,98,1.3503,0,0,0,0,0,0,2,0,0,49,DUPLICATES_FOUND
+TEST_UNSEEN_VENDOR,54,54,108,5.951,0,2,1,0,3,0,2,0,0,54,DUPLICATES_FOUND
+EXT_ACDC_CORE,90,90,180,1.3919,1,1,1,0,0,1,2,0,0,90,DUPLICATES_FOUND
+OOD_NOVEL_PATH,122,122,244,4.2253,0,2,1,0,1,1,2,0,0,122,DUPLICATES_FOUND

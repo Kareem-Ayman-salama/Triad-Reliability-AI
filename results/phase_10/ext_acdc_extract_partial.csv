@@ -1,0 +1,2 @@
+frozen_partition,target_patients,valid_patients,valid_volumes,invalid_patients,newly_extracted,resumed_from_shards,within_partition_ed_dup_groups,within_partition_es_dup_groups,preproc_sec,extract_sec,cache_sec,merge_verify_sec,total_wall_sec,peak_rss_mb,npz_bytes,npz_sha256,reload_max_abs_diff,nan_or_inf_count,encoder_frozen_ok,preproc_config_sha256
+EXT_ACDC_CORE,90,90,180,0,0,90,1,1,0.0,0.0,0.0,1.5166,4.1685,622.07,4314382,428f80caaf6fe9e7930509b93cca1a8d2cbec6ce1db71e9f511d75dfedc782ff,0.0,0,True,d539176b71ae32bbb98257de209dbfde04d33f837b1a0076dc6e6a15aba9900b

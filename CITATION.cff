@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Triad-Reliability-AI: Mask-Free Motion-Guided Localization and Locked External Reliability Audit of 3D MRI Foundation Models"
+message: "If you use this software or locked evaluation protocol, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Ayman"
+    given-names: "Kareem"
+repository-code: "https://github.com/Kareem-Ayman-salama/Triad-Reliability-AI"
+license: MIT
+keywords:
+  - 3D MRI foundation models
+  - Cardiac MRI
+  - Domain shift
+  - Calibration
+  - Out-of-distribution detection
+  - Reproducible medical AI
+version: "1.0.0"
+date-released: "2026-12-25"

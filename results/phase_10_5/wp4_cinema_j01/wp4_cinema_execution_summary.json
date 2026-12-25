@@ -1,0 +1,9 @@
+{
+  "completed_utc": "2026-12-25T14:27:37.869704+00:00",
+  "variants": [
+    "motion192"
+  ],
+  "checkpoint_sha256": "a841b7e9300d60ea8feb73e3a7d8c60ddedc1d1d49ec1049ebfcfa337c5d5590",
+  "total_wall_sec": 5440.96,
+  "peak_rss_mb": 306.21
+}

@@ -1,0 +1,4 @@
+cohort_scope,patients,volumes_3d,measurement_type,preproc_sec,extract_sec,total_compute_sec,total_compute_min,peak_ram_mb,projected_cache_mb
+Phase 6 Pilot (DEV_SEEN_POOL subset),6,12,MEASURED,7.4795,30.0016,52.4599,0.87,1487.03,0.254
+DEV_SEEN_POOL Full Extraction (Phase 7 Priority),155,310,DERIVED_FROM_PHASE6_CPU,193.2,775.0,980.1,16.33,1487.03,6.562
+Full Eligible Cohort (Future Phase Only — LOCKED IN PHASE 7),470,940,DERIVED_FROM_PHASE6_CPU,585.9,2350.1,2947.9,49.13,1487.03,19.897

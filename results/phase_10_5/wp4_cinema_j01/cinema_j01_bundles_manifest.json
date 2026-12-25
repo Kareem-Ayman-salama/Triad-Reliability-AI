@@ -1,0 +1,38 @@
+{
+  "CineMA_motion192_GAP__FrozenCV_L2_LogReg": {
+    "path": "checkpoints/phase_10_5/CineMA_motion192_GAP__FrozenCV_L2_LogReg.joblib",
+    "sha256": "e4f05f5eee001f2a5ef4434625fdf9651b25c714c5e3d36a157a7c283f259843",
+    "feature_dim": 2304,
+    "chosen_cs": [
+      1.0,
+      0.01,
+      0.001,
+      1.0
+    ],
+    "mean_r01_temp": 2.2753
+  },
+  "CineMA_motion192_CLS_GAP__FrozenCV_L2_LogReg": {
+    "path": "checkpoints/phase_10_5/CineMA_motion192_CLS_GAP__FrozenCV_L2_LogReg.joblib",
+    "sha256": "2199b8aa4eedd88ad4397a8bfd1818522d636708aee59a60f61fb332ef339891",
+    "feature_dim": 4608,
+    "chosen_cs": [
+      10.0,
+      0.001,
+      1.0,
+      1.0
+    ],
+    "mean_r01_temp": 3.4711
+  },
+  "CineMA_motion192_GAP_STD__FrozenCV_L2_LogReg": {
+    "path": "checkpoints/phase_10_5/CineMA_motion192_GAP_STD__FrozenCV_L2_LogReg.joblib",
+    "sha256": "b518c8c06886301d41d74edb8551d0dc6e44d47aa5c6a5414b9bbf2bbf5ff57d",
+    "feature_dim": 4608,
+    "chosen_cs": [
+      1.0,
+      1.0,
+      1.0,
+      0.001
+    ],
+    "mean_r01_temp": 2.3615
+  }
+}

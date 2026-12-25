@@ -1,0 +1,62 @@
+{
+  "condition_1_status": "UNAVAILABLE_WITHOUT_DATA_LEAKAGE_OR_UNAUDITED_EXTERNAL_WEIGHTS",
+  "rationale": "Public pretrained cardiac SAX segmentation checkpoints (CineMA mnms_sax/acdc_sax, nnU-Net ACDC/M&Ms, MONAI cardiac) were trained directly on M&Ms and/or ACDC labeled training cohorts (creating direct patient-level data leakage against DEV_SEEN_POOL or EXT_ACDC_CORE) and/or require GT-mask-cropped inputs. Deploying an M&Ms-trained segmentor to generate Condition 1 features on M&Ms DEV_SEEN_POOL would violate strict leakage control.",
+  "candidates_audited": [
+    {
+      "name": "CineMA mnms_sax / acdc_sax (Fu et al., 2026)",
+      "leakage_risk": "HIGH \u2014 fine-tuned directly on M&Ms/ACDC training patients with GT-cropped ROIs",
+      "verdict": "EXCLUDED_FOR_CONDITION_1"
+    },
+    {
+      "name": "nnU-Net Task027 ACDC / M&Ms pretrained weights",
+      "leakage_risk": "HIGH \u2014 trained directly on ACDC/M&Ms labeled folds",
+      "verdict": "EXCLUDED_FOR_CONDITION_1"
+    }
+  ],
+  "condition_2_audit": {
+    "label_convention": "M&Ms official: 1=LV cavity, 2=LV myocardium, 3=RV cavity",
+    "n_patients": 155,
+    "lvedv_gt_lvesv_count": 155,
+    "rvedv_gt_rvesv_count": 154,
+    "class_means": {
+      "DCM": {
+        "LVEDV_ml": 205.26,
+        "LVESV_ml": 115.14,
+        "LVEF_pct": 47.32,
+        "RVEDV_ml": 175.05,
+        "RVEF_pct": 48.43,
+        "MYO_mass_ED_g": 130.16,
+        "MYO_wall_thick_ED_mm": 7.12
+      },
+      "HCM": {
+        "LVEDV_ml": 130.0,
+        "LVESV_ml": 51.26,
+        "LVEF_pct": 61.43,
+        "RVEDV_ml": 132.78,
+        "RVEF_pct": 59.39,
+        "MYO_mass_ED_g": 129.32,
+        "MYO_wall_thick_ED_mm": 8.96
+      },
+      "NOR": {
+        "LVEDV_ml": 131.32,
+        "LVESV_ml": 51.47,
+        "LVEF_pct": 61.02,
+        "RVEDV_ml": 141.41,
+        "RVEF_pct": 57.66,
+        "MYO_mass_ED_g": 98.04,
+        "MYO_wall_thick_ED_mm": 6.86
+      }
+    },
+    "status": "ORACLE_GT_CLINICAL_REFERENCE \u2014 NOT DEPLOYABLE"
+  },
+  "download_meta": {
+    "expected_patients": 155,
+    "downloaded": 0,
+    "cached": 155,
+    "errors": [],
+    "total_bytes": 58541225,
+    "wall_sec": 0.04,
+    "out_dir": "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\data\\raw\\mnms_dev_gt_audit_only"
+  },
+  "updated_utc": "2026-12-21T19:48:06.187181+00:00"
+}

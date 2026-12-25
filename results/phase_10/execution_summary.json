@@ -1,0 +1,35 @@
+{
+  "phase_id": "PHASE_10_LOCKED_EXTERNAL_VALIDATION",
+  "protocol_version": "v3.1_post_phase9_7_frozen_for_phase10",
+  "execution_guard_flag_used": "--execute-locked-phase10",
+  "completed_utc": "2026-12-25T11:01:56.842937+00:00",
+  "device": "cpu",
+  "dtype": "float32",
+  "kaggle_gpu_status": "UNVERIFIED",
+  "total_heldout_patients_evaluated": 315,
+  "partition_counts": {
+    "TEST_SEEN": 49,
+    "TEST_UNSEEN_VENDOR": 54,
+    "EXT_ACDC_CORE": 90,
+    "OOD_NOVEL_PATH": 122
+  },
+  "n_locked_models_evaluated": 12,
+  "retraining_performed": false,
+  "test_set_calibration_or_threshold_tuning": false,
+  "silent_patient_exclusions": 0,
+  "inference_wall_sec": 9.16,
+  "total_evaluation_wall_sec": 99.21,
+  "peak_rss_mb": 466.48,
+  "output_csv_sha256": {
+    "external_classification_results.csv": "b5d4b629bbc50182fb03757bed2da0000453d75c7b9df840d40236cc7202572a",
+    "per_class_metrics.csv": "331a36a9b47c370447939a1f9d0def0cf6c597084b50d2a2d82eea3d0529b935",
+    "vendor_generalization.csv": "977d6ef751ac5275b4bfc530e3bc36b34d60eafc731daf0f9a5b8b35967e6f86",
+    "exposure_sensitivity.csv": "c788f16d4084bfce5d8f9a8466ebb3747b0302264c92a232a64f6aa8048a2e29",
+    "calibration_results.csv": "1c66e48d581a0be1fc5b4b9f5e8efd1ec80011dcc8717ae45cd107396eac86a7",
+    "selective_prediction.csv": "8a82ca306cf0e7d6bace83ea06607bb1f2ad6edec46779ca80aa35be2d74c3fc",
+    "ood_results.csv": "69fe4b6256afd156819f47ce1fa381d72300d1cc7d2094dd94d3c2786a61a269",
+    "paired_statistical_results.csv": "6d9fbdba7e696e97ada9bd06168c57cfaabbdb12528feff86a9dce8a1d4e53c4",
+    "model_comparison.csv": "0a4adcfe53a4cffb810d7eb0d00f461239af001f014031cbda67501d841e615d",
+    "failure_accounting.csv": "d7fe4508074142f508ab0f99a09988471988e934176c15a4de9c513c4faa0eaa"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "completed_utc": "2026-12-15T21:54:24.258997+00:00",
+  "phase_id": "PHASE_09",
+  "protocol_version": "v2.1_phase9_locked",
+  "smoke_mode": false,
+  "authoring_disclosure": "AI-assisted implementation authorized by researcher on 2026-12-15",
+  "device": "cpu",
+  "dtype": "float32",
+  "kaggle_gpu_status": "UNVERIFIED",
+  "primary_metric": "balanced_accuracy",
+  "features_npz_sha256": "700a9ce6f83986da06d87ab749133fefea9fddc2cdce8690c321a4adaf48468b",
+  "cohort_manifest_sha256": "6651b514efbd2a2383c90b56fd10a10a85623f8ee31b4930a59ef297c558b9bc",
+  "config_sha256": "d7019cbc7d4aaeb0fe9fa689f6ad9c5bd886be50b2f8c5ac4d585f3fe198f711",
+  "held_out_partitions_locked": [
+    "TEST_SEEN",
+    "TEST_UNSEEN_VENDOR",
+    "EXT_ACDC_CORE",
+    "OOD_NOVEL_PATH",
+    "EXCLUDED"
+  ],
+  "held_out_access_count": 0,
+  "completed_primary_runs": 48,
+  "completed_inner_cv_runs": 576,
+  "oof_prediction_rows": 1860,
+  "p01_trainable_params": 372976,
+  "b05_trainable_params": 373011,
+  "p01_vs_b05_param_diff_pct": 0.0094,
+  "diagnostics": {
+    "nor_confusion_counts_ens": {
+      "NOR_pred_NOR": 16,
+      "NOR_pred_DCM": 10,
+      "NOR_pred_HCM": 16
+    },
+    "confidence_correct_vs_incorrect": {
+      "raw_conf_correct_mean": 0.71976429844896,
+      "raw_conf_incorrect_mean": 0.6823568187157313,
+      "cal_conf_correct_mean": 0.6012810428054879,
+      "cal_conf_incorrect_mean": 0.5717884421885541
+    },
+    "dev_vendor_stratified_confounded_with_center": {
+      "A": {
+        "n_patients": 71,
+        "balanced_accuracy": 0.5288888888888889,
+        "macro_f1": 0.525033865265801,
+        "macro_auroc": 0.7053080647407265
+      },
+      "B": {
+        "n_patients": 84,
+        "balanced_accuracy": 0.4922466422466423,
+        "macro_f1": 0.5035737491877842,
+        "macro_auroc": 0.6726071169044623
+      }
+    }
+  },
+  "scientific_hypothesis_assessment": "INFERIOR PERFORMANCE",
+  "generated_figures": [
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig01_p01_architecture.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig01_p01_architecture.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig02_baseline_vs_p01.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig02_baseline_vs_p01.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig03_ablation_comparison.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig03_ablation_comparison.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig04_per_class_performance.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig04_per_class_performance.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig05_confusion_matrices.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig05_confusion_matrices.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig06_roc_pr_curves.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig06_roc_pr_curves.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig07_gate_distributions.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig07_gate_distributions.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig08_reliability_diagrams.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig08_reliability_diagrams.svg",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig09_efficiency_parameters.png",
+    "D:\\Master's Degree\\Advanced AI topic\\Triad-Reliability-AI\\figures\\phase_09\\fig09_efficiency_parameters.svg"
+  ],
+  "total_wall_sec": 2342.5585
+}
