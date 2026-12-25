@@ -44,13 +44,15 @@
   - **Table 3:** Head-to-head Generalist Frozen Triad vs. Frozen UKB CineMA (`J01`).
   - **Table 4:** Limited-label scarcity curve (`E04`, `10%–100%`).
   - **Table 5:** Matched-domain OOD detection (Softmax `R01` vs. Exploratory Feature-Space `R02`).
-  - **Figure 1:** [fig1_study_design.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig1_study_design.png)
-  - **Figure 2:** [fig2_dev_to_external_reversal.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig2_dev_to_external_reversal.png)
-  - **Figure 3:** [fig3_roi_mechanics_and_rescue.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig3_roi_mechanics_and_rescue.png)
-  - **Figure 4:** [fig4_triad_vs_cinema_j01.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig4_triad_vs_cinema_j01.png)
-  - **Figure 5:** [fig5_e04_limited_label_curves.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig5_e04_limited_label_curves.png)
-  - **Figure 6:** [fig6_unseen_vendor_shift_and_domain_dist.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig6_unseen_vendor_shift_and_domain_dist.png)
-  - **Figure 7:** [fig7_feature_space_ood_dissociation.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig7_feature_space_ood_dissociation.png)
+  - **Figure 1 (Methodology Block Diagram):** [fig1_methodology_block_diagram.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig1_methodology_block_diagram.png)
+  - **Figure 2 (Qualitative De-Identified CMR Slices & Motion ROI):** [fig2_qualitative_cmr_roi_examples.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig2_qualitative_cmr_roi_examples.png)
+  - **Figure 3:** [fig1_study_design.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig1_study_design.png)
+  - **Figure 4:** [fig2_dev_to_external_reversal.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig2_dev_to_external_reversal.png)
+  - **Figure 5:** [fig3_roi_mechanics_and_rescue.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig3_roi_mechanics_and_rescue.png)
+  - **Figure 6:** [fig4_triad_vs_cinema_j01.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig4_triad_vs_cinema_j01.png)
+  - **Figure 7:** [fig5_e04_limited_label_curves.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig5_e04_limited_label_curves.png)
+  - **Figure 8:** [fig6_unseen_vendor_shift_and_domain_dist.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig6_unseen_vendor_shift_and_domain_dist.png)
+  - **Figure 9:** [fig7_feature_space_ood_dissociation.png](file:///d:/Master's%20Degree/Advanced%20AI%20topic/Triad-Reliability-AI/manuscript/figures/fig7_feature_space_ood_dissociation.png)
 - **Section 5 — Discussion & Limitations:** 4 core scientific takeaways + 6 transparent methodological limitations.
 - **Section 6 — Conclusion, Competing Interests, Data/Code/Ethics, & Generative AI Disclosure.**
 

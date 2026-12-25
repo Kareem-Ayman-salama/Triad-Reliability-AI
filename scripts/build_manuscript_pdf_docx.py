@@ -141,32 +141,40 @@ TABLES = {
 
 FIGURES = {
     "F1": (
-        FIG_DIR / "fig1_study_design.png",
-        "Figure 1. Frozen multi-center cohort design (N = 470 patients; 940 ED/ES volumes) illustrating strict patient-level separation across seen-vendor development, internal seen-vendor test, unseen scanner vendors (GE/Canon), independent external hospital (ACDC), and novel-pathology OOD cohorts, alongside severe site-label confounding in M&Ms development centers (Cramér's V = 0.5173).",
+        FIG_DIR / "fig1_methodology_block_diagram.png",
+        "Fig. 1. End-to-end methodological architecture and locked external validation pipeline (Protocol v3.1 + Phase 10.5). Raw uncropped 4D cine MRI volumes undergo mask-free 4D motion-guided localization prior to dual-phase feature extraction through frozen generalist Triad-SwinB-SimMIM (18.64M params, 0 CMR pretraining) and frozen domain-specific CineMA (89.49M params, 74,916 UKB CMR studies), with all probes, R01 calibration, and exploratory R02 OOD detectors fitted strictly on DEV_SEEN_POOL.",
     ),
     "F2": (
-        FIG_DIR / "fig2_dev_to_external_reversal.png",
-        "Figure 2. Complete development-to-external ranking reversal across locked Phase 10 models: static 160 mm crops and shortcut controls dominate confounded DEV_SEEN_POOL but collapse on EXT_ACDC_CORE, whereas mask-free motion-guided C05b and C04 generalize across hospitals.",
+        FIG_DIR / "fig2_qualitative_cmr_roi_examples.png",
+        "Fig. 2. Qualitative de-identified mid-ventricular short-axis CMR examples from three patients rescued by mask-free motion-guided C05b over static centered A6 (Row A: M&Ms unseen Vendor D HCM; Row B: external ACDC HCM; Row C: external ACDC NOR). Columns show: (1) raw ED slice with static 160 mm (red dashed) vs. motion-guided 160 mm (green solid) bounding boxes and centroid shift vector; (2) mask-free 4D cine motion energy heatmap M(x, y, z) highlighting the beating myocardium without GT masks; (3) static 160 mm 64×64 input showing off-center/clipped myocardium; and (4) motion-guided 160 mm 64×64 input centering the ventricles.",
     ),
     "F3": (
-        FIG_DIR / "fig3_roi_mechanics_and_rescue.png",
-        "Figure 3. Mechanistic ROI localization audit across all 470 patients. (A) Physical displacement between mask-free 4D cine cardiac centroid and static volume center peaks sharply on unseen vendors (34.6 mm mean; 63% > 30 mm). (B) Per-patient classification rescues (+) vs. harms (−) achieved by C05b over static A6 and coarse C01.",
+        FIG_DIR / "fig1_study_design.png",
+        "Fig. 3. Frozen multi-center cohort design (N = 470 patients; 940 ED/ES volumes) illustrating strict patient-level separation across seen-vendor development, internal seen-vendor test, unseen scanner vendors (GE/Canon), independent external hospital (ACDC), and novel-pathology OOD cohorts, alongside severe site-label confounding in M&Ms development centers (Cramér's V = 0.5173).",
     ),
     "F4": (
-        FIG_DIR / "fig4_triad_vs_cinema_j01.png",
-        "Figure 4. Frozen generalist Triad vs. frozen domain-specific UK Biobank CineMA (J01) across held-out cohorts: (A) Balanced Accuracy with 95% stratified bootstrap CIs and (B) Macro-AUROC. Triad C05b significantly outperforms CineMA on external ACDC (+26.67 pp BAcc, Holm McNemar p = 0.000171) due to CineMA's cross-hospital DCM prior collapse.",
+        FIG_DIR / "fig2_dev_to_external_reversal.png",
+        "Fig. 4. Complete development-to-external ranking reversal across locked Phase 10 models: static 160 mm crops and shortcut controls dominate confounded DEV_SEEN_POOL but collapse on EXT_ACDC_CORE, whereas mask-free motion-guided C05b and C04 generalize across hospitals.",
     ),
     "F5": (
-        FIG_DIR / "fig5_e04_limited_label_curves.png",
-        "Figure 5. Limited-label scarcity curves (E04, 10%–100% of DEV training folds, 3 sub-draws × 4 folds, shaded ±1 SD). On EXT_ACDC_CORE (D), static A6 and coarse C01 degrade as confounded labels increase, whereas motion-localized C05b scales monotonically.",
+        FIG_DIR / "fig3_roi_mechanics_and_rescue.png",
+        "Fig. 5. Mechanistic ROI localization audit across all 470 patients. (A) Physical displacement between mask-free 4D cine cardiac centroid and static volume center peaks sharply on unseen vendors (34.6 mm mean; 63% > 30 mm). (B) Per-patient classification rescues (+) vs. harms (−) achieved by C05b over static A6 and coarse C01.",
     ),
     "F6": (
-        FIG_DIR / "fig6_unseen_vendor_shift_and_domain_dist.png",
-        "Figure 6. Unseen-vendor error mechanics and domain-shift magnitude. (A) Excess DCM prediction rate on unseen Vendor C (0% true DCM) and Vendor D (23.7% true DCM). (B) Representation centroid RMS z-shift relative to DEV_SEEN_POOL showing 38% shift reduction via motion-guided C04.",
+        FIG_DIR / "fig4_triad_vs_cinema_j01.png",
+        "Fig. 6. Frozen generalist Triad vs. frozen domain-specific UK Biobank CineMA (J01) across held-out cohorts: (A) Balanced Accuracy with 95% stratified bootstrap CIs and (B) Macro-AUROC. Triad C05b significantly outperforms CineMA on external ACDC (+26.67 pp BAcc, Holm McNemar p = 0.000171) due to CineMA's cross-hospital DCM prior collapse.",
     ),
     "F7": (
+        FIG_DIR / "fig5_e04_limited_label_curves.png",
+        "Fig. 7. Limited-label scarcity curves (E04, 10%–100% of DEV training folds, 3 sub-draws × 4 folds, shaded ±1 SD). On EXT_ACDC_CORE (D), static A6 and coarse C01 degrade as confounded labels increase, whereas motion-localized C05b scales monotonically.",
+    ),
+    "F8": (
+        FIG_DIR / "fig6_unseen_vendor_shift_and_domain_dist.png",
+        "Fig. 8. Unseen-vendor error mechanics and domain-shift magnitude. (A) Excess DCM prediction rate on unseen Vendor C (0% true DCM) and Vendor D (23.7% true DCM). (B) Representation centroid RMS z-shift relative to DEV_SEEN_POOL showing 38% shift reduction via motion-guided C04.",
+    ),
+    "F9": (
         FIG_DIR / "fig7_feature_space_ood_dissociation.png",
-        "Figure 7. Exploratory post-Phase-10 OOD dissociation (R02) across Triad and CineMA. (A) In-domain M&Ms near-OOD rises +15–27 pp with Cosine k-NN and PCA Subspace Residual over Softmax Entropy. (B) Under external ACDC hospital shift, Triad feature-space distances collapse while CineMA PCA Residual retains 0.679 AUROC yet suffers 100% DEV-q80 threshold saturation.",
+        "Fig. 9. Exploratory post-Phase-10 OOD dissociation (R02) across Triad and CineMA. (A) In-domain M&Ms near-OOD rises +15–27 pp with Cosine k-NN and PCA Subspace Residual over Softmax Entropy. (B) Under external ACDC hospital shift, Triad feature-space distances collapse while CineMA PCA Residual retains 0.679 AUROC yet suffers 100% DEV-q80 threshold saturation.",
     ),
 }
 
@@ -185,15 +193,17 @@ SECTIONS = [
     ("h1", "3. Materials and Methods"),
     ("h2", "3.1 Cohorts, Licensing, and Frozen Patient-Level Partitions"),
     ("p", "We utilized two retrospective, fully de-identified public short-axis cine CMR benchmarks under non-commercial research terms: M&Ms (Campello et al., 2021) and ACDC (Bernard et al., 2018; University Hospital of Dijon, CC BY-NC-SA 4.0). Raw uncropped 4D cine NIfTI volumes were acquired without using GT-cropped dataset mirrors or manual segmentation masks at any stage of feature extraction or inference. For ACDC, all 150 full 4D cine sequences were cryptographically verified byte-for-byte (150/150 exact uncompressed ED and ES voxel SHA-256 and spatial-zoom parity) against official CREATIS ED/ES frames."),
-    ("p", "Three core cardiomyopathies shared across both cohorts defined the in-distribution (ID) classification task: Normal (NOR), Dilated Cardiomyopathy (DCM), and Hypertrophic Cardiomyopathy (HCM). All 470 eligible patients (940 ED/ES volumes; 3 M&Ms scans with missing pathology labels were excluded prior to locking) were assigned once to five immutable patient-disjoint partitions (manifest SHA-256 6651b514...8b9bc; Table 1 and Figure 1): DEV_SEEN_POOL (n = 155, 4 frozen folds of 39/39/39/38 patients), TEST_SEEN (n = 49), TEST_UNSEEN_VENDOR (n = 54, Vendor C/Center 4 [n = 16] and Vendor D/Center 5 [n = 38]), EXT_ACDC_CORE (n = 90, balanced 30/30/30), and OOD_NOVEL_PATH (n = 122: 62 M&Ms near-OOD [HHD, ARV, IHD, LVNC, Other] + 60 ACDC near-OOD [30 MINF, 30 RV])."),
+    ("p", "Three core cardiomyopathies shared across both cohorts defined the in-distribution (ID) classification task: Normal (NOR), Dilated Cardiomyopathy (DCM), and Hypertrophic Cardiomyopathy (HCM). All 470 eligible patients (940 ED/ES volumes; 3 M&Ms scans with missing pathology labels were excluded prior to locking) were assigned once to five immutable patient-disjoint partitions (manifest SHA-256 6651b514...8b9bc; Table 1, Fig. 1, and Fig. 3): DEV_SEEN_POOL (n = 155, 4 frozen folds of 39/39/39/38 patients), TEST_SEEN (n = 49), TEST_UNSEEN_VENDOR (n = 54, Vendor C/Center 4 [n = 16] and Vendor D/Center 5 [n = 38]), EXT_ACDC_CORE (n = 90, balanced 30/30/30), and OOD_NOVEL_PATH (n = 122: 62 M&Ms near-OOD [HHD, ARV, IHD, LVNC, Other] + 60 ACDC near-OOD [30 MINF, 30 RV])."),
     ("table", "T1"),
     ("fig", "F1"),
+    ("fig", "F3"),
     ("p", "Pretraining Overlap and Upstream Voxel Duplicate Audit: Cardiac MRI is absent from the Triad-129K pretraining corpus (brain, breast, prostate only), though ACDC was used in Triad's downstream registration evaluation (Wang et al., 2026). CineMA was pretrained exclusively on UK Biobank (0% M&Ms/ACDC overlap; Fu et al., 2026). Label-blind SHA-256 auditing of all 940 uncompressed ED/ES voxel arrays uncovered zero duplicate patient IDs, zero identical ED/ES frames, and zero M&Ms–ACDC overlap, but identified four upstream public-dataset voxel duplicates: one M&Ms DEV-vs-TEST_UNSEEN_VENDOR pair, one M&Ms OOD-vs-TEST_UNSEEN_VENDOR ED pair, and two known within-partition ACDC pairs (one in EXT_ACDC_CORE, one in OOD_NOVEL_PATH). Per frozen protocol, zero patients were silently removed; all primary results were verified across deduplicated and strict-untouched sensitivity slices."),
 
     ("h2", "3.2 Mask-Free 4D Cine Motion-Guided Localization and Feature Extraction"),
     ("p", "All MRI preprocessing was strictly mask-free and deterministic using only voxel intensities and NIfTI headers. Raw volumes were reoriented to canonical RAS coordinates (for Triad) or native short-axis (X, Y, Z) with slice axis last (for CineMA). To localize the beating heart without manual annotations, we computed a combined 4D temporal motion energy map from the full cine sequence I(x, y, z, t):"),
     ("eq", "M(x, y, z) = 0.6 · clip(σ_t(I) / P_99(σ_t(I)), 0, 2) + 0.4 · clip(|I_ES − I_ED| / P_99(|I_ES − I_ED|), 0, 2)"),
-    ("p", "This map was smoothed with an isotropic physical Gaussian kernel (σ = 12 mm) and weighted by a soft central anatomical Gaussian prior (σ_in-plane = 0.28 L, σ_through-plane = 0.40 L) to suppress peripheral respiratory chest-wall motion. The cardiac center c_mm was defined as the energy-weighted centroid of the top 5% voxels (with through-plane stabilization 0.7 c_mid,z + 0.3 c_z to preserve base-to-apex coverage, and automatic fallback to geometric center if ||c_mm − c_mid||_2 > 75 mm; triggered in only 1/470 patients, within OOD_NOVEL_PATH)."),
+    ("p", "This map was smoothed with an isotropic physical Gaussian kernel (σ = 12 mm) and weighted by a soft central anatomical Gaussian prior (σ_in-plane = 0.28 L, σ_through-plane = 0.40 L) to suppress peripheral respiratory chest-wall motion. The cardiac center c_mm was defined as the energy-weighted centroid of the top 5% voxels (with through-plane stabilization 0.7 c_mid,z + 0.3 c_z to preserve base-to-apex coverage, and automatic fallback to geometric center if ||c_mm − c_mid||_2 > 75 mm; triggered in only 1/470 patients, within OOD_NOVEL_PATH). Representative mid-ventricular slices illustrating the mask-free motion energy map and resulting cardiac ROI crops are presented in Fig. 2."),
+    ("fig", "F2"),
     ("p", "Using the frozen Triad-SwinB-SimMIM encoder (18,637,362 parameters, 0 trainable; checkpoint SHA-256 d4dd7fcb...922), we extracted five hierarchical feature stages (48, 96, 192, 384, 768 channels; 1,488 channels per phase) independently for ED and ES volumes, forming paired vectors [f_ED, f_ES, f_ES − f_ED]. Four regimes were compared under identical locked cross-validation: (i) C01 (coarse static 256 mm FOV at 64³, GAP, 4,464-d); (ii) A2/A4/A6 (static centered 160 mm FOV at 64³ using GAP, SpatialStd, or GAP+SpatialStd [8,928-d]); (iii) C04/C05b (mask-free motion-guided 160 mm FOV at 64³, zero extra backbone FLOPs vs. C01, using SpatialStd [4,464-d] or GAP+SpatialStd [8,928-d]); and (iv) C02 (static centered 256 mm FOV at 96³, GAP+SpatialStd)."),
 
     ("h2", "3.3 Locked Models, Pre-Registered CineMA Reference, and Reliability Protocols"),
@@ -207,31 +217,31 @@ SECTIONS = [
     ("h1", "4. Results"),
     ("h2", "4.1 Locked Phase 10 Confirmatory Falsification and DEV-to-External Reversal"),
     ("p", "Table 2 summarizes locked R01-calibrated performance across all 12 models. First, the confirmatory hypothesis (P01 vs. B05 on coarse C01) was falsified: P01 did not outperform B05 on any held-out cohort (TEST_SEEN 0.5860 vs. 0.6177; TEST_UNSEEN_VENDOR 0.4933 vs. 0.4900; EXT_ACDC_CORE 0.2333 vs. 0.3111; Holm McNemar p ≥ 0.277, Holm Wilcoxon NLL p ≥ 0.547), and both collapsed to chance on ACDC."),
-    ("p", "Second, site-label and acquisition-geometry shortcuts heavily inflated development scores: Metadata_Only_M05 (0.5397 DEV) and Header_Geometry_Only (0.5718 DEV) both outperformed coarse image models on DEV_SEEN_POOL, yet collapsed to 0.3333 and 0.2222 BAcc on EXT_ACDC_CORE. Crucially, this confounding induced a complete development-to-external ranking reversal (Figure 2): static centered 160 mm cropping (A2 0.6762, A6 0.6516, A4 0.6312) and 96³ centered (C02 0.6242) led on confounded DEV_SEEN_POOL, but dropped −18.0 to −24.1 pp on EXT_ACDC_CORE (0.4111–0.4778). Conversely, mask-free 4D cine motion-guided ROI + SpatialStd generalized strongly: C05b ranked #1 on EXT_ACDC_CORE (0.6667 BAcc, 95% CI [0.5778, 0.7556], +8.50 pp above DEV; macro-F1 0.6502; AUROC 0.8589; NLL 0.8274) and #1 on TEST_UNSEEN_VENDOR (0.5600 BAcc, AUROC 0.7540), while C04 (4,464-d) achieved the highest external macro-AUROC (0.9067, 95% CI [0.8635, 0.9437]) and lowest external AURC (0.2064). On EXT_ACDC_CORE, C05b significantly outperformed coarse C01 (ΔBAcc = +0.3556 [+0.2333, +0.4778], McNemar 43/11, p = 1.4 × 10⁻⁵) and static A6 (ΔBAcc = +0.2556 [+0.1556, +0.3556], McNemar 30/7, p = 0.000191, Wilcoxon NLL p = 0.00153). Rankings were fully invariant across deduplicated and strict-untouched slices."),
+    ("p", "Second, site-label and acquisition-geometry shortcuts heavily inflated development scores: Metadata_Only_M05 (0.5397 DEV) and Header_Geometry_Only (0.5718 DEV) both outperformed coarse image models on DEV_SEEN_POOL, yet collapsed to 0.3333 and 0.2222 BAcc on EXT_ACDC_CORE. Crucially, this confounding induced a complete development-to-external ranking reversal (Fig. 4): static centered 160 mm cropping (A2 0.6762, A6 0.6516, A4 0.6312) and 96³ centered (C02 0.6242) led on confounded DEV_SEEN_POOL, but dropped −18.0 to −24.1 pp on EXT_ACDC_CORE (0.4111–0.4778). Conversely, mask-free 4D cine motion-guided ROI + SpatialStd generalized strongly: C05b ranked #1 on EXT_ACDC_CORE (0.6667 BAcc, 95% CI [0.5778, 0.7556], +8.50 pp above DEV; macro-F1 0.6502; AUROC 0.8589; NLL 0.8274) and #1 on TEST_UNSEEN_VENDOR (0.5600 BAcc, AUROC 0.7540), while C04 (4,464-d) achieved the highest external macro-AUROC (0.9067, 95% CI [0.8635, 0.9437]) and lowest external AURC (0.2064). On EXT_ACDC_CORE, C05b significantly outperformed coarse C01 (ΔBAcc = +0.3556 [+0.2333, +0.4778], McNemar 43/11, p = 1.4 × 10⁻⁵) and static A6 (ΔBAcc = +0.2556 [+0.1556, +0.3556], McNemar 30/7, p = 0.000191, Wilcoxon NLL p = 0.00153). Rankings were fully invariant across deduplicated and strict-untouched slices."),
     ("table", "T2"),
-    ("fig", "F2"),
-
-    ("h2", "4.2 Mechanistic Proof of Motion-ROI Rescues and Unseen-Vendor Shift"),
-    ("p", "Auditing per-patient motion-guided cardiac centroids across all 470 patients revealed a pronounced geometric shift on unseen scanners (Figure 3): while DEV_SEEN_POOL averaged 20.66 mm off-centering (17.4% > 30 mm), TEST_UNSEEN_VENDOR jumped to 34.56 mm (median 36.40 mm, max 74.69 mm, 63.0% > 30 mm, Mann–Whitney p < 10⁻⁶), driven by Vendor D/Center 5 (n = 38, mean shift 40.85 mm, median in-plane zoom 0.7955 mm, slab thickness 130 mm). Consequently, C05b delivered +23 net rescued patients (30 rescued vs. 7 harmed) over static A6 and +32 (43 vs. 11) over coarse C01 on EXT_ACDC_CORE, plus +6 net rescues (7 vs. 1; rescued mean shift 30.33 mm vs. 14.92 mm harmed; +14.81 pp gain in high-shift scans) on TEST_UNSEEN_VENDOR. In representation space (Figure 6B), motion-guided localization reduced centroid RMS z-shift from DEV by 38% on unseen vendors (C01 0.4651 → C04 0.2894) and 24% on external ACDC (0.8407 → 0.6375)."),
-    ("fig", "F3"),
-
-    ("h2", "4.3 Generalist Frozen Triad vs. Domain-Specific Frozen CineMA (J01)"),
-    ("p", "Under identical mask-free 4D cine motion-guided localization and 4-fold DEV nested probing (Table 3 and Figure 4), UK Biobank-pretrained CineMA (89.5M params) outperformed generalist Triad (18.6M params, 0 cardiac pretraining) on confounded M&Ms DEV_SEEN_POOL (0.6764 vs. 0.5817 BAcc; 0.8555 vs. 0.7798 AUROC) and was statistically indistinguishable on TEST_SEEN (Holm McNemar p = 1.0) and TEST_UNSEEN_VENDOR (0.6033 vs. 0.5600, p = 1.0)."),
-    ("p", "However, on independent external EXT_ACDC_CORE (n = 90), frozen CineMA collapsed sharply: CineMA_motion192_GAP_STD fell to 0.4000 BAcc (95% CI [0.3444, 0.4556], ECE 0.2706, NLL 1.0822) and CineMA_CLS_GAP to 0.4778 BAcc (0.7585 AUROC). Generalist Triad C05b beat frozen CineMA_GAP_STD by +26.67 pp BAcc (95% CI [+16.67, +36.67] pp, 28 vs. 4 discordant patients, Holm McNemar p = 0.000171, Holm Wilcoxon NLL p = 0.00792) and beat CineMA_CLS_GAP by +18.89 pp (Holm p = 0.0185); Triad C04 also exceeded CineMA_GAP_STD by +16.67 pp BAcc and +11.74 pp macro-AUROC (0.9067 vs. 0.7893, Holm p = 0.0185, Wilcoxon NLL Holm p = 0.00362). Confusion-matrix inspection revealed the exact failure mode: although frozen CineMA retained 0.7893 ACDC ranking AUROC, it predicted 77/90 (85.6%) of balanced ACDC patients as DCM ([2 NOR, 77 DCM, 11 HCM]; CLS_GAP: 52/90 = 57.8% DCM), reflecting hypersensitivity of single-scanner UK Biobank features to M&Ms site-DCM confounding (Center_3 = 100% DCM)."),
-    ("table", "T3"),
     ("fig", "F4"),
 
-    ("h2", "4.4 Limited-Label Scarcity (E04): Shortcut-Amplifying Negative Scaling"),
-    ("p", "Label-budget curves from 10% (~12 pts/fold) to 100% (~116 pts/fold) exposed a striking divergence on external ACDC (Table 4 and Figure 5). Providing more confounded M&Ms labels improved A6 on DEV_SEEN_POOL (0.5308 at 50% → 0.6786 at 100%) yet degraded external ACDC accuracy from 0.4852 down to 0.4000 (negative external scaling); coarse C01 similarly declined from 0.3444 (10%) to 0.3000 (100%), and frozen CineMA remained prior-collapsed (≤ 0.4000) at every budget. In contrast, motion-localized Triad C05b scaled monotonically from 0.4408 (10%) to 0.6667 (100%)—achieving higher external ACDC accuracy with 10% of labels (~12 patients/fold) than A6, C01, or CineMA trained on 100% of labels."),
-    ("table", "T4"),
+    ("h2", "4.2 Mechanistic Proof of Motion-ROI Rescues and Unseen-Vendor Shift"),
+    ("p", "Auditing per-patient motion-guided cardiac centroids across all 470 patients revealed a pronounced geometric shift on unseen scanners (Fig. 5): while DEV_SEEN_POOL averaged 20.66 mm off-centering (17.4% > 30 mm), TEST_UNSEEN_VENDOR jumped to 34.56 mm (median 36.40 mm, max 74.69 mm, 63.0% > 30 mm, Mann–Whitney p < 10⁻⁶), driven by Vendor D/Center 5 (n = 38, mean shift 40.85 mm, median in-plane zoom 0.7955 mm, slab thickness 130 mm). Consequently, C05b delivered +23 net rescued patients (30 rescued vs. 7 harmed) over static A6 and +32 (43 vs. 11) over coarse C01 on EXT_ACDC_CORE, plus +6 net rescues (7 vs. 1; rescued mean shift 30.33 mm vs. 14.92 mm harmed; +14.81 pp gain in high-shift scans) on TEST_UNSEEN_VENDOR. In representation space (Fig. 8B), motion-guided localization reduced centroid RMS z-shift from DEV by 38% on unseen vendors (C01 0.4651 → C04 0.2894) and 24% on external ACDC (0.8407 → 0.6375)."),
     ("fig", "F5"),
 
-    ("h2", "4.5 Calibration Shift, Selective Prediction, and Feature-Space OOD Dissociation"),
-    ("p", "Unseen-Vendor Miscalibration: DEV-fitted R01 temperature scaling reduced NLL relative to uncalibrated logits on TEST_UNSEEN_VENDOR (e.g., A6 ΔNLL = −0.4879, p = 0.000395; C05b −0.1161, p = 0.0291), yet absolute miscalibration remained severe across both Triad (ECE 0.24–0.33) and CineMA (GAP+STD ECE 0.2414). Vendor decomposition (Figure 6A) traced this to severe DCM prior over-prediction: Vendor C (Center 4, n = 16) contains zero true DCM patients (11 NOR, 5 HCM), yet C01 and A6 predicted DCM in 56.3%–68.8% of cases (C05b reduced this to 31.3%). Under frozen DEV q20 selective prediction, C05b achieved 67.4% coverage / 72.7% accuracy on TEST_SEEN and 65.6% coverage / 67.8% accuracy on EXT_ACDC_CORE, but dropped to 37%–40% on TEST_UNSEEN_VENDOR."),
+    ("h2", "4.3 Generalist Frozen Triad vs. Domain-Specific Frozen CineMA (J01)"),
+    ("p", "Under identical mask-free 4D cine motion-guided localization and 4-fold DEV nested probing (Table 3 and Fig. 6), UK Biobank-pretrained CineMA (89.5M params) outperformed generalist Triad (18.6M params, 0 cardiac pretraining) on confounded M&Ms DEV_SEEN_POOL (0.6764 vs. 0.5817 BAcc; 0.8555 vs. 0.7798 AUROC) and was statistically indistinguishable on TEST_SEEN (Holm McNemar p = 1.0) and TEST_UNSEEN_VENDOR (0.6033 vs. 0.5600, p = 1.0)."),
+    ("p", "However, on independent external EXT_ACDC_CORE (n = 90), frozen CineMA collapsed sharply: CineMA_motion192_GAP_STD fell to 0.4000 BAcc (95% CI [0.3444, 0.4556], ECE 0.2706, NLL 1.0822) and CineMA_CLS_GAP to 0.4778 BAcc (0.7585 AUROC). Generalist Triad C05b beat frozen CineMA_GAP_STD by +26.67 pp BAcc (95% CI [+16.67, +36.67] pp, 28 vs. 4 discordant patients, Holm McNemar p = 0.000171, Holm Wilcoxon NLL p = 0.00792) and beat CineMA_CLS_GAP by +18.89 pp (Holm p = 0.0185); Triad C04 also exceeded CineMA_GAP_STD by +16.67 pp BAcc and +11.74 pp macro-AUROC (0.9067 vs. 0.7893, Holm p = 0.0185, Wilcoxon NLL Holm p = 0.00362). Confusion-matrix inspection revealed the exact failure mode: although frozen CineMA retained 0.7893 ACDC ranking AUROC, it predicted 77/90 (85.6%) of balanced ACDC patients as DCM ([2 NOR, 77 DCM, 11 HCM]; CLS_GAP: 52/90 = 57.8% DCM), reflecting hypersensitivity of single-scanner UK Biobank features to M&Ms site-DCM confounding (Center_3 = 100% DCM)."),
+    ("table", "T3"),
     ("fig", "F6"),
-    ("p", "Universal Softmax OOD Failure vs. Exploratory Feature-Space OOD (R02): Locked softmax OOD scoring (MSP, Entropy, Free Energy) failed across all 12 Triad models and all 3 CineMA variants (Table 5 and Figure 7): M&Ms near-OOD AUROC hovered near chance (0.42–0.52, FPR95 0.89–0.98) and ACDC near-OOD remained weak (0.53–0.63, FPR95 0.77–0.92). In our post-Phase-10 exploratory feature-space diagnostic (R02), DEV-fitted PCA Subspace Residual and Cosine k-NN (k = 10) lifted in-domain M&Ms near-OOD by +15 to +27 pp over Softmax Entropy (Triad C04 Cosine k-NN: 0.6399, 95% CI [0.533, 0.740]; CineMA PCA Residual: 0.7166, [0.609, 0.815]), driven by ARV (0.695) and Other (0.722) while concentric mimics (HHD vs. HCM, 0.48–0.58) remained inseparable. Critically, under external ACDC hospital shift, Triad feature-space ranking collapsed (0.39–0.52) while CineMA PCA Residual reached 0.6789 [0.591, 0.763]; however, for both Triad and CineMA, DEV-fitted q80 operating thresholds saturated at 91.7%–100.0% rejection on ACDC because inter-hospital covariate shift pushed both ID and OOD external scans outside the DEV manifold."),
-    ("table", "T5"),
+
+    ("h2", "4.4 Limited-Label Scarcity (E04): Shortcut-Amplifying Negative Scaling"),
+    ("p", "Label-budget curves from 10% (~12 pts/fold) to 100% (~116 pts/fold) exposed a striking divergence on external ACDC (Table 4 and Fig. 7). Providing more confounded M&Ms labels improved A6 on DEV_SEEN_POOL (0.5308 at 50% → 0.6786 at 100%) yet degraded external ACDC accuracy from 0.4852 down to 0.4000 (negative external scaling); coarse C01 similarly declined from 0.3444 (10%) to 0.3000 (100%), and frozen CineMA remained prior-collapsed (≤ 0.4000) at every budget. In contrast, motion-localized Triad C05b scaled monotonically from 0.4408 (10%) to 0.6667 (100%)—achieving higher external ACDC accuracy with 10% of labels (~12 patients/fold) than A6, C01, or CineMA trained on 100% of labels."),
+    ("table", "T4"),
     ("fig", "F7"),
+
+    ("h2", "4.5 Calibration Shift, Selective Prediction, and Feature-Space OOD Dissociation"),
+    ("p", "Unseen-Vendor Miscalibration: DEV-fitted R01 temperature scaling reduced NLL relative to uncalibrated logits on TEST_UNSEEN_VENDOR (e.g., A6 ΔNLL = −0.4879, p = 0.000395; C05b −0.1161, p = 0.0291), yet absolute miscalibration remained severe across both Triad (ECE 0.24–0.33) and CineMA (GAP+STD ECE 0.2414). Vendor decomposition (Fig. 8A) traced this to severe DCM prior over-prediction: Vendor C (Center 4, n = 16) contains zero true DCM patients (11 NOR, 5 HCM), yet C01 and A6 predicted DCM in 56.3%–68.8% of cases (C05b reduced this to 31.3%). Under frozen DEV q20 selective prediction, C05b achieved 67.4% coverage / 72.7% accuracy on TEST_SEEN and 65.6% coverage / 67.8% accuracy on EXT_ACDC_CORE, but dropped to 37%–40% on TEST_UNSEEN_VENDOR."),
+    ("fig", "F8"),
+    ("p", "Universal Softmax OOD Failure vs. Exploratory Feature-Space OOD (R02): Locked softmax OOD scoring (MSP, Entropy, Free Energy) failed across all 12 Triad models and all 3 CineMA variants (Table 5 and Fig. 9): M&Ms near-OOD AUROC hovered near chance (0.42–0.52, FPR95 0.89–0.98) and ACDC near-OOD remained weak (0.53–0.63, FPR95 0.77–0.92). In our post-Phase-10 exploratory feature-space diagnostic (R02), DEV-fitted PCA Subspace Residual and Cosine k-NN (k = 10) lifted in-domain M&Ms near-OOD by +15 to +27 pp over Softmax Entropy (Triad C04 Cosine k-NN: 0.6399, 95% CI [0.533, 0.740]; CineMA PCA Residual: 0.7166, [0.609, 0.815]), driven by ARV (0.695) and Other (0.722) while concentric mimics (HHD vs. HCM, 0.48–0.58) remained inseparable. Critically, under external ACDC hospital shift, Triad feature-space ranking collapsed (0.39–0.52) while CineMA PCA Residual reached 0.6789 [0.591, 0.763]; however, for both Triad and CineMA, DEV-fitted q80 operating thresholds saturated at 91.7%–100.0% rejection on ACDC because inter-hospital covariate shift pushed both ID and OOD external scans outside the DEV manifold."),
+    ("table", "T5"),
+    ("fig", "F9"),
 
     ("h1", "5. Discussion and Limitations"),
     ("p", "1. Preprocessing Localization Dominates Downstream Adapter Complexity: Adding a 373K-parameter phase-aware gated adapter (P01) over coarse 256 mm global average pooled features failed to outperform an ordinary MLP (B05) or linear probe (C01). Conversely, replacing coarse/static framing with a zero-parameter, mask-free 4D cine motion-guided 160 mm crop and spatial heterogeneity pooling (SpatialStd) improved external ACDC balanced accuracy by +35.6 pp and macro-AUROC to 0.9067 at identical encoder compute."),
@@ -314,101 +324,95 @@ def build_html_and_pdf() -> None:
     color: #111;
     margin: 0;
   }
-  /* Elsevier Medical Image Analysis Masthead */
+  /* Classic Elsevier Medical Image Analysis Monochrome Header */
   .masthead {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    border-top: 2.5px solid #005587;
-    border-bottom: 1.2px solid #005587;
-    padding: 7px 4px;
+    align-items: baseline;
+    border-top: 1.5px solid #000000;
+    border-bottom: 0.75px solid #000000;
+    padding: 5px 0;
     margin-bottom: 12px;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Times New Roman", Georgia, serif;
   }
-  .masthead-left { font-size: 13pt; font-weight: bold; color: #005587; letter-spacing: 0.2px; }
-  .masthead-sub { font-size: 7.5pt; color: #444; margin-top: 1px; }
-  .masthead-right { text-align: right; font-size: 8pt; color: #333; }
-  .masthead-badge {
-    display: inline-block;
-    background: #005587;
-    color: #fff;
-    font-weight: bold;
-    font-size: 7.5pt;
-    padding: 2px 7px;
-    border-radius: 2px;
-    margin-bottom: 2px;
-  }
+  .masthead-left { font-size: 12pt; font-weight: bold; color: #000000; }
+  .masthead-sub { font-size: 7.8pt; color: #333333; font-style: italic; }
+  .masthead-right { text-align: right; font-size: 8pt; color: #222222; }
   h1.title {
     font-family: "Times New Roman", Georgia, serif;
     font-size: 15.5pt;
     line-height: 1.22;
-    color: #000;
+    color: #000000;
     margin: 0 0 8px 0;
     font-weight: bold;
   }
-  .authors { font-size: 10.2pt; margin: 0 0 4px 0; }
-  .affil { font-size: 8.5pt; color: #333; margin: 0 0 2px 0; font-style: italic; }
-  .corr { font-size: 8pt; color: #333; margin: 0 0 3px 0; }
-  .repo { font-size: 8pt; color: #005587; margin: 0 0 10px 0; font-family: "Consolas", monospace; }
-  /* Elsevier Frontmatter Grid: Article Info + Abstract */
+  .authors { font-size: 10.2pt; color: #000000; margin: 0 0 4px 0; }
+  .affil { font-size: 8.5pt; color: #222222; margin: 0 0 2px 0; font-style: italic; }
+  .corr { font-size: 8pt; color: #222222; margin: 0 0 3px 0; }
+  .repo { font-size: 8pt; color: #000000; margin: 0 0 10px 0; font-family: "Times New Roman", Georgia, serif; }
+  .repo a { color: #000000; text-decoration: underline; }
+  /* Classic Elsevier Article Info + Abstract Grid (Pure Monochrome Rules) */
   .front-grid {
     display: grid;
-    grid-template-columns: 27% 71%;
+    grid-template-columns: 26% 72%;
     gap: 2%;
-    border-top: 1px solid #333;
-    border-bottom: 1px solid #333;
+    border-top: 1px solid #000000;
+    border-bottom: 1px solid #000000;
     padding: 8px 0;
     margin-bottom: 10px;
   }
-  .art-info { font-size: 8pt; line-height: 1.35; border-right: 0.6px solid #ccc; padding-right: 8px; }
+  .art-info { font-size: 8pt; line-height: 1.35; border-right: 0.6px solid #888888; padding-right: 8px; }
   .art-info h4 {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 7.5pt;
-    text-transform: uppercase;
-    color: #005587;
-    margin: 0 0 4px 0;
-    border-bottom: 0.5px solid #ddd;
-    padding-bottom: 2px;
-  }
-  .art-info p { margin: 0 0 6px 0; }
-  .abstract-col h4 {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Times New Roman", Georgia, serif;
     font-size: 8pt;
     text-transform: uppercase;
-    color: #005587;
+    letter-spacing: 0.4px;
+    color: #000000;
+    margin: 0 0 4px 0;
+    border-bottom: 0.5px solid #888888;
+    padding-bottom: 2px;
+  }
+  .art-info p { margin: 0 0 5.5px 0; }
+  .abstract-col h4 {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #000000;
     margin: 0 0 4px 0;
   }
-  .abstract-col p { margin: 0 0 4.5px 0; text-align: justify; font-size: 8.5pt; line-height: 1.34; }
+  .abstract-col p { margin: 0 0 4.5px 0; text-align: justify; font-size: 8.5pt; line-height: 1.35; }
   .hl-box {
-    background: #f3f7fb;
-    border-left: 3px solid #005587;
+    background: #F8F8F8;
+    border-top: 0.75px solid #000000;
+    border-bottom: 0.75px solid #000000;
     padding: 6px 10px;
     margin: 0 0 11px 0;
     page-break-inside: avoid;
   }
-  .hl-title { font-family: Arial, Helvetica, sans-serif; font-size: 8pt; font-weight: bold; color: #005587; text-transform: uppercase; margin-bottom: 3px; }
+  .hl-title { font-family: "Times New Roman", Georgia, serif; font-size: 8.2pt; font-weight: bold; color: #000000; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 3px; }
   .hl-box ul { margin: 0; padding-left: 16px; font-size: 8.3pt; }
   .hl-box li { margin-bottom: 1.5px; }
-  /* Two-Column Medical Image Analysis Body */
+  /* Classic Two-Column Medical Image Analysis Body (Pure Black Serif Headings) */
   .two-col {
     column-count: 2;
     column-gap: 6.5mm;
     column-fill: balance;
   }
   h2.sec {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 10.2pt;
-    color: #003d66;
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 10.5pt;
+    font-weight: bold;
+    color: #000000;
     margin: 10px 0 4px 0;
-    border-bottom: 0.6px solid #cfd8e3;
-    padding-bottom: 1.5px;
     break-after: avoid;
   }
   h3.subsec {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 9.2pt;
-    color: #111;
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 9.5pt;
+    font-weight: bold;
     font-style: italic;
+    color: #000000;
     margin: 7px 0 3px 0;
     break-after: avoid;
   }
@@ -419,11 +423,8 @@ def build_html_and_pdf() -> None:
     font-family: "Cambria Math", "Times New Roman", serif;
     font-style: italic;
     font-size: 9.2pt;
-    background: #fafafa;
-    border-top: 0.5px solid #ddd;
-    border-bottom: 0.5px solid #ddd;
     padding: 5px 8px;
-    margin: 7px 0;
+    margin: 6px 0;
     break-inside: avoid;
   }
   .table-wrap {
@@ -431,20 +432,19 @@ def build_html_and_pdf() -> None:
     margin: 9px 0;
     break-inside: avoid;
   }
-  .table-cap { font-size: 8.3pt; font-weight: bold; color: #111; margin-bottom: 3.5px; text-align: left; }
-  table { width: 100%; border-collapse: collapse; font-family: Arial, Helvetica, sans-serif; font-size: 7.2pt; }
+  .table-cap { font-size: 8.4pt; font-weight: bold; color: #000000; margin-bottom: 3.5px; text-align: left; }
+  table { width: 100%; border-collapse: collapse; font-family: "Times New Roman", Georgia, serif; font-size: 7.6pt; }
   th {
-    background: #e8f1f8;
-    color: #003d66;
-    border-top: 1.4px solid #003d66;
-    border-bottom: 0.9px solid #003d66;
-    padding: 3.8px 3.5px;
+    background: #F2F2F2;
+    color: #000000;
+    border-top: 1.2px solid #000000;
+    border-bottom: 0.75px solid #000000;
+    padding: 3.5px 3.5px;
     text-align: left;
     font-weight: bold;
   }
-  td { border-bottom: 0.45px solid #d5dde5; padding: 3px 3.5px; vertical-align: top; }
-  tr:last-child td { border-bottom: 1.4px solid #003d66; }
-  tr:nth-child(even) td { background: #fbfdfe; }
+  td { border-bottom: 0.35px solid #CCCCCC; padding: 2.8px 3.5px; vertical-align: top; color: #000000; }
+  tr:last-child td { border-bottom: 1.2px solid #000000; }
   figure {
     column-span: all;
     margin: 9px 0;
@@ -452,14 +452,13 @@ def build_html_and_pdf() -> None:
     break-inside: avoid;
   }
   figure img {
-    max-width: 96%;
-    max-height: 92mm;
+    max-width: 97%;
+    max-height: 108mm;
     object-fit: contain;
-    border: 0.35px solid #dde3ea;
   }
   figcaption {
     font-size: 8pt;
-    color: #222;
+    color: #111111;
     text-align: justify;
     margin-top: 4px;
     line-height: 1.32;
@@ -472,11 +471,11 @@ def build_html_and_pdf() -> None:
 <div class="masthead">
   <div>
     <div class="masthead-left">Medical Image Analysis</div>
-    <div class="masthead-sub">Elsevier &nbsp;|&nbsp; Journal homepage: www.elsevier.com/locate/media</div>
+    <div class="masthead-sub">Elsevier &mdash; Journal homepage: www.elsevier.com/locate/media</div>
   </div>
   <div class="masthead-right">
-    <div class="masthead-badge">Q1 JOURNAL SUBMISSION TEMPLATE</div><br/>
-    Original Research Article (elsarticle 5p Two-Column Proof)
+    <strong>Original Research Article</strong><br/>
+    Manuscript Preprint (elsarticle Two-Column Layout)
   </div>
 </div>
 """
@@ -543,24 +542,34 @@ def build_html_and_pdf() -> None:
 
     HTML_OUT.write_text("\n".join(parts), encoding="utf-8")
 
+    import tempfile
     chrome = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
     if not chrome.is_file():
         chrome = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
 
-    cmd = [
-        str(chrome),
-        "--headless=new",
-        "--disable-gpu",
-        "--no-sandbox",
-        f"--print-to-pdf={PDF_OUT.resolve()}",
-        "--print-to-pdf-no-header",
-        HTML_OUT.resolve().as_uri(),
-    ]
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-    if res.returncode != 0 or not PDF_OUT.is_file():
-        raise RuntimeError(f"Headless PDF render failed: rc={res.returncode} stderr={res.stderr}")
+    pdf_target = PDF_OUT.resolve()
+    try:
+        if pdf_target.exists():
+            pdf_target.unlink()
+    except PermissionError:
+        pdf_target = (MS_DIR / "MedIA_Triad_Reliability_AI_Manuscript_v2.pdf").resolve()
+
+    with tempfile.TemporaryDirectory() as tmp_profile:
+        cmd = [
+            str(chrome),
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            f"--user-data-dir={tmp_profile}",
+            f"--print-to-pdf={pdf_target}",
+            "--print-to-pdf-no-header",
+            HTML_OUT.resolve().as_uri(),
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+        if res.returncode != 0 or not pdf_target.is_file():
+            raise RuntimeError(f"Headless PDF render failed: rc={res.returncode} stderr={res.stderr}")
     HTML_OUT.unlink(missing_ok=True)
-    print(f"PDF CREATED: {PDF_OUT} ({PDF_OUT.stat().st_size:,} B)")
+    print(f"PDF CREATED: {pdf_target} ({pdf_target.stat().st_size:,} B)")
 
 
 def _set_cell_bg(cell, hex_color: str) -> None:
@@ -572,9 +581,9 @@ def _set_table_borders(table) -> None:
     tblPr = table._tbl.tblPr
     borders = parse_xml(
         f'<w:tblBorders {nsdecls("w")}>'
-        '<w:top w:val="single" w:sz="12" w:space="0" w:color="0B3C6D"/>'
-        '<w:bottom w:val="single" w:sz="12" w:space="0" w:color="0B3C6D"/>'
-        '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="D0D7DE"/>'
+        '<w:top w:val="single" w:sz="10" w:space="0" w:color="000000"/>'
+        '<w:bottom w:val="single" w:sz="10" w:space="0" w:color="000000"/>'
+        '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>'
         '<w:left w:val="none"/><w:right w:val="none"/><w:insideV w:val="none"/>'
         "</w:tblBorders>"
     )
@@ -603,21 +612,21 @@ def build_docx() -> None:
     normal.paragraph_format.space_after = Pt(6)
     normal.paragraph_format.line_spacing = 1.15
 
-    # Banner
+    # Banner (pure monochrome journal header)
     p_ban = doc.add_paragraph()
-    r_ban = p_ban.add_run("MEDICAL IMAGE ANALYSIS (ELSEVIER, Q1) — MANUSCRIPT SUBMISSION TEMPLATE")
-    r_ban.bold = True
-    r_ban.font.name = "Calibri"
+    r_ban = p_ban.add_run("Medical Image Analysis (Elsevier) — Original Research Article")
+    r_ban.italic = True
+    r_ban.font.name = "Times New Roman"
     r_ban.font.size = Pt(9.5)
-    r_ban.font.color.rgb = RGBColor(0x00, 0x55, 0x87)
+    r_ban.font.color.rgb = RGBColor(0x22, 0x22, 0x22)
 
     # Title
     p_t = doc.add_paragraph()
     r_t = p_t.add_run(TITLE)
     r_t.bold = True
     r_t.font.name = "Times New Roman"
-    r_t.font.size = Pt(16)
-    r_t.font.color.rgb = RGBColor(0x11, 0x11, 0x11)
+    r_t.font.size = Pt(15.5)
+    r_t.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
     # Authors in exact order with superscripts
     p_a = doc.add_paragraph()
@@ -637,31 +646,32 @@ def build_docx() -> None:
     raf = p_af.add_run(AFFILIATION)
     raf.italic = True
     raf.font.size = Pt(9.8)
-    raf.font.color.rgb = RGBColor(0x33, 0x33, 0x33)
+    raf.font.color.rgb = RGBColor(0x11, 0x11, 0x11)
 
     p_cr = doc.add_paragraph()
     p_cr.paragraph_format.space_after = Pt(2)
     rcr = p_cr.add_run(CORRESPONDENCE)
     rcr.font.size = Pt(9.2)
-    rcr.font.color.rgb = RGBColor(0x33, 0x33, 0x33)
+    rcr.font.color.rgb = RGBColor(0x11, 0x11, 0x11)
 
     p_rep = doc.add_paragraph()
     p_rep.paragraph_format.space_after = Pt(10)
-    rr = p_rep.add_run(f"Public Code & Locked Protocols: {REPO_URL}")
-    rr.font.name = "Consolas"
+    rr = p_rep.add_run(f"Code & Locked Protocols: {REPO_URL}")
+    rr.font.name = "Times New Roman"
     rr.font.size = Pt(9.2)
-    rr.font.color.rgb = RGBColor(0x00, 0x55, 0x87)
+    rr.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
-    # Highlights shaded box (1x1 table)
+    # Highlights neutral light-gray box (pure monochrome)
     hl_tbl = doc.add_table(rows=1, cols=1)
+    _set_table_borders(hl_tbl)
     hl_cell = hl_tbl.cell(0, 0)
-    _set_cell_bg(hl_cell, "F0F5FA")
+    _set_cell_bg(hl_cell, "F5F5F5")
     p0 = hl_cell.paragraphs[0]
-    rh = p0.add_run("RESEARCH HIGHLIGHTS")
+    rh = p0.add_run("Highlights")
     rh.bold = True
-    rh.font.name = "Calibri"
+    rh.font.name = "Times New Roman"
     rh.font.size = Pt(10)
-    rh.font.color.rgb = RGBColor(0x0B, 0x3C, 0x6D)
+    rh.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
     for h in HIGHLIGHTS:
         ph = hl_cell.add_paragraph(f"•  {h}")
         ph.paragraph_format.space_after = Pt(2)
@@ -675,9 +685,9 @@ def build_docx() -> None:
     p_ah.paragraph_format.space_after = Pt(4)
     rah = p_ah.add_run("Abstract")
     rah.bold = True
-    rah.font.name = "Calibri"
+    rah.font.name = "Times New Roman"
     rah.font.size = Pt(12)
-    rah.font.color.rgb = RGBColor(0x0B, 0x3C, 0x6D)
+    rah.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
     for lbl, txt in ABSTRACT_PARTS:
         pa = doc.add_paragraph()
@@ -698,7 +708,7 @@ def build_docx() -> None:
     rkt.italic = True
     rkt.font.size = Pt(10)
 
-    # Body sections
+    # Body sections (pure classic black Times New Roman headings)
     for kind, val in SECTIONS:
         if kind == "h1":
             p = doc.add_paragraph()
@@ -707,9 +717,9 @@ def build_docx() -> None:
             p.paragraph_format.keep_with_next = True
             r = p.add_run(val)
             r.bold = True
-            r.font.name = "Calibri"
-            r.font.size = Pt(13)
-            r.font.color.rgb = RGBColor(0x0B, 0x3C, 0x6D)
+            r.font.name = "Times New Roman"
+            r.font.size = Pt(12.5)
+            r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
         elif kind == "h2":
             p = doc.add_paragraph()
             p.paragraph_format.space_before = Pt(8)
@@ -717,9 +727,10 @@ def build_docx() -> None:
             p.paragraph_format.keep_with_next = True
             r = p.add_run(val)
             r.bold = True
-            r.font.name = "Calibri"
+            r.italic = True
+            r.font.name = "Times New Roman"
             r.font.size = Pt(11)
-            r.font.color.rgb = RGBColor(0x22, 0x22, 0x22)
+            r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
         elif kind == "p":
             p = doc.add_paragraph(val)
             p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -746,26 +757,25 @@ def build_docx() -> None:
             _set_table_borders(t)
             for j, h in enumerate(tb["headers"]):
                 c = t.cell(0, j)
-                _set_cell_bg(c, "EAF1F8")
+                _set_cell_bg(c, "F2F2F2")
                 cp = c.paragraphs[0]
                 cp.paragraph_format.space_after = Pt(2)
                 cr = cp.add_run(h)
                 cr.bold = True
-                cr.font.name = "Calibri"
-                cr.font.size = Pt(8)
-                cr.font.color.rgb = RGBColor(0x0B, 0x3C, 0x6D)
+                cr.font.name = "Times New Roman"
+                cr.font.size = Pt(8.2)
+                cr.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
             for i, row in enumerate(tb["rows"], start=1):
                 bold_row = "C05b" in row[0] or "C04_ROI" in row[0] or (val == "T5" and "PCA Subspace Residual" in row[1] and "CineMA" in row[0])
                 for j, val_cell in enumerate(row):
                     c = t.cell(i, j)
-                    if i % 2 == 0:
-                        _set_cell_bg(c, "FBFDFE")
                     cp = c.paragraphs[0]
                     cp.paragraph_format.space_after = Pt(1.5)
                     cr = cp.add_run(val_cell)
                     cr.bold = bold_row
-                    cr.font.name = "Calibri"
-                    cr.font.size = Pt(7.8)
+                    cr.font.name = "Times New Roman"
+                    cr.font.size = Pt(8)
+                    cr.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
             doc.add_paragraph().paragraph_format.space_after = Pt(4)
         elif kind == "fig":
             fpath, cap = FIGURES[val]
@@ -781,8 +791,8 @@ def build_docx() -> None:
             pcap.paragraph_format.space_after = Pt(8)
             rcap = pcap.add_run(cap)
             rcap.font.size = Pt(9)
-            rcap.italic = True
-            rcap.font.color.rgb = RGBColor(0x33, 0x33, 0x33)
+            rcap.font.name = "Times New Roman"
+            rcap.font.color.rgb = RGBColor(0x11, 0x11, 0x11)
 
     # References
     prh = doc.add_paragraph()
@@ -791,9 +801,9 @@ def build_docx() -> None:
     prh.paragraph_format.keep_with_next = True
     rrh = prh.add_run("References")
     rrh.bold = True
-    rrh.font.name = "Calibri"
-    rrh.font.size = Pt(13)
-    rrh.font.color.rgb = RGBColor(0x0B, 0x3C, 0x6D)
+    rrh.font.name = "Times New Roman"
+    rrh.font.size = Pt(12.5)
+    rrh.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
     for ref in REFERENCES:
         pr = doc.add_paragraph(ref)

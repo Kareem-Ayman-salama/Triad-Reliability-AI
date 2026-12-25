@@ -94,7 +94,7 @@ Multi-scanner MRI reliability studies demonstrate substantial cross-vendor repre
 \subsection{Cohorts, Licensing, and Frozen Patient-Level Partitions}
 We utilized two retrospective, fully de-identified public short-axis cine CMR benchmarks under non-commercial research terms: M\&Ms \citep{campello2021mnms} (multi-center, multi-vendor) and ACDC \citep{bernard2018acdc} (University Hospital of Dijon, CC BY-NC-SA 4.0). Raw uncropped 4D cine NIfTI volumes were acquired without using GT-cropped dataset mirrors or manual segmentation masks at any stage of feature extraction or inference. For ACDC, all 150 full 4D cine sequences were cryptographically verified byte-for-byte (150/150 exact uncompressed ED and ES voxel SHA-256 and spatial-zoom parity) against official CREATIS ED/ES frames.
 
-Three core cardiomyopathies shared across both cohorts defined the in-distribution (ID) classification task: Normal (\texttt{NOR}), Dilated Cardiomyopathy (\texttt{DCM}), and Hypertrophic Cardiomyopathy (\texttt{HCM}). All 470 eligible patients (940 ED/ES volumes; 3 M\&Ms scans with missing pathology labels were excluded prior to locking) were assigned once to five immutable patient-disjoint partitions (manifest SHA-256 \texttt{6651b514...8b9bc}; Table~\ref{tab:cohorts} and Fig.~\ref{fig:design}):
+Three core cardiomyopathies shared across both cohorts defined the in-distribution (ID) classification task: Normal (\texttt{NOR}), Dilated Cardiomyopathy (\texttt{DCM}), and Hypertrophic Cardiomyopathy (\texttt{HCM}). All 470 eligible patients (940 ED/ES volumes; 3 M\&Ms scans with missing pathology labels were excluded prior to locking) were assigned once to five immutable patient-disjoint partitions (manifest SHA-256 \texttt{6651b514...8b9bc}; Table~\ref{tab:cohorts}, Fig.~\ref{fig:pipeline}, and Fig.~\ref{fig:design}):
 \begin{itemize}
     \item \texttt{DEV\_SEEN\_POOL} ($n=155$, M\&Ms Vendors~A/B, Centers~1--3): partitioned into four frozen stratified outer cross-validation folds (39, 39, 39, 38 patients) used exclusively for model fitting, hyperparameter selection, and calibration.
     \item \texttt{TEST\_SEEN} ($n=49$, M\&Ms Vendors~A/B): internal seen-vendor held-out cohort.
@@ -130,7 +130,21 @@ All MRI preprocessing was strictly mask-free and deterministic using only voxel 
 \begin{equation}
 M(x,y,z) = 0.6\,\mathrm{clip}\!\left(\frac{\sigma_t(I)}{P_{99}(\sigma_t(I))}, 0, 2\right) + 0.4\,\mathrm{clip}\!\left(\frac{|I_{\mathrm{ES}} - I_{\mathrm{ED}}|}{P_{99}(|I_{\mathrm{ES}} - I_{\mathrm{ED}}|)}, 0, 2\right),
 \end{equation}
-smoothed with an isotropic physical Gaussian kernel ($\sigma = 12$\,mm) and weighted by a soft central anatomical Gaussian prior ($\sigma_{\mathrm{in\text{-}plane}} = 0.28\,L$, $\sigma_{\mathrm{through\text{-}plane}} = 0.40\,L$) to suppress peripheral respiratory chest-wall motion. The cardiac center $\mathbf{c}_{\mathrm{mm}}$ was defined as the energy-weighted centroid of the top 5\% voxels (with through-plane stabilization $0.7\,\mathbf{c}_{\mathrm{mid},z} + 0.3\,\mathbf{c}_z$ to preserve base-to-apex coverage, and automatic fallback to geometric center if $\|\mathbf{c}_{\mathrm{mm}} - \mathbf{c}_{\mathrm{mid}}\|_2 > 75$\,mm; triggered in only 1/470 patients, within \texttt{OOD\_NOVEL\_PATH}).
+smoothed with an isotropic physical Gaussian kernel ($\sigma = 12$\,mm) and weighted by a soft central anatomical Gaussian prior ($\sigma_{\mathrm{in\text{-}plane}} = 0.28\,L$, $\sigma_{\mathrm{through\text{-}plane}} = 0.40\,L$) to suppress peripheral respiratory chest-wall motion. The cardiac center $\mathbf{c}_{\mathrm{mm}}$ was defined as the energy-weighted centroid of the top 5\% voxels (with through-plane stabilization $0.7\,\mathbf{c}_{\mathrm{mid},z} + 0.3\,\mathbf{c}_z$ to preserve base-to-apex coverage, and automatic fallback to geometric center if $\|\mathbf{c}_{\mathrm{mm}} - \mathbf{c}_{\mathrm{mid}}\|_2 > 75$\,mm; triggered in only 1/470 patients, within \texttt{OOD\_NOVEL\_PATH}). Representative mid-ventricular slices illustrating the mask-free 4D cine motion energy map and resulting cardiac ROI crops are shown in Fig.~\ref{fig:qualitative}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_methodology_block_diagram.png}
+\caption{End-to-end methodological architecture and locked external validation pipeline (\texttt{Protocol v3.1} + \texttt{Phase 10.5}). Raw uncropped 4D cine MRI volumes undergo mask-free 4D motion-guided localization prior to dual-phase feature extraction through frozen generalist \texttt{Triad-SwinB-SimMIM} (18.64M params, 0 CMR pretraining) and frozen domain-specific \texttt{CineMA} (89.49M params, 74,916 UKB CMR studies), with all probes, \texttt{R01} calibration, and exploratory \texttt{R02} OOD detectors fitted strictly on \texttt{DEV\_SEEN\_POOL}.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_qualitative_cmr_roi_examples.png}
+\caption{Qualitative de-identified mid-ventricular short-axis CMR examples from three patients rescued by mask-free motion-guided \texttt{C05b} over static centered \texttt{A6} (Row A: M\&Ms unseen Vendor~D \texttt{HCM}; Row B: external ACDC \texttt{HCM}; Row C: external ACDC \texttt{NOR}). Columns show: (1) raw ED slice with static 160\,mm (red dashed) vs.\ motion-guided 160\,mm (green solid) bounding boxes and centroid shift vector; (2) mask-free 4D cine motion energy heatmap $M(x,y,z)$ highlighting the beating myocardium without GT masks; (3) static 160\,mm $64\times 64$ input showing off-center/clipped myocardium; and (4) motion-guided 160\,mm $64\times 64$ input centering the left and right ventricles.}
+\label{fig:qualitative}
+\end{figure}
 
 Using the frozen \texttt{Triad-SwinB-SimMIM} encoder (18,637,362 parameters, 0 trainable; checkpoint SHA-256 \texttt{d4dd7fcb...922}), we extracted five hierarchical feature stages ($48, 96, 192, 384, 768$ channels; 1,488 channels per phase) independently for ED and ES volumes, constructing paired representations $[\mathbf{f}_{\mathrm{ED}}, \mathbf{f}_{\mathrm{ES}}, \mathbf{f}_{\mathrm{ES}}-\mathbf{f}_{\mathrm{ED}}]$. Four physical preprocessing and spatial pooling regimes were compared under identical locked cross-validation:
 \begin{itemize}
