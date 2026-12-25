@@ -26,8 +26,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MS_DIR = PROJECT_ROOT / "manuscript"
 FIG_DIR = MS_DIR / "figures"
 HTML_OUT = MS_DIR / "_manuscript_print.html"
-PDF_OUT = MS_DIR / "MedIA_Triad_Reliability_AI_Manuscript.pdf"
-DOCX_OUT = MS_DIR / "MedIA_Triad_Reliability_AI_Manuscript.docx"
+PDF_OUT = MS_DIR / "MedIA_Triad_Reliability_AI_Manuscript_Final.pdf"
+DOCX_OUT = MS_DIR / "MedIA_Triad_Reliability_AI_Manuscript_Final.docx"
 
 TITLE = (
     "Mask-Free Motion-Guided Localization Rescues Cross-Hospital Generalization of "
@@ -35,12 +35,13 @@ TITLE = (
 )
 AUTHOR_LIST = [
     ("Sara Sweidan", "a,*", "Assoc. Prof. of Artificial Intelligence", "Sweidan_ds@fci.bu.edu.eg"),
+    ("Hossam Fakher", "a", "", "Hossam.fakher@fci.bu.edu.eg"),
     ("Maha Otman", "a", "", ""),
     ("Abdelaziz Faramawy", "a", "", ""),
     ("Kareem A. Salama", "a,*", "", "Kareemayman@fci.bu.edu.eg"),
 ]
 AFFILIATION = "a Artificial Intelligence Department, Faculty of Computers and Artificial Intelligence, Benha University, Benha, Egypt"
-CORRESPONDENCE = "* Corresponding authors: Assoc. Prof. Sara Sweidan (Sweidan_ds@fci.bu.edu.eg); Kareem A. Salama (Kareemayman@fci.bu.edu.eg)"
+CORRESPONDENCE = "* Corresponding authors: Assoc. Prof. Sara Sweidan (Sweidan_ds@fci.bu.edu.eg); Kareem A. Salama (Kareemayman@fci.bu.edu.eg). Co-author email: Hossam Fakher (Hossam.fakher@fci.bu.edu.eg)."
 REPO_URL = "https://github.com/Kareem-Ayman-salama/Triad-Reliability-AI"
 
 HIGHLIGHTS = [
@@ -255,7 +256,7 @@ SECTIONS = [
     ("p", "Through a cryptographically locked, mask-free external validation across 470 multi-center cardiac MRI patients, we demonstrated that simple 4D cine motion-guided cardiac localization combined with spatial standard deviation pooling transforms a frozen, organ-agnostic 3D MRI foundation model (Triad, 18.6M params, zero cardiac pretraining) from chance external accuracy (0.3111) to robust cross-hospital cardiomyopathy classification (0.6667 BAcc, 0.8589–0.9067 macro-AUROC on ACDC), outperforming static cropping, heavier phase-aware adapters, and even a frozen 75K-study cardiac foundation model (CineMA) under hospital shift. At the same time, persistent unseen-vendor miscalibration and hospital-shift saturation of OOD thresholds highlight essential reliability challenges that must be solved before clinical deployment."),
 
     ("h1", "CRediT Authorship Contribution Statement"),
-    ("p", "Sara Sweidan: Supervision, Conceptualization, Methodology, Validation, Writing – review & editing. Maha Otman: Investigation, Data curation, Methodology, Writing – review & editing. Abdelaziz Faramawy: Formal analysis, Validation, Investigation, Writing – review & editing. Kareem A. Salama: Conceptualization, Software, Methodology, Formal analysis, Visualization, Writing – original draft."),
+    ("p", "Sara Sweidan: Supervision, Conceptualization, Methodology, Validation, Writing – review & editing. Hossam Fakher: Supervision, Methodology, Validation, Writing – review & editing. Maha Otman: Investigation, Data curation, Methodology, Writing – review & editing. Abdelaziz Faramawy: Formal analysis, Validation, Investigation, Writing – review & editing. Kareem A. Salama: Conceptualization, Software, Methodology, Formal analysis, Visualization, Writing – original draft."),
     ("h1", "Declarations and Ethics Statements"),
     ("p", "Declaration of Competing Interest: The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper."),
     ("p", f"Data, Code, and Ethics Statement: All MRI scans originate from publicly available, de-identified challenge benchmarks (M&Ms; ACDC) used strictly for non-commercial academic research. No raw MRI files, ground-truth segmentation masks, or private per-patient prediction tables are redistributed. Complete reproducible code, frozen protocol manifests, SHA-256 checksums, CLAIM 2024 / TRIPOD+AI checklists, and aggregate verification tables are publicly released at {REPO_URL}."),

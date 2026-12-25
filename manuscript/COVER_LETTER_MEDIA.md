@@ -23,6 +23,7 @@ Thank you for your time and consideration.
 
 Sincerely,  
 **Assoc. Prof. Sara Sweidan** (`Sweidan_ds@fci.bu.edu.eg`)  
+**Hossam Fakher** (`Hossam.fakher@fci.bu.edu.eg`)  
 **Maha Otman**  
 **Abdelaziz Faramawy**  
 **Kareem A. Salama** (`Kareemayman@fci.bu.edu.eg`)  
