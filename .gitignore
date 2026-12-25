@@ -39,7 +39,7 @@ logs/
 mlruns/
 wandb/
 results/cache/
-figures/
+/figures/
 manuscript/figures/**/*.svg
 results/**/*oof_predictions*.csv
 results/phase_10/phase10_raw_acquisition_manifest.csv
